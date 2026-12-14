@@ -275,3 +275,19 @@ export function formatDateTime(timestamp: string | Date | undefined, format = 'Y
 
   return date.format(format)
 }
+
+const HTML_ESCAPE_REGEX = /[&<>"']/g
+const HTML_ESCAPE_MAP: Record<string, string> = {
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  '\'': '&#39;',
+}
+
+/**
+ * 转义 HTML 特殊字符，防止在富文本 Tooltip 中破坏 DOM 或触发 XSS
+ */
+export function escapeHtml(value: string): string {
+  return value.replace(HTML_ESCAPE_REGEX, char => HTML_ESCAPE_MAP[char] ?? char)
+}
