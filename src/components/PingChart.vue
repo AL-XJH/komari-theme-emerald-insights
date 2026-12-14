@@ -9,6 +9,7 @@ import { Empty } from '@/components/ui/empty'
 import { Spinner } from '@/components/ui/spinner'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { useAppStore } from '@/stores/app'
+import { escapeHtml } from '@/utils/helper'
 import { createPingSeries, smoothPingChartRows } from '@/utils/pingChartSeries'
 import { getSharedRpc, RpcError } from '@/utils/rpc'
 
@@ -122,14 +123,14 @@ interface TaskInfo {
   interval: number
   metricInterval?: number
   downsampled?: boolean
-  loss: number
-  p99?: number
-  p50?: number
-  p99_p50_ratio?: number
-  min?: number
-  max?: number
-  avg?: number
-  latest?: number
+  loss?: number | null
+  p99?: number | null
+  p50?: number | null
+  p99_p50_ratio?: number | null
+  min?: number | null
+  max?: number | null
+  avg?: number | null
+  latest?: number | null
   total?: number
   type?: string
 }
@@ -159,15 +160,15 @@ interface PingMetricTaskStats {
   name?: string
   type?: string
   interval?: number
-  loss: number
-  min?: number
-  max?: number
-  avg?: number
-  latest?: number
+  loss?: number | null
+  min?: number | null
+  max?: number | null
+  avg?: number | null
+  latest?: number | null
   total: number
-  p50?: number
-  p99?: number
-  p99_p50_ratio?: number
+  p50?: number | null
+  p99?: number | null
+  p99_p50_ratio?: number | null
 }
 
 interface PingMetricStatsResponse {
@@ -1080,16 +1081,17 @@ const pingChartOption = computed(() => {
         for (const { task, delayVal, loss } of taskRows) {
           const color = colorMap.get(task.id) || chartColors[0]!
           const colorDot = `<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${color};margin-right:8px;flex-shrink:0"></span>`
+          const taskName = escapeHtml(task.name)
 
           if (delayVal !== null) {
             const lossText = (loss !== undefined && loss > 0)
               ? `<span style="margin-left:6px;color:${color};font-size:11px;font-weight:600">(${(loss * 100).toFixed(loss < 0.01 ? 1 : 0)}% 丢包)</span>`
               : ''
             const aggregateLabel = task.downsampled && task.metricInterval ? (task.metricInterval >= 86400 ? '日均 ' : '均值 ') : ''
-            html += `<div style="display:flex;align-items:center">${colorDot}<span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${task.name}</span>${lossText}<span style="margin-left:auto;font-weight:600;margin-left:16px;font-variant-numeric:tabular-nums">${aggregateLabel}${Math.round(delayVal)} ms</span></div>`
+            html += `<div style="display:flex;align-items:center">${colorDot}<span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${taskName}</span>${lossText}<span style="margin-left:auto;font-weight:600;margin-left:16px;font-variant-numeric:tabular-nums">${aggregateLabel}${Math.round(delayVal)} ms</span></div>`
           }
           else if (loss !== undefined && loss > 0) {
-            html += `<div style="display:flex;align-items:center">${colorDot}<span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${task.name}</span><span style="margin-left:auto;font-weight:600;margin-left:16px;color:${color};font-variant-numeric:tabular-nums">${(loss * 100).toFixed(loss < 0.01 ? 1 : 0)}% 丢包</span></div>`
+            html += `<div style="display:flex;align-items:center">${colorDot}<span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${taskName}</span><span style="margin-left:auto;font-weight:600;margin-left:16px;color:${color};font-variant-numeric:tabular-nums">${(loss * 100).toFixed(loss < 0.01 ? 1 : 0)}% 丢包</span></div>`
           }
         }
         if (taskRows.every(row => row.delayVal === null && !(row.loss !== undefined && row.loss > 0)))
@@ -1207,31 +1209,31 @@ watch(
                   </Button>
                   <template #content>
                     <div class="text-xs gap-x-4 gap-y-1.5 grid grid-cols-4">
-                      <template v-if="task.min !== undefined">
+                      <template v-if="task.min != null">
                         <span class="text-muted-foreground">最小</span>
                         <span class="font-medium">{{ Math.round(task.min) }} ms</span>
                       </template>
-                      <template v-if="task.max !== undefined">
+                      <template v-if="task.max != null">
                         <span class="text-muted-foreground">最大</span>
                         <span class="font-medium">{{ Math.round(task.max) }} ms</span>
                       </template>
-                      <template v-if="task.avg !== undefined">
+                      <template v-if="task.avg != null">
                         <span class="text-muted-foreground">平均</span>
                         <span class="font-medium">{{ Math.round(task.avg) }} ms</span>
                       </template>
-                      <template v-if="task.latest !== undefined">
+                      <template v-if="task.latest != null">
                         <span class="text-muted-foreground">最新</span>
                         <span class="font-medium">{{ Math.round(task.latest) }} ms</span>
                       </template>
-                      <template v-if="task.p50 !== undefined">
+                      <template v-if="task.p50 != null">
                         <span class="text-muted-foreground">P50</span>
                         <span class="font-medium">{{ Math.round(task.p50) }} ms</span>
                       </template>
-                      <template v-if="task.p99 !== undefined">
+                      <template v-if="task.p99 != null">
                         <span class="text-muted-foreground">P99</span>
                         <span class="font-medium">{{ Math.round(task.p99) }} ms</span>
                       </template>
-                      <template v-if="task.p99_p50_ratio !== undefined">
+                      <template v-if="task.p99_p50_ratio != null">
                         <span class="text-muted-foreground">波动率</span>
                         <span class="font-medium">{{ task.p99_p50_ratio.toFixed(2) }}</span>
                       </template>
@@ -1253,11 +1255,11 @@ watch(
               </div>
               <div class="text-xs mt-1 flex gap-1.5 items-center text-muted-foreground">
                 <span class="font-medium" title="平均延迟">
-                  {{ task.avg !== undefined ? `${Math.round(task.avg)}ms` : '-' }}
+                  {{ task.avg != null ? `${Math.round(task.avg)}ms` : '-' }}
                 </span>
                 <span class="opacity-60">·</span>
-                <span title="丢包率">{{ task.loss.toFixed(2) }}%</span>
-                <template v-if="task.p99_p50_ratio !== undefined">
+                <span title="丢包率">{{ task.loss != null ? `${task.loss.toFixed(2)}%` : '未知' }}</span>
+                <template v-if="task.p99_p50_ratio != null">
                   <span class="opacity-60">·</span>
                   <span title="波动率">{{ task.p99_p50_ratio.toFixed(2) }}</span>
                 </template>
