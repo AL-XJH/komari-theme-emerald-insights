@@ -199,12 +199,18 @@ const metricCards = computed<MetricCard[]>(() => {
   ]
 })
 
-const hardwareInfo = computed<InfoItem[]>(() => [
-  { label: 'CPU', value: data.value ? `${data.value.cpu_name} (x${data.value.cpu_cores})` : '-', icon: 'icon-park-outline:cpu' },
-  { label: '架构', value: data.value?.arch ?? '-', icon: 'icon-park-outline:application-two' },
-  { label: '虚拟化', value: data.value?.virtualization ?? '-', icon: 'icon-park-outline:server' },
-  { label: 'GPU', value: data.value?.gpu_name || '-', icon: 'icon-park-outline:video-one' },
-])
+const hardwareInfo = computed<InfoItem[]>(() => {
+  const items: InfoItem[] = [
+    { label: 'CPU', value: data.value ? `${data.value.cpu_name} (x${data.value.cpu_cores})` : '-', icon: 'icon-park-outline:cpu' },
+    { label: '架构', value: data.value?.arch ?? '-', icon: 'icon-park-outline:application-two' },
+    { label: '虚拟化', value: data.value?.virtualization ?? '-', icon: 'icon-park-outline:server' },
+  ]
+  const gpu = data.value?.gpu_name?.trim()
+  if (gpu && gpu !== '-' && gpu.toLowerCase() !== 'none' && gpu.toLowerCase() !== 'n/a') {
+    items.push({ label: 'GPU', value: gpu, icon: 'icon-park-outline:video-one' })
+  }
+  return items
+})
 
 const systemInfo = computed<InfoItem[]>(() => [
   { label: '操作系统', value: data.value?.os ?? '-', icon: 'icon-park-outline:computer' },
@@ -319,10 +325,10 @@ const trafficProgressStyle = computed(() => ({
               title="硬件信息" size="small"
               class="group h-full soft-card transition-colors rounded-md bg-background/80 hover:bg-background"
             >
-              <div class="gap-3 grid grid-cols-3">
+              <div class="gap-3 grid" :class="hardwareInfo.length === 3 ? 'grid-cols-2' : 'grid-cols-3'">
                 <div
                   v-for="(item, index) in hardwareInfo" :key="item.label"
-                  class="min-w-0 flex flex-col gap-1 rounded-sm bg-neutral-500/5 p-2" :class="!index && 'col-span-3'"
+                  class="min-w-0 flex flex-col gap-1 rounded-sm bg-neutral-500/5 p-2" :class="index === 0 ? (hardwareInfo.length === 3 ? 'col-span-2' : 'col-span-3') : ''"
                 >
                   <div class="flex gap-1 items-center text-muted-foreground">
                     <Icon v-if="item.icon" :icon="item.icon" :width="14" :height="14" />
