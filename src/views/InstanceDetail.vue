@@ -9,6 +9,7 @@ import { CardX } from '@/components/ui/card-x'
 import { Empty } from '@/components/ui/empty'
 import { useNodeFormatters } from '@/composables/useNodeFormatters'
 import IpqaSnapshotCard from '@/features/ipqa/components/IpqaSnapshotCard.vue'
+import { probeNodeIpqaAvailable } from '@/features/ipqa/services/api'
 import { useAppStore } from '@/stores/app'
 import { useNodesStore } from '@/stores/nodes'
 import * as financeHelper from '@/utils/financeHelper'
@@ -30,7 +31,30 @@ const { formatBytes, formatBytesPerSecond, formatUptime } = useNodeFormatters()
 const exchangeRates = ref(financeHelper.DEFAULT_EXCHANGE_RATES)
 const financeBaseCurrency = ref<CurrencyCode>('CNY')
 const data = computed(() => nodesStore.nodes.find(node => node.uuid === props.id))
-const layout = computed(() => appStore.nodeDetailLayout)
+const baseLayout = computed(() => appStore.nodeDetailLayout)
+const hasNodeIpqa = ref(false)
+let ipqaProbeGeneration = 0
+
+watch(
+  () => [props.id, baseLayout.value.sections.includes('ipqa')] as const,
+  async ([uuid, wantsIpqa]) => {
+    const gen = ++ipqaProbeGeneration
+    if (!uuid || !wantsIpqa) {
+      hasNodeIpqa.value = false
+      return
+    }
+    const available = await probeNodeIpqaAvailable(uuid)
+    if (gen === ipqaProbeGeneration)
+      hasNodeIpqa.value = available
+  },
+  { immediate: true },
+)
+
+const layout = computed(() => {
+  if (!hasNodeIpqa.value)
+    return { ...baseLayout.value, sections: baseLayout.value.sections.filter(s => s !== 'ipqa') }
+  return baseLayout.value
+})
 
 watch(() => Boolean(data.value) && layout.value.showCost, async (showCost) => {
   if (!showCost)

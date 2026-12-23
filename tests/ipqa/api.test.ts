@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 // eslint-disable-next-line test/no-import-node-test -- This repository uses Node's test runner.
 import { it } from 'node:test'
-import { fetchFleetOverview, fetchNodeArchivePage, IpqaApiError } from '../../src/features/ipqa/services/api'
+import { clearNodeIpqaAvailabilityCache, fetchFleetOverview, fetchNodeArchivePage, IpqaApiError, probeNodeIpqaAvailable } from '../../src/features/ipqa/services/api'
 import { getSharedRpc, resetSharedRpc } from '../../src/utils/rpc'
 
 it('iPQA transport distinguishes missing plugin, failed updates, empty data and pagination', async () => {
@@ -38,5 +38,31 @@ it('iPQA transport distinguishes missing plugin, failed updates, empty data and 
   finally {
     globalThis.fetch = originalFetch
     resetSharedRpc()
+  }
+})
+
+it('probeNodeIpqaAvailable returns true on valid report, false on 404 without RPC fallback, and caches result', async () => {
+  const originalFetch = globalThis.fetch
+  let calls = 0
+  try {
+    clearNodeIpqaAvailabilityCache()
+    globalThis.fetch = async () => {
+      calls++
+      return new Response('', { status: 404 })
+    }
+    assert.equal(await probeNodeIpqaAvailable('node-missing-ipqa'), false)
+    assert.equal(await probeNodeIpqaAvailable('node-missing-ipqa'), false)
+    assert.equal(calls, 1)
+
+    clearNodeIpqaAvailabilityCache()
+    globalThis.fetch = async () => {
+      calls++
+      return Response.json({ schemaVersion: 1, date: '2026-12-24', v4: { media: {} } })
+    }
+    assert.equal(await probeNodeIpqaAvailable('node-with-ipqa'), true)
+  }
+  finally {
+    clearNodeIpqaAvailabilityCache()
+    globalThis.fetch = originalFetch
   }
 })

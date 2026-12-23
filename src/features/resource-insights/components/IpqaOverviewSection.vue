@@ -36,7 +36,8 @@ const displayOverview = computed<IpqaFleetOverview | null>(() => {
   if (!overview.value)
     return null
   const activeUuids = activeNodeUuids.value
-  const filteredNodes = overview.value.nodes.filter(n => activeUuids.has(n.uuid))
+  // Only include nodes that actually have IPQA archives; skip nodes without IPQA installed
+  const filteredNodes = overview.value.nodes.filter(n => activeUuids.has(n.uuid) && n.status !== 'no_archive' && (n.has_ipv4 || n.has_ipv6))
 
   const totalNodes = props.nodes.length
   const ipqaNodes = filteredNodes.filter(n => n.status !== 'no_archive').length

@@ -73,6 +73,55 @@ export async function fetchNodeLatest(uuid: string): Promise<IpqaDailyPairedRepo
   return getJson<IpqaDailyPairedReport>(`/nodes/${uuid}/latest`, 'plugin:ipqaGetNodeLatest', { uuid })
 }
 
+// Availability probe for node detail page: avoids RPC fallback storms for nodes
+// without IPQA installed, and caches short-lived results.
+const availabilityCache = new Map<string, { available: boolean, expiresAt: number }>()
+const availabilityInflight = new Map<string, Promise<boolean>>()
+
+export async function probeNodeIpqaAvailable(uuid: string, ttlMs = 30_000): Promise<boolean> {
+  if (!uuid)
+    return false
+  const cached = availabilityCache.get(uuid)
+  if (cached && Date.now() < cached.expiresAt)
+    return cached.available
+  const pending = availabilityInflight.get(uuid)
+  if (pending)
+    return pending
+
+  const task = (async () => {
+    let available = false
+    const controller = new AbortController()
+    const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT)
+    try {
+      const res = await fetch(`${API_BASE}/nodes/${encodeURIComponent(uuid)}/latest?_t=${Date.now()}`, {
+        headers: { Accept: 'application/json' },
+        cache: 'no-cache',
+        signal: controller.signal,
+      })
+      if (res.ok) {
+        const report = (await res.json()) as IpqaDailyPairedReport | null
+        available = Boolean(report && (report.v4 || report.v6 || report.date))
+      }
+    }
+    catch {
+      available = false
+    }
+    finally {
+      clearTimeout(timer)
+    }
+    availabilityCache.set(uuid, { available, expiresAt: Date.now() + ttlMs })
+    availabilityInflight.delete(uuid)
+    return available
+  })()
+
+  availabilityInflight.set(uuid, task)
+  return task
+}
+
+export function clearNodeIpqaAvailabilityCache(): void {
+  availabilityCache.clear()
+}
+
 export async function fetchNodeArchivePage(uuid: string, limit = 30, before?: string): Promise<{ dates: string[], hasMore: boolean }> {
   const query = `limit=${limit}${before ? `&before=${encodeURIComponent(before)}` : ''}`
   const data = await getJson<{ dates: string[], hasMore?: boolean }>(`/nodes/${encodeURIComponent(uuid)}/archives?${query}`, 'plugin:ipqaGetNodeArchives', { uuid, limit, before })

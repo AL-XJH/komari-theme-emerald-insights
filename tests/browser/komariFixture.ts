@@ -154,6 +154,21 @@ export async function mockKomari(page: Page, baseURL: string, pluginStatus: 200 
         return route.fulfill({ json: { jsonrpc: '2.0', id: call.id, ...reply } })
       }
       default:
+        if (url.pathname === `/api/plugin/ipqa-alert-report/v1/nodes/${uuid}/latest`) {
+          if (settings.ipqa_node_missing === true)
+            return route.fulfill({ status: 404, json: { error: 'No archive found for node' } })
+          return route.fulfill({
+            json: {
+              schemaVersion: 1,
+              nodeUuid: uuid,
+              date: '2026-11-10',
+              updatedAt: new Date(now).toISOString(),
+              v4: { media: {} },
+              v6: null,
+              summary: { hasV4: true, hasV6: false, highestRiskCategory: 'Low', highestRiskSource: '', mediaSummary: {}, aiSummary: {} },
+            },
+          })
+        }
         return url.pathname.startsWith('/api/')
           ? route.fulfill({ status: 404, json: { message: 'Not found' } })
           : route.continue()

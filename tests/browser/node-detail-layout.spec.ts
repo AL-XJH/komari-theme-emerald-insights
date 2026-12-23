@@ -101,6 +101,19 @@ for (const scenario of [
   })
 }
 
+test('node detail hides IPQA section automatically when node has no IPQA archive', async ({ page, baseURL }) => {
+  await mockKomari(page, baseURL!, 404, true, undefined, undefined, undefined, undefined, undefined, {
+    enable_node_detail_ipqa: true,
+    ipqa_node_missing: true,
+  })
+  await page.route('**/api/plugin/ipqa-alert-report/v1/**', route => route.fulfill({ status: 404, json: { error: 'No archive found for node' } }))
+  await page.goto(`/instance/${uuid}`)
+  await expect(page.getByRole('tab', { name: '实时', exact: true })).toBeVisible()
+  await expect.poll(async () => page.locator(sectionSelector).count()).toBe(3)
+  await expectStack(page.locator(sectionSelector), 'data-node-detail-section', ['monitoring', 'ping', 'info'])
+  await expect(page.getByText('IP 质量概况 (IPQA)')).toHaveCount(0)
+})
+
 for (const visible of [
   ['cost', 'hardware-system', 'storage-network'],
   ['cost', 'hardware-system'],
