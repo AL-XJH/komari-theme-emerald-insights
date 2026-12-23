@@ -938,10 +938,10 @@ onMounted(() => {
   <div class="flex flex-col gap-4">
     <!-- 时间选择器 -->
     <Tabs v-model="selectedView" class="w-full items-center">
-      <TabsList class="h-8 bg-background/60 pointer-events-auto rounded-md">
+      <TabsList class="h-8 tabs-elevated bg-background/80 pointer-events-auto rounded-md p-1">
         <TabsTrigger
           v-for="view in availableViews" :key="view.label" :value="view.label"
-          class="h-6.5 text-xs border-none data-[state=active]:text-neutral-600 shadow-none rounded-sm"
+          class="h-6.5 text-xs border-none rounded-sm transition-all duration-200 hover:bg-background/60 data-[state=active]:bg-background data-[state=active]:font-semibold data-[state=active]:text-neutral-700 dark:data-[state=active]:text-neutral-200 data-[state=active]:shadow-[0_1px_3px_rgba(0,0,0,0.12)] dark:data-[state=active]:shadow-[0_1px_4px_rgba(255,255,255,0.12)]"
         >
           {{ view.label }}
         </TabsTrigger>
