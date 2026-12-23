@@ -1,7 +1,7 @@
 <template>
   <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-1 overflow-hidden">
     <div
-      class="absolute inset-0 mx-0 max-w-none overflow-hidden bg-neutral-50 dark:bg-[#2C2C2C]"
+      class="absolute inset-0 mx-0 max-w-none overflow-hidden bg-neutral-50 dark:bg-neutral-900/50"
     >
       <div class="absolute top-0 left-1/2 -ml-152 h-100 w-325 dark:mask-[linear-gradient(white,transparent)]">
         <div
