@@ -50,7 +50,7 @@ const tagDisplay = computed(() => getNodeTagDisplay(props.node, appStore.lang))
   >
     <template #header>
       <div class="flex gap-2 min-w-0 items-center">
-        <div class="size-2 rounded-full" :class="[props.node.online ? 'bg-green-500' : 'bg-red-600']" />
+        <div class="size-2 rounded-full" :class="[props.node.online ? 'bg-success' : 'bg-destructive']" />
         <RouterLink
           :to="{ name: 'instance-detail', params: { id: props.node.uuid } }"
           class="text-md font-bold flex-1 min-w-0 truncate rounded-sm focus-visible:outline-2 focus-visible:outline-ring"

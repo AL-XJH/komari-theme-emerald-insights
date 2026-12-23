@@ -46,7 +46,7 @@ function handleValueChange(val: any) {
         <template v-if="selectedNode">
           <span
             class="size-2 shrink-0 rounded-full"
-            :class="selectedNode.online ? 'bg-green-500 dark:bg-green-400' : 'bg-red-600 dark:bg-red-500'"
+            :class="selectedNode.online ? 'bg-success' : 'bg-destructive'"
           />
           <span class="truncate max-w-[150px]">{{ selectedNode.name }}</span>
         </template>
@@ -96,7 +96,7 @@ function handleValueChange(val: any) {
             <div class="flex items-center gap-2 min-w-0">
               <span
                 class="size-2 shrink-0 rounded-full"
-                :class="node.online ? 'bg-green-500 dark:bg-green-400' : 'bg-red-600 dark:bg-red-500'"
+                :class="node.online ? 'bg-success' : 'bg-destructive'"
               />
               <SelectItemText class="truncate max-w-[150px]">
                 {{ node.name }}
