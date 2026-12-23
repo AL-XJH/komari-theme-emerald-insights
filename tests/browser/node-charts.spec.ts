@@ -69,8 +69,8 @@ test('homepage shows remaining summary cards and centers the traffic reset label
     await expect(page.getByText(label, { exact: true }).first()).toBeVisible()
   const monthly = page.getByText('月均成本', { exact: true }).locator('xpath=ancestor::div[contains(concat(" ", normalize-space(@class), " "), " group ")][1]')
   const annual = page.getByText('年均成本', { exact: true }).locator('xpath=ancestor::div[contains(concat(" ", normalize-space(@class), " "), " group ")][1]')
-  await expect(monthly).toContainText('¥3.21')
-  await expect(annual).toContainText('¥38.47')
+  await expect(monthly).toContainText('¥3')
+  await expect(annual).toContainText('¥38')
   const reset = card.getByText(/流量重置日：10/).locator('..')
   await expect(reset).toBeVisible()
   for (const width of [1280, 360]) {

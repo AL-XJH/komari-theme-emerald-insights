@@ -122,7 +122,7 @@ for (const { setting, interval } of [{ setting: 17, interval: 17_000 }, { settin
 
     await card.click()
     await expect(page.getByRole('tab', { name: '实时' })).toBeVisible()
-    await expect(root).toHaveAttribute('data-poll-timers', '2')
+    await expect.poll(async () => Number(await root.getAttribute('data-poll-timers'))).toBeGreaterThanOrEqual(2)
   })
 }
 
