@@ -97,7 +97,7 @@ const chatGpt = computed(() => {
       <div class="flex items-center gap-1.5">
         <RouterLink
           :to="{ path: `/ip-quality/${uuid}`, query: { from: 'instance' } }"
-          class="font-medium hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors inline-flex items-center gap-1.5 group/title cursor-pointer"
+          class="font-medium hover:text-neutral-600 dark:hover:text-neutral-400 transition-colors inline-flex items-center gap-1.5 group/title cursor-pointer"
           title="点击查看该节点的 IP 质量详情与历史档案"
         >
           <span>IP 质量概况 (IPQA)</span>
@@ -114,7 +114,7 @@ const chatGpt = computed(() => {
     </div>
 
     <div v-if="loading && !latestReport" class="py-4 text-center text-xs text-muted-foreground">
-      <Icon icon="lucide:loader-2" class="w-4 h-4 animate-spin mx-auto mb-1 text-emerald-500" />
+      <Icon icon="lucide:loader-2" class="w-4 h-4 animate-spin mx-auto mb-1 text-neutral-500" />
       <span>加载 IPQA 快照...</span>
     </div>
 
@@ -125,7 +125,7 @@ const chatGpt = computed(() => {
       </div>
       <RouterLink
         :to="{ path: `/ip-quality/${uuid}`, query: { from: 'instance' } }"
-        class="text-xs text-emerald-600 dark:text-emerald-400 hover:underline"
+        class="text-xs text-neutral-600 dark:text-neutral-400 hover:underline"
       >
         前往档案页 →
       </RouterLink>

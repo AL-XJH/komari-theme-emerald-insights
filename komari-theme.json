@@ -1,6 +1,6 @@
 {
-  "name": "Komari Emerald Insights · 翡翠洞察",
-  "short": "emerald-insights",
+  "name": "Emerald Insights Mono · 黑白极简",
+  "short": "emerald-insights-mono",
   "description": "现代翡翠风格全功能监控主题：集成资源概览大盘、30天在线率、IP质量与流媒体/AI解锁一览（支持查看详细评分与能力）、流量重置趋势以及节点成本与续费分析。 / Modern emerald theme featuring Resource Insights, 30-day availability, IP quality & streaming unlock overview, traffic reset trends, and VPS cost/renewal analytics.",
   "version": "2.2.3",
   "author": "Chen017",
@@ -10,40 +10,231 @@
     "type": "managed",
     "name": "Emerald 设置",
     "data": [
-      { "name": "基础设置", "type": "title" },
-      { "key": "dataUpdateInterval", "name": "数据更新间隔", "type": "number", "default": 3, "help": "实时数据刷新间隔，单位：秒（建议 1-10 秒）" },
-      { "key": "rpcTransportMode", "name": "RPC 连接模式", "type": "select", "default": "websocket", "options": "websocket,http", "help": "RPC 默认连接模式，推荐使用 websocket，若您无法使用 websocket 请选择 http" },
-      { "name": "页面设置", "type": "title" },
-      { "key": "earthViewMode", "name": "头部展示模式", "type": "select", "default": "earth", "options": "earth,earth-stop,maps,cards,hide", "help": "earth：自转地球；earth-stop：静止地球；maps：点状地图；cards：仅显示头部卡片；hide：隐藏整个头部" },
-      { "key": "visitorInfoCardEnabled", "name": "访客信息卡片", "type": "switch", "default": true, "help": "显示访客来源、设备和浏览器信息卡片" },
-      { "key": "hideAdminEntryWhenLoggedOut", "name": "隐藏后台入口", "type": "switch", "default": false, "help": "未登录时隐藏顶部后台管理入口" },
-      { "key": "offlineNodesLast", "name": "离线节点后置", "type": "switch", "default": false, "help": "开启后离线节点默认显示到所有节点最后" },
-      { "name": "首页探测", "type": "title" },
-      { "key": "homePingLineCount", "name": "每个节点显示的线路数", "type": "select", "default": "3", "options": "1,2,3,4,5,6", "help": "首页每张节点卡片按此条数展示。优先任务不足时按 Komari 的任务顺序补齐，节点的任务总数仍不足时保留空位。" },
-      { "key": "homePingTaskOrder", "name": "优先显示的 Ping 任务", "type": "pingtasks", "default": "[]", "help": "按期望展示顺序勾选任务。此设置适用于所有节点，只选用分配给当前节点的任务。未选任务时使用旧版排序或 Komari 默认顺序。" },
-      { "key": "pingNetworkOrder", "name": "旧版任务排序（按名称）", "type": "string", "default": "", "help": "未设置上面的优先任务时生效。按顺序输入原有 Ping 任务名称，用逗号分隔。留空使用 Komari 默认任务顺序。" },
-      { "name": "节点详情布局", "type": "title" },
-      { "key": "node_detail_section_1", "name": "第 1 个区块（顶部）", "type": "select", "default": "资源监控", "options": "资源监控,延迟与丢包,IP 质量概况,基础信息", "help": "四个位置各选一个不同的区块。若有重复，保留第一次出现的位置，其余位置按默认顺序补齐。已隐藏的区块自动跳过。" },
-      { "key": "node_detail_section_2", "name": "第 2 个区块", "type": "select", "default": "延迟与丢包", "options": "资源监控,延迟与丢包,IP 质量概况,基础信息" },
-      { "key": "node_detail_section_3", "name": "第 3 个区块", "type": "select", "default": "IP 质量概况", "options": "资源监控,延迟与丢包,IP 质量概况,基础信息" },
-      { "key": "node_detail_section_4", "name": "第 4 个区块（底部）", "type": "select", "default": "基础信息", "options": "资源监控,延迟与丢包,IP 质量概况,基础信息" },
-      { "key": "node_detail_show_primary_charts", "name": "显示 CPU、内存和网络图表", "type": "switch", "default": true, "help": "两组图表均关闭时，隐藏整个资源监控区块及其时间选择器。" },
-      { "key": "node_detail_show_extra_charts", "name": "显示磁盘、连接和进程图表", "type": "switch", "default": false, "help": "同时显示或隐藏磁盘、连接和进程图表。" },
-      { "key": "node_detail_show_storage_network", "name": "显示存储与网络信息", "type": "switch", "default": true, "help": "同时显示或隐藏基础信息中的存储与网络卡片。" },
-      { "key": "node_detail_show_hardware_system", "name": "显示硬件与系统信息", "type": "switch", "default": true, "help": "同时显示或隐藏基础信息中的硬件与系统卡片。" },
-      { "key": "node_detail_show_cost", "name": "显示价格与续费信息", "type": "switch", "default": true, "help": "同时显示或隐藏节点价格、月均支出、剩余时间和剩余价值。" },
-      { "key": "enable_node_detail_ipqa", "name": "节点详情展示 IP 快照", "type": "switch", "default": true, "help": "在节点详情页显示 IPQA 快照。未安装时自动优雅降级，【强烈建议前往插件商店安装 IPQA 告警报告插件及 VPS 端 IP-Quality-Archive】以获得完整节点 IP 质量快照与历史档案查阅能力。" },
-      { "name": "资源概览与 IPQA 设置", "type": "title" },
-      { "key": "enable_resource_insights", "name": "启用资源概览", "type": "switch", "default": true, "help": "在顶部导航栏显示资源概览。流量“本周期”需在节点 Tag 中配置 <TRD:27>，可选 <TRTZ:America/New_York> 指定重置时区；主题支持优雅降级，但【强烈建议前往插件商店搜索安装 Availability History 插件】以获得完整的 30 天真实在线率与可用性分析体验。" },
-      { "key": "enable_cost_renewal", "name": "启用成本与续费", "type": "switch", "default": true, "help": "显示成本与续费分析，读取节点 price、currency、billing_cycle、expired_at 与 auto_renewal 字段。" },
-      { "key": "enable_ipqa_overview", "name": "显示 IP 质量概览", "type": "switch", "default": true, "help": "在资源概览中显示 IPQA 集群质量。主题支持优雅降级，但【强烈建议前往插件商店搜索安装 IPQA 告警报告 (ipqa-alert-report) 插件，并在 VPS 安装 IP-Quality-Archive】以获得完整的集群 IP 质量大盘、风控矩阵与流媒体/AI 解锁完整体验。" },
-      { "key": "ipqa_show_risk_matrix", "name": "显示风控评分矩阵", "type": "switch", "default": true, "help": "在资源概览的 IPQA 模块中展示各风控数据库对比矩阵" },
-      { "key": "ipqa_show_media_matrix", "name": "显示流媒体/AI矩阵", "type": "switch", "default": true, "help": "在资源概览的 IPQA 模块中展示流媒体与 AI 解锁能力矩阵" },
-      { "key": "ipqa_show_changes", "name": "显示最近属性与风险变动", "type": "switch", "default": true, "help": "在资源概览的 IPQA 模块中展示最近属性与评级变动时间线" },
-      { "name": "CPU Steal 设置", "type": "title" },
-      { "key": "enable_cpu_steal", "name": "启用 CPU Steal 图表功能", "type": "switch", "default": true, "help": "启用后在节点详情的 CPU/负载图中提供 Steal 图例与曲线；首次打开时是否绘制由下方「默认显示 Steal 曲线」控制，可随时点击图例显示或隐藏。需先安装 CPU Steal Monitor 插件；尚未安装可前往 Komari 后台「插件商店」搜索 CPU Steal Monitor 并安装。关闭本开关将移除 Steal 图例并停止相关 API 请求。" },
-      { "key": "cpu_steal_multiplier", "name": "Steal 曲线放大倍率", "type": "select", "default": "10", "options": "1,5,10,20,50", "help": "仅改变 Steal 曲线的显示高度，可选择 ×1、×5、×10、×20、×50；放大后最多显示到 100% 图表顶部，悬停仍显示真实 Steal 百分比。CPU 与系统负载不受影响。" },
-      { "key": "cpu_steal_default_visible", "name": "默认显示 Steal 曲线", "type": "switch", "default": false, "help": "默认关闭（隐藏）：进入节点图表时先不绘制 Steal，避免放大后的 Steal 曲线与 CPU 曲线重叠，但保留图例，点击 Steal ×倍率 即可显示或再次隐藏。开启后进入图表立即绘制 Steal；该设置不影响插件独立采集。" }
+      {
+        "name": "基础设置",
+        "type": "title"
+      },
+      {
+        "key": "dataUpdateInterval",
+        "name": "数据更新间隔",
+        "type": "number",
+        "default": 3,
+        "help": "实时数据刷新间隔，单位：秒（建议 1-10 秒）"
+      },
+      {
+        "key": "rpcTransportMode",
+        "name": "RPC 连接模式",
+        "type": "select",
+        "default": "websocket",
+        "options": "websocket,http",
+        "help": "RPC 默认连接模式，推荐使用 websocket，若您无法使用 websocket 请选择 http"
+      },
+      {
+        "name": "页面设置",
+        "type": "title"
+      },
+      {
+        "key": "earthViewMode",
+        "name": "头部展示模式",
+        "type": "select",
+        "default": "earth",
+        "options": "earth,earth-stop,maps,cards,hide",
+        "help": "earth：自转地球；earth-stop：静止地球；maps：点状地图；cards：仅显示头部卡片；hide：隐藏整个头部"
+      },
+      {
+        "key": "visitorInfoCardEnabled",
+        "name": "访客信息卡片",
+        "type": "switch",
+        "default": true,
+        "help": "显示访客来源、设备和浏览器信息卡片"
+      },
+      {
+        "key": "hideAdminEntryWhenLoggedOut",
+        "name": "隐藏后台入口",
+        "type": "switch",
+        "default": false,
+        "help": "未登录时隐藏顶部后台管理入口"
+      },
+      {
+        "key": "offlineNodesLast",
+        "name": "离线节点后置",
+        "type": "switch",
+        "default": false,
+        "help": "开启后离线节点默认显示到所有节点最后"
+      },
+      {
+        "name": "首页探测",
+        "type": "title"
+      },
+      {
+        "key": "homePingLineCount",
+        "name": "每个节点显示的线路数",
+        "type": "select",
+        "default": "3",
+        "options": "1,2,3,4,5,6",
+        "help": "首页每张节点卡片按此条数展示。优先任务不足时按 Komari 的任务顺序补齐，节点的任务总数仍不足时保留空位。"
+      },
+      {
+        "key": "homePingTaskOrder",
+        "name": "优先显示的 Ping 任务",
+        "type": "pingtasks",
+        "default": "[]",
+        "help": "按期望展示顺序勾选任务。此设置适用于所有节点，只选用分配给当前节点的任务。未选任务时使用旧版排序或 Komari 默认顺序。"
+      },
+      {
+        "key": "pingNetworkOrder",
+        "name": "旧版任务排序（按名称）",
+        "type": "string",
+        "default": "",
+        "help": "未设置上面的优先任务时生效。按顺序输入原有 Ping 任务名称，用逗号分隔。留空使用 Komari 默认任务顺序。"
+      },
+      {
+        "name": "节点详情布局",
+        "type": "title"
+      },
+      {
+        "key": "node_detail_section_1",
+        "name": "第 1 个区块（顶部）",
+        "type": "select",
+        "default": "资源监控",
+        "options": "资源监控,延迟与丢包,IP 质量概况,基础信息",
+        "help": "四个位置各选一个不同的区块。若有重复，保留第一次出现的位置，其余位置按默认顺序补齐。已隐藏的区块自动跳过。"
+      },
+      {
+        "key": "node_detail_section_2",
+        "name": "第 2 个区块",
+        "type": "select",
+        "default": "延迟与丢包",
+        "options": "资源监控,延迟与丢包,IP 质量概况,基础信息"
+      },
+      {
+        "key": "node_detail_section_3",
+        "name": "第 3 个区块",
+        "type": "select",
+        "default": "IP 质量概况",
+        "options": "资源监控,延迟与丢包,IP 质量概况,基础信息"
+      },
+      {
+        "key": "node_detail_section_4",
+        "name": "第 4 个区块（底部）",
+        "type": "select",
+        "default": "基础信息",
+        "options": "资源监控,延迟与丢包,IP 质量概况,基础信息"
+      },
+      {
+        "key": "node_detail_show_primary_charts",
+        "name": "显示 CPU、内存和网络图表",
+        "type": "switch",
+        "default": true,
+        "help": "两组图表均关闭时，隐藏整个资源监控区块及其时间选择器。"
+      },
+      {
+        "key": "node_detail_show_extra_charts",
+        "name": "显示磁盘、连接和进程图表",
+        "type": "switch",
+        "default": false,
+        "help": "同时显示或隐藏磁盘、连接和进程图表。"
+      },
+      {
+        "key": "node_detail_show_storage_network",
+        "name": "显示存储与网络信息",
+        "type": "switch",
+        "default": true,
+        "help": "同时显示或隐藏基础信息中的存储与网络卡片。"
+      },
+      {
+        "key": "node_detail_show_hardware_system",
+        "name": "显示硬件与系统信息",
+        "type": "switch",
+        "default": true,
+        "help": "同时显示或隐藏基础信息中的硬件与系统卡片。"
+      },
+      {
+        "key": "node_detail_show_cost",
+        "name": "显示价格与续费信息",
+        "type": "switch",
+        "default": true,
+        "help": "同时显示或隐藏节点价格、月均支出、剩余时间和剩余价值。"
+      },
+      {
+        "key": "enable_node_detail_ipqa",
+        "name": "节点详情展示 IP 快照",
+        "type": "switch",
+        "default": true,
+        "help": "在节点详情页显示 IPQA 快照。未安装时自动优雅降级，【强烈建议前往插件商店安装 IPQA 告警报告插件及 VPS 端 IP-Quality-Archive】以获得完整节点 IP 质量快照与历史档案查阅能力。"
+      },
+      {
+        "name": "资源概览与 IPQA 设置",
+        "type": "title"
+      },
+      {
+        "key": "enable_resource_insights",
+        "name": "启用资源概览",
+        "type": "switch",
+        "default": true,
+        "help": "在顶部导航栏显示资源概览。流量“本周期”需在节点 Tag 中配置 <TRD:27>，可选 <TRTZ:America/New_York> 指定重置时区；主题支持优雅降级，但【强烈建议前往插件商店搜索安装 Availability History 插件】以获得完整的 30 天真实在线率与可用性分析体验。"
+      },
+      {
+        "key": "enable_cost_renewal",
+        "name": "启用成本与续费",
+        "type": "switch",
+        "default": true,
+        "help": "显示成本与续费分析，读取节点 price、currency、billing_cycle、expired_at 与 auto_renewal 字段。"
+      },
+      {
+        "key": "enable_ipqa_overview",
+        "name": "显示 IP 质量概览",
+        "type": "switch",
+        "default": true,
+        "help": "在资源概览中显示 IPQA 集群质量。主题支持优雅降级，但【强烈建议前往插件商店搜索安装 IPQA 告警报告 (ipqa-alert-report) 插件，并在 VPS 安装 IP-Quality-Archive】以获得完整的集群 IP 质量大盘、风控矩阵与流媒体/AI 解锁完整体验。"
+      },
+      {
+        "key": "ipqa_show_risk_matrix",
+        "name": "显示风控评分矩阵",
+        "type": "switch",
+        "default": true,
+        "help": "在资源概览的 IPQA 模块中展示各风控数据库对比矩阵"
+      },
+      {
+        "key": "ipqa_show_media_matrix",
+        "name": "显示流媒体/AI矩阵",
+        "type": "switch",
+        "default": true,
+        "help": "在资源概览的 IPQA 模块中展示流媒体与 AI 解锁能力矩阵"
+      },
+      {
+        "key": "ipqa_show_changes",
+        "name": "显示最近属性与风险变动",
+        "type": "switch",
+        "default": true,
+        "help": "在资源概览的 IPQA 模块中展示最近属性与评级变动时间线"
+      },
+      {
+        "name": "CPU Steal 设置",
+        "type": "title"
+      },
+      {
+        "key": "enable_cpu_steal",
+        "name": "启用 CPU Steal 图表功能",
+        "type": "switch",
+        "default": true,
+        "help": "启用后在节点详情的 CPU/负载图中提供 Steal 图例与曲线；首次打开时是否绘制由下方「默认显示 Steal 曲线」控制，可随时点击图例显示或隐藏。需先安装 CPU Steal Monitor 插件；尚未安装可前往 Komari 后台「插件商店」搜索 CPU Steal Monitor 并安装。关闭本开关将移除 Steal 图例并停止相关 API 请求。"
+      },
+      {
+        "key": "cpu_steal_multiplier",
+        "name": "Steal 曲线放大倍率",
+        "type": "select",
+        "default": "10",
+        "options": "1,5,10,20,50",
+        "help": "仅改变 Steal 曲线的显示高度，可选择 ×1、×5、×10、×20、×50；放大后最多显示到 100% 图表顶部，悬停仍显示真实 Steal 百分比。CPU 与系统负载不受影响。"
+      },
+      {
+        "key": "cpu_steal_default_visible",
+        "name": "默认显示 Steal 曲线",
+        "type": "switch",
+        "default": false,
+        "help": "默认关闭（隐藏）：进入节点图表时先不绘制 Steal，避免放大后的 Steal 曲线与 CPU 曲线重叠，但保留图例，点击 Steal ×倍率 即可显示或再次隐藏。开启后进入图表立即绘制 Steal；该设置不影响插件独立采集。"
+      }
     ]
   }
 }

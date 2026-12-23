@@ -56,9 +56,9 @@ function getStatusStyle(status: string) {
       }
     default:
       return {
-        dot: 'bg-emerald-600 ring-emerald-500/30',
-        text: 'text-emerald-700 dark:text-emerald-300',
-        badge: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/20',
+        dot: 'bg-neutral-600 ring-neutral-500/30',
+        text: 'text-neutral-700 dark:text-neutral-300',
+        badge: 'bg-neutral-500/10 text-neutral-700 dark:text-neutral-300 border-neutral-500/20',
         icon: 'lucide:calendar-check',
       }
   }
@@ -69,7 +69,7 @@ function getStatusStyle(status: string) {
   <div class="rounded-lg border border-border/70 bg-card/60 p-4 shadow-xs">
     <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <div class="flex items-center gap-2">
-        <Icon icon="lucide:calendar-clock" class="size-4 text-emerald-600 dark:text-emerald-400" />
+        <Icon icon="lucide:calendar-clock" class="size-4 text-neutral-600 dark:text-neutral-400" />
         <h2 class="text-sm font-semibold text-foreground">
           续费时间线
         </h2>
@@ -84,7 +84,7 @@ function getStatusStyle(status: string) {
           type="button"
           class="rounded px-2 py-1 text-xs font-medium transition-colors"
           :class="activeFilter === opt.value
-            ? 'bg-background text-emerald-700 dark:text-emerald-300 shadow-xs'
+            ? 'bg-background text-neutral-700 dark:text-neutral-300 shadow-xs'
             : 'text-muted-foreground hover:text-foreground'"
           @click="activeFilter = opt.value"
         >
@@ -111,7 +111,7 @@ function getStatusStyle(status: string) {
         <div
           v-for="item in timelineItems"
           :key="item.uuid"
-          class="group flex flex-col justify-between gap-2 rounded-md border border-border/40 bg-background/50 p-3 transition-colors hover:border-emerald-500/40 sm:flex-row sm:items-center"
+          class="group flex flex-col justify-between gap-2 rounded-md border border-border/40 bg-background/50 p-3 transition-colors hover:border-neutral-500/40 sm:flex-row sm:items-center"
         >
           <div class="flex items-center gap-3 min-w-0">
             <span
@@ -122,7 +122,7 @@ function getStatusStyle(status: string) {
               <div class="flex items-center gap-2">
                 <RouterLink
                   :to="{ name: 'instance-detail', params: { id: item.uuid } }"
-                  class="truncate text-sm font-medium text-foreground transition-colors hover:text-emerald-600 dark:hover:text-emerald-400"
+                  class="truncate text-sm font-medium text-foreground transition-colors hover:text-neutral-600 dark:hover:text-neutral-400"
                 >
                   {{ item.name }}
                 </RouterLink>

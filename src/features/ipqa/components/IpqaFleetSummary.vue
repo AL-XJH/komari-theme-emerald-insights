@@ -41,9 +41,9 @@ defineProps<{
     <div class="p-3.5 rounded-xl bg-neutral-50 dark:bg-neutral-800/40 border border-neutral-100 dark:border-neutral-800/60">
       <div class="flex items-center justify-between mb-1">
         <span class="text-xs text-neutral-600 dark:text-neutral-400">今日变化</span>
-        <Icon icon="lucide:git-commit-horizontal" class="w-3.5 h-3.5 text-emerald-500/70" />
+        <Icon icon="lucide:git-commit-horizontal" class="w-3.5 h-3.5 text-neutral-500/70" />
       </div>
-      <div class="text-xl font-bold" :class="overview.nodes_with_changes_today > 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-neutral-800 dark:text-neutral-100'">
+      <div class="text-xl font-bold" :class="overview.nodes_with_changes_today > 0 ? 'text-neutral-600 dark:text-neutral-400' : 'text-neutral-800 dark:text-neutral-100'">
         {{ overview.nodes_with_changes_today }} <span class="text-xs font-normal text-neutral-400">台</span>
       </div>
       <div class="text-xs text-neutral-600 dark:text-neutral-400 mt-0.5">

@@ -29,7 +29,7 @@ const filteredNodes = computed(() => {
   <div class="rounded-lg border border-border/70 bg-card/60 p-4 shadow-xs">
     <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <div class="flex items-center gap-2">
-        <Icon icon="lucide:table-properties" class="size-4 text-emerald-600 dark:text-emerald-400" />
+        <Icon icon="lucide:table-properties" class="size-4 text-neutral-600 dark:text-neutral-400" />
         <h2 class="text-sm font-semibold text-foreground">
           节点成本明细
         </h2>
@@ -45,7 +45,7 @@ const filteredNodes = computed(() => {
           v-model="searchQuery"
           type="text"
           placeholder="搜索节点名称、周期..."
-          class="h-8 w-full rounded-md border border-border/60 bg-background/80 pl-8 pr-3 text-xs text-foreground placeholder:text-muted-foreground focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+          class="h-8 w-full rounded-md border border-border/60 bg-background/80 pl-8 pr-3 text-xs text-foreground placeholder:text-muted-foreground focus:border-neutral-500 focus:outline-none focus:ring-1 focus:ring-neutral-500"
         >
       </div>
     </div>
@@ -78,7 +78,7 @@ const filteredNodes = computed(() => {
           <tr v-if="loading">
             <td colspan="6" class="py-8 text-center text-muted-foreground">
               <div class="flex items-center justify-center gap-2">
-                <Icon icon="lucide:loader-2" class="size-4 animate-spin text-emerald-600" />
+                <Icon icon="lucide:loader-2" class="size-4 animate-spin text-neutral-600" />
                 <span>正在计算成本明细...</span>
               </div>
             </td>
@@ -100,11 +100,11 @@ const filteredNodes = computed(() => {
             <td class="py-2.5 pl-2 font-medium">
               <RouterLink
                 :to="{ name: 'instance-detail', params: { id: node.uuid } }"
-                class="text-foreground transition-colors hover:text-emerald-600 dark:hover:text-emerald-400"
+                class="text-foreground transition-colors hover:text-neutral-600 dark:hover:text-neutral-400"
               >
                 {{ node.name }}
               </RouterLink>
-              <span v-if="node.isFree" class="ml-1.5 inline-block rounded bg-emerald-500/10 px-1 py-0.2 text-xs text-emerald-600 dark:text-emerald-400">
+              <span v-if="node.isFree" class="ml-1.5 inline-block rounded bg-neutral-500/10 px-1 py-0.2 text-xs text-neutral-600 dark:text-neutral-400">
                 免费
               </span>
             </td>
@@ -152,7 +152,7 @@ const filteredNodes = computed(() => {
               <span
                 class="inline-block rounded px-1.5 py-0.5 text-xs"
                 :class="node.autoRenewal
-                  ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
+                  ? 'bg-neutral-500/10 text-neutral-700 dark:text-neutral-300'
                   : 'bg-muted text-muted-foreground'"
               >
                 {{ node.autoRenewal ? '自动续费' : '手动续费' }}

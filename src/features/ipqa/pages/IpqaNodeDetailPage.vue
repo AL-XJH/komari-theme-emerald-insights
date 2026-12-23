@@ -300,7 +300,7 @@ const activeNormalizedReport = computed<IpqaNormalizedReport | null>(() => {
               {{ nameExpanded ? '收起名称' : '展开名称' }}
             </button>
             <span class="font-mono" :title="uuid">UUID: {{ uuid.length > 16 ? `${uuid.slice(0, 8)}…${uuid.slice(-6)}` : uuid }}</span>
-            <button type="button" class="inline-flex items-center gap-1 hover:text-emerald-700 dark:hover:text-emerald-300" aria-label="复制完整 UUID" @click="copyUuid">
+            <button type="button" class="inline-flex items-center gap-1 hover:text-neutral-700 dark:hover:text-neutral-300" aria-label="复制完整 UUID" @click="copyUuid">
               <Icon icon="lucide:copy" class="size-3.5" />{{ copiedUuid ? '已复制' : '复制' }}
             </button>
           </div>
@@ -317,7 +317,7 @@ const activeNormalizedReport = computed<IpqaNormalizedReport | null>(() => {
 
     <!-- Loading State -->
     <div v-if="loading && !currentReport" class="py-16 text-center text-neutral-400">
-      <Icon icon="lucide:loader-2" class="w-8 h-8 animate-spin mx-auto mb-2 text-emerald-500" />
+      <Icon icon="lucide:loader-2" class="w-8 h-8 animate-spin mx-auto mb-2 text-neutral-500" />
       <span class="text-xs">正在加载节点 IPQA 归档数据...</span>
     </div>
 
@@ -337,7 +337,7 @@ const activeNormalizedReport = computed<IpqaNormalizedReport | null>(() => {
 
     <!-- Content -->
     <div v-else-if="currentReport" class="space-y-5" :aria-busy="loading">
-      <p v-if="loading" role="status" class="text-xs text-emerald-700 dark:text-emerald-300">
+      <p v-if="loading" role="status" class="text-xs text-neutral-700 dark:text-neutral-300">
         正在读取所选日期的归档，当前仍显示 {{ currentReport.date }} 快照…
       </p>
       <!-- Navigator: Date selector + IPv4/IPv6 Switch -->
@@ -365,7 +365,7 @@ const activeNormalizedReport = computed<IpqaNormalizedReport | null>(() => {
           :key="tab.key"
           type="button"
           class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium border-b-2 transition-colors whitespace-nowrap cursor-pointer"
-          :class="activeTab === tab.key ? 'border-emerald-500 text-emerald-600 dark:text-emerald-400' : 'border-transparent text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200'"
+          :class="activeTab === tab.key ? 'border-neutral-500 text-neutral-600 dark:text-neutral-400' : 'border-transparent text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200'"
           :aria-pressed="activeTab === tab.key"
           @click="activeTab = tab.key"
         >

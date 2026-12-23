@@ -393,6 +393,7 @@ async function fetchRecords(uuid: string, hours: number, signal: AbortSignal) {
 
   try {
     let result: PingChartData
+    const publicTasksPromise = rpc.getPublicPingTasks().catch(() => null)
     if (metricRpcSupported === false) {
       result = await fetchLegacyRecords(uuid, hours, signal)
     }
@@ -419,7 +420,18 @@ async function fetchRecords(uuid: string, hours: number, signal: AbortSignal) {
 
     remoteData.value = records
     lossRecordsData.value = result.lossRecords ?? []
-    tasks.value = result.tasks
+    const publicTasks = await publicTasksPromise
+    if (signal.aborted)
+      return
+    if (Array.isArray(publicTasks) && publicTasks.length > 0) {
+      const order = new Map(publicTasks.map((task, index) => [Number(task.id), index]))
+      tasks.value = [...result.tasks].sort(
+        (a, b) => (order.get(a.id) ?? Number.MAX_SAFE_INTEGER) - (order.get(b.id) ?? Number.MAX_SAFE_INTEGER),
+      )
+    }
+    else {
+      tasks.value = result.tasks
+    }
 
     if (tasks.value.length > 0 && selectedTaskIds.value.length === 0) {
       const taskIds = tasks.value.map(task => task.id)
@@ -1148,7 +1160,7 @@ watch(
         <TabsList class="w-max h-8 bg-background/60 rounded-md">
           <TabsTrigger
             v-for="view in availableViews" :key="view.label" :value="view.label"
-            class="h-6.5 flex-none shrink-0 text-xs border-none data-[state=active]:text-emerald-600 shadow-none rounded-sm"
+            class="h-6.5 flex-none shrink-0 text-xs border-none data-[state=active]:text-neutral-600 shadow-none rounded-sm"
           >
             {{ view.label }}
           </TabsTrigger>
@@ -1158,14 +1170,14 @@ watch(
       <div class="flex gap-2 items-center">
         <Button
           variant="ghost" size="xs" class="h-7 rounded-sm border-none bg-background/60 hover:bg-background"
-          :class="[selectedTaskIds.length === tasks.length && 'bg-background !text-emerald-600']"
+          :class="[selectedTaskIds.length === tasks.length && 'bg-background !text-neutral-600']"
           @click="showAllTasks"
         >
           全选
         </Button>
         <Button
           variant="ghost" size="xs" class="h-7 rounded-sm border-none bg-background/60 hover:bg-background"
-          :class="[!selectedTaskIds.length && 'bg-background !text-emerald-600']"
+          :class="[!selectedTaskIds.length && 'bg-background !text-neutral-600']"
           @click="hideAllTasks"
         >
           全不选
@@ -1190,7 +1202,7 @@ watch(
         >
           <div
             v-for="task in latestValues" :key="task.id"
-            class="flex cursor-pointer select-none items-center gap-3 rounded-md p-2 transition-all bg-background/60 hover:bg-background hover:shadow-[0_0_0_1px] hover:shadow-emerald-600/10"
+            class="flex cursor-pointer select-none items-center gap-3 rounded-md p-2 transition-all bg-background/60 hover:bg-background hover:shadow-[0_0_0_1px] hover:shadow-neutral-600/10"
             :class="[
               !selectedTaskIds.includes(task.id) && 'opacity-30',
             ]"
@@ -1272,14 +1284,14 @@ watch(
           <!-- 延迟可视化开关 -->
           <Button
             variant="ghost" size="xs" class="h-7 rounded-sm border-none bg-background/60 hover:bg-background"
-            :class="[showDelay && 'bg-background !text-emerald-600']" @click="showDelay = !showDelay"
+            :class="[showDelay && 'bg-background !text-neutral-600']" @click="showDelay = !showDelay"
           >
             延迟
           </Button>
           <!-- 丢包可视化开关 -->
           <Button
             variant="ghost" size="xs" class="h-7 rounded-sm border-none bg-background/60 hover:bg-background"
-            :class="[showLoss && 'bg-background !text-emerald-600']" @click="showLoss = !showLoss"
+            :class="[showLoss && 'bg-background !text-neutral-600']" @click="showLoss = !showLoss"
           >
             丢包
           </Button>
@@ -1287,7 +1299,7 @@ watch(
           <div class="flex gap-2 items-center">
             <Button
               variant="ghost" size="xs" class="h-7 rounded-sm border-none bg-background/60 hover:bg-background"
-              :class="[cutPeak && 'bg-background !text-emerald-600']" @click="cutPeak = !cutPeak"
+              :class="[cutPeak && 'bg-background !text-neutral-600']" @click="cutPeak = !cutPeak"
             >
               平滑峰值
             </Button>

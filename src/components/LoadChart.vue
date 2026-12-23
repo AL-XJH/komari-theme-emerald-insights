@@ -941,7 +941,7 @@ onMounted(() => {
       <TabsList class="h-8 bg-background/60 pointer-events-auto rounded-md">
         <TabsTrigger
           v-for="view in availableViews" :key="view.label" :value="view.label"
-          class="h-6.5 text-xs border-none data-[state=active]:text-emerald-600 shadow-none rounded-sm"
+          class="h-6.5 text-xs border-none data-[state=active]:text-neutral-600 shadow-none rounded-sm"
         >
           {{ view.label }}
         </TabsTrigger>

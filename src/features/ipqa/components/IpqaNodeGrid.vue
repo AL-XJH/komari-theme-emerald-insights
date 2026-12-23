@@ -33,7 +33,7 @@ function getStatusBadge(status: string): { label: string, color: string } {
   switch (status) {
     case 'ok':
     case 'fresh':
-      return { label: '运行正常', color: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300' }
+      return { label: '运行正常', color: 'bg-neutral-50 text-neutral-700 dark:bg-neutral-950/40 dark:text-neutral-300' }
     case 'pending_today':
       return { label: '等待生成', color: 'bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300' }
     case 'not_installed':
@@ -84,7 +84,7 @@ function findAi(node: IpqaNodeOverview, ...names: string[]) {
     <div
       v-for="node in nodes"
       :key="node.uuid"
-      class="p-4 rounded-xl bg-white/80 dark:bg-neutral-900/80 border border-neutral-200/80 dark:border-neutral-800/80 shadow-xs flex flex-col justify-between hover:border-emerald-500/50 transition-colors"
+      class="p-4 rounded-xl bg-white/80 dark:bg-neutral-900/80 border border-neutral-200/80 dark:border-neutral-800/80 shadow-xs flex flex-col justify-between hover:border-neutral-500/50 transition-colors"
     >
       <!-- Top: Node Name & Status -->
       <div>
@@ -219,7 +219,7 @@ function findAi(node: IpqaNodeOverview, ...names: string[]) {
         </span>
         <RouterLink
           :to="`/ip-quality/${node.uuid}`"
-          class="inline-flex items-center gap-1 font-medium text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors"
+          class="inline-flex items-center gap-1 font-medium text-neutral-600 dark:text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-300 transition-colors"
         >
           <span>查看详情</span>
           <Icon icon="lucide:arrow-right" class="w-3.5 h-3.5" />

@@ -28,7 +28,7 @@ defineExpose({
     <!-- Header -->
     <div class="flex items-center justify-between mb-3">
       <div class="flex items-center gap-2">
-        <div class="p-2 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+        <div class="p-2 rounded-xl bg-neutral-500/10 text-neutral-600 dark:text-neutral-400">
           <Icon icon="lucide:activity" class="w-5 h-5" />
         </div>
         <div>
@@ -42,7 +42,7 @@ defineExpose({
             />
             <span
               v-else-if="fleetView.fleetUptimeRatio !== null"
-              class="text-xs font-medium px-2 py-0.5 rounded-full transition-colors bg-emerald-100/70 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300"
+              class="text-xs font-medium px-2 py-0.5 rounded-full transition-colors bg-neutral-100/70 text-neutral-700 dark:bg-neutral-950/50 dark:text-neutral-300"
             >
               Fleet {{ fleetView.fleetUptimeText }}
             </span>
@@ -66,12 +66,12 @@ defineExpose({
         在线率历史未就绪（已优雅降级）
       </p>
       <p class="text-neutral-600 dark:text-neutral-400 max-w-[320px] mb-3.5 leading-relaxed">
-        当前未检测到配套插件。您可前往 Komari 管理后台<b>「插件商店」</b>直接搜索并安装 <code class="px-1 py-0.5 rounded bg-neutral-100 dark:bg-neutral-800 font-mono text-emerald-600 dark:text-emerald-400 font-semibold">Availability History</code>；亦可通过 GitHub 手动下载安装，以此解锁完整的 30 天真实在线率体验。
+        当前未检测到配套插件。您可前往 Komari 管理后台<b>「插件商店」</b>直接搜索并安装 <code class="px-1 py-0.5 rounded bg-neutral-100 dark:bg-neutral-800 font-mono text-neutral-600 dark:text-neutral-400 font-semibold">Availability History</code>；亦可通过 GitHub 手动下载安装，以此解锁完整的 30 天真实在线率体验。
       </p>
       <div class="flex items-center gap-2 flex-wrap justify-center">
         <a
           href="/admin"
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-medium transition-colors shadow-xs"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-neutral-600 hover:bg-neutral-700 text-white font-medium transition-colors shadow-xs"
         >
           <Icon icon="lucide:shopping-bag" class="w-3.5 h-3.5" />
           <span>前往插件商店安装</span>
@@ -141,7 +141,7 @@ defineExpose({
           <div class="flex items-center gap-2 mb-1">
             <span
               class="w-2 h-2 rounded-full shrink-0"
-              :class="node.isLiveOnline ? 'bg-emerald-500' : 'bg-rose-500'"
+              :class="node.isLiveOnline ? 'bg-neutral-500' : 'bg-rose-500'"
               :title="node.isLiveOnline ? '当前在线' : '当前离线'"
             />
             <span class="font-medium text-neutral-800 dark:text-neutral-200 truncate">
@@ -153,7 +153,7 @@ defineExpose({
           <div class="w-full bg-neutral-100 dark:bg-neutral-800 h-1.5 rounded-full overflow-hidden">
             <div
               class="h-full rounded-full transition-all duration-300"
-              :class="node.uptimeRatio !== null && node.uptimeRatio >= 0.99 ? 'bg-emerald-500' : (node.uptimeRatio !== null && node.uptimeRatio >= 0.95 ? 'bg-amber-500' : (node.uptimeRatio !== null ? 'bg-rose-500' : 'bg-transparent'))"
+              :class="node.uptimeRatio !== null && node.uptimeRatio >= 0.99 ? 'bg-neutral-500' : (node.uptimeRatio !== null && node.uptimeRatio >= 0.95 ? 'bg-amber-500' : (node.uptimeRatio !== null ? 'bg-rose-500' : 'bg-transparent'))"
               :style="{ width: `${(node.uptimeRatio ?? 0) * 100}%` }"
             />
           </div>
@@ -167,9 +167,9 @@ defineExpose({
           <div
             class="text-xs"
             :class="{
-              'text-emerald-600 dark:text-emerald-400': node.hasData && node.coverageDays >= 28,
+              'text-neutral-600 dark:text-neutral-400': node.hasData && node.coverageDays >= 28,
               'text-amber-600 dark:text-amber-400': node.hasData && node.coverageDays >= 1 && node.coverageDays < 28,
-              'text-neutral-600 dark:text-neutral-400': !node.hasData || node.coverageDays < 1,
+              'text-muted-foreground': !node.hasData || node.coverageDays < 1,
             }"
           >
             {{ node.coverageText }}
@@ -184,7 +184,7 @@ defineExpose({
       class="mt-4 pt-3 border-t border-neutral-100 dark:border-neutral-800/80 flex items-center justify-between text-xs text-neutral-600 dark:text-neutral-400"
     >
       <span>跟踪节点: {{ fleetView.coveredNodes }} / {{ fleetView.totalNodes }} 台</span>
-      <span :class="fleetView.fleetUptimeRatio !== null ? 'text-emerald-600 dark:text-emerald-400' : 'text-neutral-600 dark:text-neutral-400'">
+      <span :class="fleetView.fleetUptimeRatio !== null ? 'text-neutral-600 dark:text-neutral-400' : 'text-neutral-600 dark:text-neutral-400'">
         30 天在线率 {{ fleetView.fleetUptimeText }}
       </span>
     </div>

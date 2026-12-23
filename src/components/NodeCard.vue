@@ -44,13 +44,13 @@ const tagDisplay = computed(() => getNodeTagDisplay(props.node, appStore.lang))
 <template>
   <CardX
     hoverable
-    class="node-card h-full w-full cursor-pointer border-none shadow-[0_0_0_1px] shadow-transparent transition-[background-color,box-shadow,translate] duration-200 rounded-md bg-background/60 hover:bg-background hover:shadow-emerald-600/10 hover:shadow-[0_0_20px,0_0_0_1px] motion-safe:hover:-translate-y-0.5 hover:z-1"
+    class="node-card h-full w-full cursor-pointer border-none shadow-[0_0_0_1px] shadow-transparent transition-[background-color,box-shadow,translate] duration-200 rounded-md bg-background/60 hover:bg-background hover:shadow-neutral-600/10 hover:shadow-[0_0_20px,0_0_0_1px] motion-safe:hover:-translate-y-0.5 hover:z-1"
     :class="[!props.node.online && 'shadow-[0_0_0_1px] !shadow-red-600/20']"
     @click="emit('click')"
   >
     <template #header>
       <div class="flex gap-2 min-w-0 items-center">
-        <div class="size-2 rounded-full" :class="[props.node.online ? 'bg-emerald-600' : 'bg-red-600']" />
+        <div class="size-2 rounded-full" :class="[props.node.online ? 'bg-neutral-600' : 'bg-red-600']" />
         <RouterLink
           :to="{ name: 'instance-detail', params: { id: props.node.uuid } }"
           class="text-md font-bold flex-1 min-w-0 truncate rounded-sm focus-visible:outline-2 focus-visible:outline-ring"
@@ -95,7 +95,7 @@ const tagDisplay = computed(() => getNodeTagDisplay(props.node, appStore.lang))
           <div class="flex flex-col gap-1">
             <div class="w-full text-xs flex flex-row justify-between">
               <span class="flex items-center gap-1 text-muted-foreground">
-                <Icon icon="lucide:memory-stick" class="size-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+                <Icon icon="lucide:memory-stick" class="size-3.5 text-neutral-600 dark:text-neutral-400" aria-hidden="true" />
                 内存
               </span>
               <span>{{ memPercentage.toFixed(1) }}%</span>
@@ -128,11 +128,11 @@ const tagDisplay = computed(() => getNodeTagDisplay(props.node, appStore.lang))
               role="img"
               :aria-label="`实时网速比例：上行 ${speedShare.up.toFixed(1)}%，下行 ${speedShare.down.toFixed(1)}%`"
             >
-              <div class="h-full bg-emerald-500 transition-[width] duration-300" :style="{ width: `${speedShare.up}%` }" data-speed-up-share />
+              <div class="h-full bg-neutral-500 transition-[width] duration-300" :style="{ width: `${speedShare.up}%` }" data-speed-up-share />
               <div class="h-full bg-blue-500 transition-[width] duration-300" :style="{ width: `${speedShare.down}%` }" data-speed-down-share />
             </div>
             <div class="flex min-w-0 gap-2 whitespace-nowrap text-[11px] leading-4 tabular-nums">
-              <div class="flex min-w-0 flex-1 items-center gap-0.5 text-emerald-700 dark:text-emerald-400" aria-label="上行网速">
+              <div class="flex min-w-0 flex-1 items-center gap-0.5 text-neutral-700 dark:text-neutral-400" aria-label="上行网速">
                 <svg class="size-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 6-6 6 6" /></svg>
                 <span class="truncate" :title="props.node.online ? formatBytesPerSecond(props.node.net_out ?? 0) : '离线'">{{ props.node.online ? formatBytesPerSecond(props.node.net_out ?? 0) : '—' }}</span>
               </div>
@@ -173,7 +173,7 @@ const tagDisplay = computed(() => getNodeTagDisplay(props.node, appStore.lang))
         <div v-if="tagDisplay.trafficResetTag" class="flex min-w-0 justify-center">
           <Badge
             variant="outline"
-            class="!text-[10px] max-w-full min-w-0 shrink rounded bg-emerald-500/5 text-emerald-700 dark:text-emerald-400 border-emerald-500/20 px-1 inline-flex items-center justify-start gap-0.5"
+            class="!text-[10px] max-w-full min-w-0 shrink rounded bg-neutral-500/5 text-neutral-700 dark:text-neutral-400 border-neutral-500/20 px-1 inline-flex items-center justify-start gap-0.5"
             :title="tagDisplay.trafficResetTooltip || undefined"
           >
             <Icon icon="lucide:calendar-clock" class="size-3 shrink-0" />

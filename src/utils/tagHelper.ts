@@ -209,7 +209,7 @@ export function getExpireTextClass(expiredAt: string | number | undefined): stri
     return 'text-yellow-600 dark:text-yellow-400'
   if (status === 'long_term')
     return 'text-muted-foreground'
-  return '' // text-emerald-600 dark:text-emerald-400
+  return '' // text-neutral-600 dark:text-neutral-400
 }
 
 /**

@@ -104,7 +104,7 @@ function restorePingFocus(event: Event) {
         <Button
           v-for="group in nodesStore.groups" :key="group"
           variant="outline" size="sm" :aria-pressed="appStore.nodeSelectedGroup === group"
-          :class="appStore.nodeSelectedGroup === group && 'text-emerald-600'"
+          :class="appStore.nodeSelectedGroup === group && 'text-neutral-600'"
           @click="appStore.nodeSelectedGroup = appStore.nodeSelectedGroup === group ? 'all' : group"
         >
           {{ group }}
@@ -139,7 +139,7 @@ function restorePingFocus(event: Event) {
     <Dialog v-model:open="pingDialogOpen">
       <DialogContent
         v-if="selectedPing"
-        class="max-w-6xl gap-0 overflow-hidden border-emerald-600/10 p-0 shadow-[0_0_2rem] shadow-emerald-800/10 bg-background"
+        class="max-w-6xl gap-0 overflow-hidden border-neutral-600/10 p-0 shadow-[0_0_2rem] shadow-neutral-800/10 bg-background"
         @close-auto-focus="restorePingFocus"
       >
         <DialogHeader class="flex h-13 flex-row items-center px-4">
@@ -152,7 +152,7 @@ function restorePingFocus(event: Event) {
           <div class="absolute inset-0 mx-0 max-w-none overflow-hidden bg-slate-50 dark:bg-slate-900/50 -z-9 zoom-90">
             <div class="absolute top-0 left-1/2 -ml-152 h-100 w-325 dark:mask-[linear-gradient(white,transparent)]">
               <div
-                class="absolute inset-0 bg-linear-to-r from-emerald-500 to-lime-300 mask-[radial-gradient(farthest-side_at_top,white,transparent)] opacity-40 dark:from-emerald-500/30 dark:to-lime-300/30 dark:opacity-100"
+                class="absolute inset-0 bg-linear-to-r from-neutral-500 to-neutral-300 mask-[radial-gradient(farthest-side_at_top,white,transparent)] opacity-40 dark:from-neutral-500/30 dark:to-neutral-300/30 dark:opacity-100"
               >
                 <svg
                   aria-hidden="true"

@@ -32,13 +32,13 @@ function pointStatus(point: typeof timeline.value[number]): string {
   <section class="min-w-0 rounded-xl border border-neutral-200 bg-white/80 p-4 dark:border-neutral-800 dark:bg-neutral-900/80" :aria-label="`${definition.label}历史时间轴`">
     <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
       <h3 class="flex items-center gap-2 text-sm font-semibold">
-        <Icon :icon="definition.icon" class="size-4 text-emerald-500" />
+        <Icon :icon="definition.icon" class="size-4 text-neutral-500" />
         {{ definition.label }}
       </h3>
       <span class="text-xs text-neutral-500 dark:text-neutral-400">{{ changedCount }} 个变化日 · {{ points.length }} / {{ timeline.length }} 个日期</span>
     </div>
     <div v-if="timeline.length" class="mb-3 flex items-stretch gap-2 overflow-x-auto pb-2" aria-label="关键日期">
-      <div v-for="point in points" :key="point.date" class="shrink-0 rounded-lg border px-3 py-2 text-xs" :class="!point.report ? 'border-amber-300 dark:border-amber-800' : point.changed ? 'border-emerald-300 bg-emerald-50/50 dark:border-emerald-800 dark:bg-emerald-950/30' : 'border-neutral-200 dark:border-neutral-700'">
+      <div v-for="point in points" :key="point.date" class="shrink-0 rounded-lg border px-3 py-2 text-xs" :class="!point.report ? 'border-amber-300 dark:border-amber-800' : point.changed ? 'border-neutral-300 bg-neutral-50/50 dark:border-neutral-800 dark:bg-neutral-950/30' : 'border-neutral-200 dark:border-neutral-700'">
         <button type="button" class="block font-mono font-medium underline-offset-4 hover:underline" :aria-label="`查看 ${point.date} 快照`" @click="emit('selectDate', point.date)">
           {{ point.date }}
         </button>
@@ -48,7 +48,7 @@ function pointStatus(point: typeof timeline.value[number]): string {
         <p v-if="point.changed && point.semanticChanges.some(change => change.severity === 'CRITICAL')" class="mt-1 text-rose-700 dark:text-rose-300">
           关键变更
         </p>
-        <button v-if="point.changed && point.previousDate" type="button" class="mt-1 text-emerald-700 underline dark:text-emerald-300" @click="emit('compare', point.previousDate, point.date)">
+        <button v-if="point.changed && point.previousDate" type="button" class="mt-1 text-neutral-700 underline dark:text-neutral-300" @click="emit('compare', point.previousDate, point.date)">
           对比变化前后
         </button>
       </div>
@@ -56,7 +56,7 @@ function pointStatus(point: typeof timeline.value[number]): string {
     <p v-if="hiddenChanges > 0" class="mb-2 text-xs text-amber-700 dark:text-amber-300">
       另有 {{ hiddenChanges }} 个变化日已折叠，展开可查看全部。
     </p>
-    <button v-if="timeline.length > 8" type="button" class="mb-3 text-xs text-emerald-700 underline dark:text-emerald-300" :aria-expanded="expanded" @click="expanded = !expanded">
+    <button v-if="timeline.length > 8" type="button" class="mb-3 text-xs text-neutral-700 underline dark:text-neutral-300" :aria-expanded="expanded" @click="expanded = !expanded">
       {{ expanded ? '恢复变化感知采样' : '展开完整时间轴' }}
     </button>
     <div v-if="fields.length && columns.length" class="max-h-96 overflow-auto rounded-lg border border-neutral-100 dark:border-neutral-800" tabindex="0" :aria-label="`${definition.label}历史数据表，可横向滚动`">

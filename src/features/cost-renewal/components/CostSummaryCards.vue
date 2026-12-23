@@ -17,7 +17,7 @@ const cards = computed(() => [
       ? `覆盖全部 ${props.summary.totalNodeCount} 台节点`
       : `基于 ${props.summary.pricedNodeCount}/${props.summary.totalNodeCount} 台有效计价节点`,
     icon: 'lucide:coins',
-    accent: 'text-emerald-600 dark:text-emerald-400',
+    accent: 'text-neutral-600 dark:text-neutral-400',
   },
   {
     label: '年度预算（CNY）',
@@ -50,7 +50,7 @@ const cards = computed(() => [
     <div
       v-for="card in cards"
       :key="card.label"
-      class="flex flex-col justify-between rounded-lg border border-border/70 bg-card/60 p-4 shadow-xs transition-colors hover:border-emerald-500/40"
+      class="flex flex-col justify-between rounded-lg border border-border/70 bg-card/60 p-4 shadow-xs transition-colors hover:border-neutral-500/40"
     >
       <div class="flex items-center justify-between">
         <span class="text-xs font-medium text-muted-foreground">{{ card.label }}</span>

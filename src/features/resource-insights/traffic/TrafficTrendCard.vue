@@ -133,7 +133,7 @@ const chartOption = computed(() => {
           return html
         }
         html += `<div style="display:flex;justify-content:space-between;gap:16px;margin:2px 0;">`
-        html += `<span style="color:#10b981;">● 下行流量:</span><strong>${day.downloadBytes !== null ? formatBytes(day.downloadBytes) : '--'}</strong></div>`
+        html += `<span style="color:#6b7280;">● 下行流量:</span><strong>${day.downloadBytes !== null ? formatBytes(day.downloadBytes) : '--'}</strong></div>`
         html += `<div style="display:flex;justify-content:space-between;gap:16px;margin:2px 0;">`
         html += `<span style="color:#0ea5e9;">● 上行流量:</span><strong>${day.uploadBytes !== null ? formatBytes(day.uploadBytes) : '--'}</strong></div>`
         html += `<div style="display:flex;justify-content:space-between;gap:16px;margin-top:4px;border-top:1px solid ${splitLineColor};padding-top:4px;">`
@@ -175,7 +175,7 @@ const chartOption = computed(() => {
         type: 'bar',
         stack: 'traffic',
         barMaxWidth: 18,
-        itemStyle: { color: '#10b981', borderRadius: [0, 0, 2, 2] },
+        itemStyle: { color: '#6b7280', borderRadius: [0, 0, 2, 2] },
         data: downloads,
       },
       {
@@ -273,7 +273,7 @@ const rangeSummary = computed(() => {
     <!-- Header -->
     <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-2">
-        <Icon icon="lucide:activity" class="size-4 text-emerald-600 dark:text-emerald-400" />
+        <Icon icon="lucide:activity" class="size-4 text-neutral-600 dark:text-neutral-400" />
         <h2 class="text-sm font-semibold text-foreground">
           每日流量趋势
         </h2>
@@ -316,7 +316,7 @@ const rangeSummary = computed(() => {
             :title="getRangeTooltip(opt.value)"
             class="rounded px-2 py-1 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40"
             :class="selectedRange === opt.value
-              ? 'bg-background text-emerald-700 dark:text-emerald-300 shadow-xs'
+              ? 'bg-background text-neutral-700 dark:text-neutral-300 shadow-xs'
               : 'text-muted-foreground hover:text-foreground'"
             @click="selectedRange = opt.value"
           >
@@ -339,9 +339,9 @@ const rangeSummary = computed(() => {
       <div v-else class="flex flex-wrap items-center gap-x-3 gap-y-1">
         <span class="font-medium text-muted-foreground">{{ rangeSummary.label }}:</span>
         <div class="flex items-center gap-1.5">
-          <span class="inline-block size-2 rounded-full bg-emerald-500" />
+          <span class="inline-block size-2 rounded-full bg-neutral-500" />
           <span class="text-muted-foreground text-xs">下行</span>
-          <span class="font-semibold text-emerald-600 dark:text-emerald-400">{{ formatBytes(rangeSummary.down) }}</span>
+          <span class="font-semibold text-neutral-600 dark:text-neutral-400">{{ formatBytes(rangeSummary.down) }}</span>
         </div>
         <div class="flex items-center gap-1.5">
           <span class="inline-block size-2 rounded-full bg-sky-500" />
@@ -390,14 +390,14 @@ const rangeSummary = computed(() => {
         class="absolute inset-0 z-10 flex items-center justify-center rounded-xl bg-background/60"
       >
         <div class="flex items-center gap-2 rounded-lg bg-card/90 px-3 py-1.5 text-xs text-muted-foreground shadow-xs border border-border/50">
-          <Icon icon="lucide:loader-2" class="size-4 animate-spin text-emerald-600" />
+          <Icon icon="lucide:loader-2" class="size-4 animate-spin text-neutral-600" />
           <span>正在重新聚合流量数据...</span>
         </div>
       </div>
 
       <Transition name="panel">
         <div v-if="trafficView.state === 'loading' && !refreshing" key="loading" class="flex h-64 items-center justify-center" role="status" aria-label="正在加载流量数据">
-          <Icon icon="lucide:loader-2" class="size-6 motion-safe:animate-spin text-emerald-600" />
+          <Icon icon="lucide:loader-2" class="size-6 motion-safe:animate-spin text-neutral-600" />
         </div>
 
         <div

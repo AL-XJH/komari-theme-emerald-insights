@@ -30,10 +30,10 @@ export function getRiskColor(category: RiskCategory): {
       }
     case 'Low':
       return {
-        bg: 'bg-emerald-50 dark:bg-emerald-950/40',
-        text: 'text-emerald-700 dark:text-emerald-300',
-        border: 'border-emerald-200 dark:border-emerald-900/60',
-        dot: 'bg-emerald-500',
+        bg: 'bg-neutral-50 dark:bg-neutral-950/40',
+        text: 'text-neutral-700 dark:text-neutral-300',
+        border: 'border-neutral-200 dark:border-neutral-900/60',
+        dot: 'bg-neutral-500',
       }
     default:
       return {
@@ -64,7 +64,7 @@ function getScoreCls(category: RiskCategory): string {
     case 'Medium':
       return 'bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 font-medium'
     case 'Low':
-      return 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300 font-medium'
+      return 'bg-neutral-50 text-neutral-700 dark:bg-neutral-950/50 dark:text-neutral-300 font-medium'
     default:
       return 'bg-neutral-100 text-neutral-400 dark:bg-neutral-800 dark:text-neutral-500 font-mono'
   }
@@ -260,7 +260,7 @@ export function evaluateProviderScore(
  * - 机房 (Data Center / Hosting) -> 红色字 (text-rose-600 dark:text-rose-400)
  * - 商业 (Business / Commercial) -> 黄色 (text-amber-600 dark:text-amber-400)
  * - 其他 (Other / 其它) -> 黄色 (text-amber-600 dark:text-amber-400)
- * - 家宽 (Residential / Home Broadband / ISP) -> 绿色 (text-emerald-600 dark:text-emerald-400)
+ * - 家宽 (Residential / Home Broadband / ISP) -> 绿色 (text-neutral-600 dark:text-neutral-400)
  * - 缺失 / 空数据 -> 灰色 (text-neutral-400 dark:text-neutral-500)
  */
 export function getTypeColorClass(val: unknown): string {
@@ -318,7 +318,7 @@ export function getTypeColorClass(val: unknown): string {
     || lower === 'isp'
     || lower === 'broadband'
   ) {
-    return 'text-emerald-600 dark:text-emerald-400'
+    return 'text-neutral-600 dark:text-neutral-400'
   }
 
   // 4. 其他 / 其它分类 -> 黄色

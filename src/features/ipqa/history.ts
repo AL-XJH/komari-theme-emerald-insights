@@ -138,7 +138,7 @@ export function projectSnapshot(entry: HistoryEntry, ipVersion: IpVersion, secti
         }
         else if (cell.value === false) {
           cell.text = '未检出'
-          cell.cls = 'text-emerald-700 dark:text-emerald-300'
+          cell.cls = 'text-neutral-700 dark:text-neutral-300'
         }
       }
       break

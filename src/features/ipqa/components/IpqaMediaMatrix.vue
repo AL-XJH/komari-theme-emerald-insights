@@ -29,7 +29,7 @@ function getMediaUnlock(node: IpqaNodeOverview, serviceKeys: string[], isAi: boo
   <div class="p-4 rounded-xl bg-neutral-50/50 dark:bg-neutral-800/30 border border-neutral-200/80 dark:border-neutral-800 flex flex-col h-full">
     <div class="flex items-center justify-between mb-3">
       <div class="flex items-center gap-2">
-        <Icon icon="lucide:tv" class="w-4 h-4 text-emerald-500" />
+        <Icon icon="lucide:tv" class="w-4 h-4 text-neutral-500" />
         <h4 class="font-semibold text-xs text-neutral-800 dark:text-neutral-200">
           流媒体与 AI 解锁能力矩阵
         </h4>
@@ -40,7 +40,7 @@ function getMediaUnlock(node: IpqaNodeOverview, serviceKeys: string[], isAi: boo
         <button
           type="button"
           class="rounded px-2 py-0.5 text-xs font-medium transition-colors"
-          :class="selectedIpVersion === 'v4' ? 'bg-white dark:bg-neutral-700 text-emerald-600 dark:text-emerald-300 shadow-xs' : 'text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200'"
+          :class="selectedIpVersion === 'v4' ? 'bg-white dark:bg-neutral-700 text-neutral-600 dark:text-neutral-300 shadow-xs' : 'text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200'"
           @click="selectedIpVersion = 'v4'"
         >
           IPv4
@@ -48,7 +48,7 @@ function getMediaUnlock(node: IpqaNodeOverview, serviceKeys: string[], isAi: boo
         <button
           type="button"
           class="rounded px-2 py-0.5 text-xs font-medium transition-colors"
-          :class="selectedIpVersion === 'v6' ? 'bg-white dark:bg-neutral-700 text-emerald-600 dark:text-emerald-300 shadow-xs' : 'text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200'"
+          :class="selectedIpVersion === 'v6' ? 'bg-white dark:bg-neutral-700 text-neutral-600 dark:text-neutral-300 shadow-xs' : 'text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200'"
           @click="selectedIpVersion = 'v6'"
         >
           IPv6
@@ -57,7 +57,7 @@ function getMediaUnlock(node: IpqaNodeOverview, serviceKeys: string[], isAi: boo
     </div>
 
     <div class="flex flex-wrap gap-x-3 gap-y-1 mb-2 text-xs">
-      <span class="text-emerald-700 dark:text-emerald-300">✓ 已解锁</span>
+      <span class="text-neutral-700 dark:text-neutral-300">✓ 已解锁</span>
       <span class="text-yellow-700 dark:text-yellow-300">⚡ DNS 解锁</span>
       <span class="text-amber-700 dark:text-amber-300">⊖ 受限</span>
       <span class="text-rose-600 dark:text-rose-400">× 未解锁</span>

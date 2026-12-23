@@ -5,7 +5,7 @@
     >
       <div class="absolute top-0 left-1/2 -ml-152 h-100 w-325 dark:mask-[linear-gradient(white,transparent)]">
         <div
-          class="absolute inset-0 bg-linear-to-r from-emerald-500 to-lime-300 mask-[radial-gradient(farthest-side_at_top,white,transparent)] opacity-40 dark:from-emerald-500/30 dark:to-lime-300/30 dark:opacity-100"
+          class="absolute inset-0 bg-linear-to-r from-neutral-500 to-neutral-300 mask-[radial-gradient(farthest-side_at_top,white,transparent)] opacity-40 dark:from-neutral-500/30 dark:to-neutral-300/30 dark:opacity-100"
         >
           <svg
             aria-hidden="true"

@@ -119,11 +119,11 @@ function swapDates() {
 <template>
   <div class="min-w-0 space-y-4 text-neutral-800 dark:text-neutral-200">
     <button type="button" class="flex w-full items-center justify-between gap-2 rounded-xl border border-neutral-200 bg-white/80 p-4 text-left dark:border-neutral-800 dark:bg-neutral-900/80" :aria-expanded="expanded" @click="expanded = !expanded">
-      <span class="flex items-center gap-2 text-sm font-semibold"><Icon icon="lucide:history" class="size-4 text-emerald-500" />历史时间轴与快照对比 · {{ ipVersion }}</span>
+      <span class="flex items-center gap-2 text-sm font-semibold"><Icon icon="lucide:history" class="size-4 text-neutral-500" />历史时间轴与快照对比 · {{ ipVersion }}</span>
       <Icon :icon="expanded ? 'lucide:chevron-up' : 'lucide:chevron-down'" class="size-4 shrink-0" />
     </button>
     <template v-if="expanded">
-      <div class="space-y-3 rounded-xl border border-emerald-200 bg-emerald-50/40 p-4 dark:border-emerald-900 dark:bg-emerald-950/20">
+      <div class="space-y-3 rounded-xl border border-neutral-200 bg-neutral-50/40 p-4 dark:border-neutral-900 dark:bg-neutral-950/20">
         <p class="text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
           各项目独立采用变化感知采样：优先保留首尾与实际属性变化日，再补充稳定日期。每天一个快照，日内变化请查看 IPQA 原始归档；相邻日期指相邻可用归档日。范围以最新归档为基准。
         </p>
@@ -134,7 +134,7 @@ function swapDates() {
             </select>
           </label>
           <span>{{ entries.length }} / {{ availableDates.length }} 个日期 · {{ hasMore ? '尚有更早归档' : '已到归档起点' }}</span>
-          <button v-if="hasMore" type="button" class="text-emerald-700 underline disabled:opacity-50 dark:text-emerald-300" :disabled="loading || loadingMore" @click="emit('loadMore')">
+          <button v-if="hasMore" type="button" class="text-neutral-700 underline disabled:opacity-50 dark:text-neutral-300" :disabled="loading || loadingMore" @click="emit('loadMore')">
             {{ loadingMore ? '正在加载更早日期…' : '加载更早归档' }}
           </button>
         </div>
@@ -152,7 +152,7 @@ function swapDates() {
         <section ref="comparisonElement" class="scroll-mt-6 space-y-3 rounded-xl border border-neutral-200 bg-white/80 p-4 dark:border-neutral-800 dark:bg-neutral-900/80" aria-label="历史快照对比">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h3 class="flex items-center gap-2 text-sm font-semibold">
-              <Icon icon="lucide:git-compare-arrows" class="size-4 text-emerald-500" />快照对比
+              <Icon icon="lucide:git-compare-arrows" class="size-4 text-neutral-500" />快照对比
             </h3>
             <label class="flex items-center gap-1.5 text-xs"><input v-model="showUnchanged" type="checkbox">显示未变化项目</label>
           </div>

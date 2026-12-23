@@ -23,7 +23,7 @@ function getSeverityBadge(sev: string): { label: string, color: string } {
   <div class="p-4 rounded-xl bg-neutral-50/50 dark:bg-neutral-800/30 border border-neutral-200/80 dark:border-neutral-800">
     <div class="flex items-center justify-between mb-3">
       <div class="flex items-center gap-2">
-        <Icon icon="lucide:history" class="w-4 h-4 text-emerald-500" />
+        <Icon icon="lucide:history" class="w-4 h-4 text-neutral-500" />
         <h4 class="font-semibold text-xs text-neutral-800 dark:text-neutral-200">
           最近属性与风险变动
         </h4>
@@ -34,7 +34,7 @@ function getSeverityBadge(sev: string): { label: string, color: string } {
     </div>
 
     <div v-if="changes.length === 0" class="py-6 text-center text-xs text-neutral-600 dark:text-neutral-400">
-      <Icon icon="lucide:shield-check" class="w-6 h-6 mx-auto mb-1.5 opacity-40 text-emerald-500" />
+      <Icon icon="lucide:shield-check" class="w-6 h-6 mx-auto mb-1.5 opacity-40 text-neutral-500" />
       <span>暂无符合插件告警等级的近期变动记录</span>
     </div>
 

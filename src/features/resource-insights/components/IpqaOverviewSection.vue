@@ -264,7 +264,7 @@ watch(
         href="https://github.com/Chen017/IP-Quality-Archive"
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-medium transition-colors"
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-neutral-500/10 hover:bg-neutral-500/20 text-neutral-600 dark:text-neutral-400 text-xs font-medium transition-colors"
       >
         <Icon icon="lucide:external-link" class="w-3.5 h-3.5" />
         <span>查看 IP-Quality-Archive 安装说明</span>

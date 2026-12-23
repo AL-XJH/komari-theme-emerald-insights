@@ -46,7 +46,7 @@ function handleDateChange(val: any) {
         <span class="text-xs text-muted-foreground hidden sm:inline">检测存档日期:</span>
         <SelectRoot :model-value="props.currentDate" @update:model-value="handleDateChange">
           <SelectTrigger
-            class="group inline-flex h-8 min-w-[150px] items-center justify-between gap-2 rounded-md border border-border/60 bg-background/80 px-2.5 text-xs font-medium text-foreground shadow-xs transition-colors hover:border-emerald-500/60 hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/25 data-[state=open]:border-emerald-500 data-[state=open]:ring-2 data-[state=open]:ring-emerald-500/15 cursor-pointer"
+            class="group inline-flex h-8 min-w-[150px] items-center justify-between gap-2 rounded-md border border-border/60 bg-background/80 px-2.5 text-xs font-medium text-foreground shadow-xs transition-colors hover:border-neutral-500/60 hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-500/25 data-[state=open]:border-neutral-500 data-[state=open]:ring-2 data-[state=open]:ring-neutral-500/15 cursor-pointer"
             aria-label="选择检测存档日期"
           >
             <div class="flex items-center gap-1.5 min-w-0 truncate">
@@ -71,7 +71,7 @@ function handleDateChange(val: any) {
                   v-for="d in dates"
                   :key="d"
                   :value="d"
-                  class="relative flex h-8 w-full cursor-pointer select-none items-center justify-between rounded-md px-2 text-xs outline-none transition-colors data-[highlighted]:bg-emerald-500/10 data-[highlighted]:text-emerald-700 dark:data-[highlighted]:text-emerald-300 data-[state=checked]:font-medium text-foreground"
+                  class="relative flex h-8 w-full cursor-pointer select-none items-center justify-between rounded-md px-2 text-xs outline-none transition-colors data-[highlighted]:bg-neutral-500/10 data-[highlighted]:text-neutral-700 dark:data-[highlighted]:text-neutral-300 data-[state=checked]:font-medium text-foreground"
                 >
                   <div class="flex items-center gap-1.5 min-w-0">
                     <SelectItemText class="truncate">
@@ -79,7 +79,7 @@ function handleDateChange(val: any) {
                     </SelectItemText>
                   </div>
                   <SelectItemIndicator>
-                    <Icon icon="lucide:check" class="size-3.5 text-emerald-600 dark:text-emerald-400 shrink-0 ml-2" />
+                    <Icon icon="lucide:check" class="size-3.5 text-neutral-600 dark:text-neutral-400 shrink-0 ml-2" />
                   </SelectItemIndicator>
                 </SelectItem>
               </SelectViewport>
@@ -87,7 +87,7 @@ function handleDateChange(val: any) {
           </SelectPortal>
         </SelectRoot>
       </div>
-      <button v-if="canLoadMore" type="button" class="text-xs text-emerald-700 dark:text-emerald-300 underline disabled:opacity-50" :disabled="loadingMore" @click="$emit('loadMore')">
+      <button v-if="canLoadMore" type="button" class="text-xs text-neutral-700 dark:text-neutral-300 underline disabled:opacity-50" :disabled="loadingMore" @click="$emit('loadMore')">
         {{ loadingMore ? '正在加载…' : '加载更早日期' }}
       </button>
     </div>

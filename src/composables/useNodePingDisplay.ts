@@ -7,7 +7,7 @@ import { formatDateTime } from '@/utils/helper'
 import { selectHomePingTasks } from '@/utils/homePingSettings'
 
 const routeColors = [
-  'bg-emerald-500',
+  'bg-neutral-500',
   'bg-sky-500',
   'bg-violet-500',
   'bg-amber-500',
@@ -18,9 +18,9 @@ const routeColors = [
 function getHistoryTone(value: number, metric: 'latency' | 'loss') {
   const [good, moderate, bad] = metric === 'latency' ? [120, 180, 240] : [1, 3, 9]
   if (value <= good)
-    return 'bg-emerald-500/80 dark:bg-emerald-400/70'
+    return 'bg-neutral-500/80 dark:bg-neutral-400/70'
   if (value <= moderate)
-    return 'bg-lime-500/75 dark:bg-lime-400/70'
+    return 'bg-neutral-500/75 dark:bg-neutral-400/70'
   if (value <= bad)
     return 'bg-amber-500/80 dark:bg-amber-400/75'
   return 'bg-rose-500/85 dark:bg-rose-400/80'

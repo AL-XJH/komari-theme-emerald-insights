@@ -38,7 +38,7 @@ function formatStr(val: unknown): string {
     <!-- Main Identity Card -->
     <div class="p-4 rounded-xl bg-white/80 dark:bg-neutral-900/80 border border-neutral-200/80 dark:border-neutral-800/80 shadow-xs">
       <div class="flex items-center gap-2 mb-3">
-        <Icon icon="lucide:network" class="w-4 h-4 text-emerald-500" />
+        <Icon icon="lucide:network" class="w-4 h-4 text-neutral-500" />
         <h4 class="font-semibold text-xs text-neutral-800 dark:text-neutral-200">
           IP 身份与归属地信息
         </h4>
@@ -79,7 +79,7 @@ function formatStr(val: unknown): string {
           <div class="font-semibold text-neutral-800 dark:text-neutral-100 truncate">
             <span
               class="px-1.5 py-0.5 rounded text-xs font-medium"
-              :class="formatStr(report.info.type).includes('原生') ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300' : 'bg-neutral-100 text-neutral-600 dark:bg-neutral-800 dark:text-neutral-400'"
+              :class="formatStr(report.info.type).includes('原生') ? 'bg-neutral-100 text-neutral-700 dark:bg-neutral-950/60 dark:text-neutral-300' : 'bg-neutral-100 text-neutral-600 dark:bg-neutral-800 dark:text-neutral-400'"
             >
               {{ formatStr(report.info.type) }}
             </span>

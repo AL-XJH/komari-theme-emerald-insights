@@ -49,7 +49,7 @@ async function handleRefreshAll() {
             返回首页
           </RouterLink>
         </div>
-        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-600 dark:text-neutral-400">
           Resource Insights
         </p>
         <h1 class="text-2xl font-bold tracking-tight text-neutral-800 dark:text-neutral-100 sm:text-3xl">
@@ -71,7 +71,7 @@ async function handleRefreshAll() {
         >
           <Icon
             icon="lucide:refresh-cw"
-            class="size-3.5 text-emerald-600 dark:text-emerald-400"
+            class="size-3.5 text-neutral-600 dark:text-neutral-400"
             :class="refreshing ? 'animate-spin' : ''"
           />
           <span>{{ refreshing ? '正在刷新...' : '刷新概览' }}</span>

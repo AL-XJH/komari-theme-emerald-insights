@@ -20,8 +20,8 @@ const appearances = {
   unlocked: {
     label: '已解锁',
     icon: 'lucide:check',
-    textClass: 'text-emerald-700 dark:text-emerald-300',
-    badgeClass: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300',
+    textClass: 'text-neutral-700 dark:text-neutral-300',
+    badgeClass: 'bg-neutral-50 text-neutral-700 dark:bg-neutral-950/40 dark:text-neutral-300',
   },
   dns: {
     label: 'DNS 解锁',

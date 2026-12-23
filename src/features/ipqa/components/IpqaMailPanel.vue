@@ -45,7 +45,7 @@ const totalDnsbl = computed(() => {
           </div>
           <div
             class="text-xl font-bold"
-            :class="blacklistedCount !== null && blacklistedCount > 0 ? 'text-rose-600 dark:text-rose-400' : blacklistedCount === null || !totalDnsbl ? 'text-neutral-400' : 'text-emerald-600 dark:text-emerald-400'"
+            :class="blacklistedCount !== null && blacklistedCount > 0 ? 'text-rose-600 dark:text-rose-400' : blacklistedCount === null || !totalDnsbl ? 'text-neutral-400' : 'text-neutral-600 dark:text-neutral-400'"
           >
             {{ blacklistedCount ?? '--' }} <span class="text-xs font-normal text-neutral-400">/ {{ totalDnsbl || '--' }} 项数据库</span>
           </div>

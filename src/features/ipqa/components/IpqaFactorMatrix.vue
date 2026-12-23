@@ -60,7 +60,7 @@ const allEngines = computed(() => {
                 </span>
                 <span
                   v-else-if="report.factors[fk]![eng] === false"
-                  class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-xs font-medium bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300"
+                  class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-xs font-medium bg-neutral-50 text-neutral-700 dark:bg-neutral-950/40 dark:text-neutral-300"
                 >
                   <Icon icon="lucide:check" class="w-3 h-3" />
                   <span>正常</span>
