@@ -312,3 +312,35 @@
     animation: none;
   }
 }
+
+/* 可定制主题色：由主题设置 lightPrimaryColor / darkPrimaryColor 注入 */
+:root {
+  --theme-primary-light: #525252;
+  --theme-primary-dark: #a3a3a3;
+
+  --color-neutral-50: color-mix(in oklab, var(--theme-primary-light) 2%, white);
+  --color-neutral-100: color-mix(in oklab, var(--theme-primary-light) 5%, white);
+  --color-neutral-200: color-mix(in oklab, var(--theme-primary-light) 12%, white);
+  --color-neutral-300: color-mix(in oklab, var(--theme-primary-light) 25%, white);
+  --color-neutral-400: color-mix(in oklab, var(--theme-primary-light) 45%, white);
+  --color-neutral-500: color-mix(in oklab, var(--theme-primary-light) 70%, white);
+  --color-neutral-600: var(--theme-primary-light);
+  --color-neutral-700: color-mix(in oklab, var(--theme-primary-light) 80%, black);
+  --color-neutral-800: color-mix(in oklab, var(--theme-primary-light) 50%, black);
+  --color-neutral-900: color-mix(in oklab, var(--theme-primary-light) 30%, black);
+  --color-neutral-950: color-mix(in oklab, var(--theme-primary-light) 15%, black);
+}
+
+.dark {
+  --color-neutral-50: color-mix(in oklab, var(--theme-primary-dark) 6%, white);
+  --color-neutral-100: color-mix(in oklab, var(--theme-primary-dark) 12%, white);
+  --color-neutral-200: color-mix(in oklab, var(--theme-primary-dark) 25%, white);
+  --color-neutral-300: color-mix(in oklab, var(--theme-primary-dark) 50%, white);
+  --color-neutral-400: color-mix(in oklab, var(--theme-primary-dark) 85%, white);
+  --color-neutral-500: var(--theme-primary-dark);
+  --color-neutral-600: color-mix(in oklab, var(--theme-primary-dark) 75%, black);
+  --color-neutral-700: color-mix(in oklab, var(--theme-primary-dark) 20%, black);
+  --color-neutral-800: color-mix(in oklab, var(--theme-primary-dark) 10%, black);
+  --color-neutral-900: color-mix(in oklab, var(--theme-primary-dark) 5%, black);
+  --color-neutral-950: color-mix(in oklab, var(--theme-primary-dark) 2.5%, black);
+}

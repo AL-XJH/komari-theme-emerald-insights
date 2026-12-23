@@ -15,6 +15,31 @@
         "type": "title"
       },
       {
+        "name": "颜色与字体",
+        "type": "title"
+      },
+      {
+        "key": "lightPrimaryColor",
+        "name": "亮色模式主色调",
+        "type": "string",
+        "default": "#525252",
+        "help": "亮色模式主色调，支持 #hex / rgb() / oklch()；留空恢复默认灰"
+      },
+      {
+        "key": "darkPrimaryColor",
+        "name": "暗色模式主色调",
+        "type": "string",
+        "default": "#a3a3a3",
+        "help": "暗色模式主色调，支持 #hex / rgb() / oklch()；留空恢复默认灰"
+      },
+      {
+        "key": "fontFamily",
+        "name": "全局字体",
+        "type": "string",
+        "default": "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+        "help": "CSS font-family，多个字体用逗号分隔；留空使用默认字体"
+      },
+      {
         "key": "dataUpdateInterval",
         "name": "数据更新间隔",
         "type": "number",
