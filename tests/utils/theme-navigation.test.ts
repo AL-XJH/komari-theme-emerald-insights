@@ -67,6 +67,7 @@ it('omits all retired setting keys and sections from the packaged schema input',
   }
   assert.deepEqual(data.filter(setting => !setting.key).map(setting => setting.name), [
     '基础设置',
+    '颜色与字体',
     '页面设置',
     '首页探测',
     '节点详情布局',

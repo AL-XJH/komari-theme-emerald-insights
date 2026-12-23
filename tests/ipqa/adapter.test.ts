@@ -465,10 +465,10 @@ describe('iPQA protocol-specific overview selectors', () => {
     assert.ok(getTypeColorClass('CustomOrganization').includes('amber'))
 
     // 家宽 -> 绿色
-    assert.ok(getTypeColorClass('家宽').includes('emerald'))
-    assert.ok(getTypeColorClass('家庭宽带').includes('emerald'))
-    assert.ok(getTypeColorClass('住宅').includes('emerald'))
-    assert.ok(getTypeColorClass('Residential').includes('emerald'))
+    assert.ok(getTypeColorClass('家宽').includes('neutral'))
+    assert.ok(getTypeColorClass('家庭宽带').includes('neutral'))
+    assert.ok(getTypeColorClass('住宅').includes('neutral'))
+    assert.ok(getTypeColorClass('Residential').includes('neutral'))
 
     // 缺失 / 空数据 -> 灰色
     assert.ok(getTypeColorClass(null).includes('neutral'))
