@@ -107,26 +107,56 @@ const mediaRows = computed(() => ({
   v6: buildMediaChips(latestReport.value?.v6?.media),
 }))
 
-const riskStyle = computed(() => getRiskColor(latestReport.value?.summary.highestRiskCategory ?? 'Unknown'))
+interface AiChip {
+  name: string
+  v4: MediaChip | null
+  v6: MediaChip | null
+}
 
-const chatGpt = computed(() => {
+const AI_SERVICES = [
+  { name: 'ChatGPT', keys: ['ChatGPT', 'chatgpt', 'OpenAI'], summaryKeys: ['ChatGPT'] },
+  { name: 'Claude', keys: ['Claude', 'claude', 'Anthropic'], summaryKeys: ['Claude'] },
+  { name: 'Gemini', keys: ['Gemini', 'gemini', 'Bard', 'bard'], summaryKeys: ['Gemini', 'Bard'] },
+]
+
+const aiChips = computed<AiChip[]>(() => {
   const report = latestReport.value
   if (!report)
-    return null
-  const keys = ['ChatGPT', 'chatgpt', 'OpenAI']
-  const v4 = getMediaItem(report.v4?.media, ...keys)
-  const v6 = getMediaItem(report.v6?.media, ...keys)
-  const item = v4 ?? v6 ?? (report.summary.aiSummary.ChatGPT ? resolveMediaStatus(report.summary.aiSummary.ChatGPT) : null)
+    return []
+  return AI_SERVICES.map((svc) => {
+    let v4 = buildSingleChip(svc.keys, report.v4?.media)
+    let v6 = buildSingleChip(svc.keys, report.v6?.media)
+    if (!v4) {
+      for (const k of svc.summaryKeys) {
+        const s = report.summary.aiSummary?.[k] as ({ region?: string } & Parameters<typeof resolveMediaStatus>[0]) | undefined
+        if (s) {
+          const item = resolveMediaStatus(s)
+          v4 = { name: svc.name, region: s.region, state: item.state, icon: item.icon, label: item.label }
+          break
+        }
+      }
+    }
+    if (!report.v6) {
+      v6 = null
+    }
+    return { name: svc.name, v4, v6 }
+  })
+})
+
+function buildSingleChip(keys: string[], media: IpqaNormalizedReport['media'] | undefined): MediaChip | null {
+  const item = getMediaItem(media, ...keys)
   if (!item)
     return null
-  const summaryItem = report.summary.aiSummary.ChatGPT
   return {
+    name: '',
+    region: item.region,
     state: item.state,
     icon: item.icon,
     label: item.label,
-    region: 'region' in item ? item.region : summaryItem?.region,
   }
-})
+}
+
+const riskStyle = computed(() => getRiskColor(latestReport.value?.summary.highestRiskCategory ?? 'Unknown'))
 
 // 语义色 token：与主题 success / warning / destructive 保持一致
 const stateIconClasses: Record<IpqaMediaState, string> = {
@@ -189,7 +219,7 @@ function stateIconClass(state: IpqaMediaState): string {
       v-else-if="latestReport"
       class="space-y-3"
     >
-      <!-- 摘要行：综合风控 + AI 解锁 -->
+      <!-- 摘要行：综合风控 -->
       <div class="flex flex-wrap items-center gap-x-6 gap-y-2.5">
         <div class="inline-flex items-center gap-2">
           <span class="text-xs text-muted-foreground">综合风控</span>
@@ -202,20 +232,40 @@ function stateIconClass(state: IpqaMediaState): string {
             {{ getRiskLabel(latestReport.summary.highestRiskCategory) }}
           </span>
         </div>
+      </div>
 
-        <div class="inline-flex items-center gap-2">
-          <span class="text-xs text-muted-foreground">AI 解锁</span>
-          <span
-            v-if="chatGpt"
-            class="inline-flex items-center gap-1.5 rounded-md bg-neutral-500/[0.07] px-2 py-1 text-xs font-medium text-neutral-800 dark:text-neutral-200"
-            :title="`ChatGPT：${chatGpt.label}${chatGpt.region ? ` (${chatGpt.region})` : ''}`"
+      <!-- AI 解锁：ChatGPT / Claude / Gemini，双栈状态一目了然 -->
+      <div class="rounded-lg bg-neutral-500/[0.04] p-2.5 space-y-2">
+        <div class="flex items-center justify-between text-xs text-muted-foreground">
+          <span>AI 解锁</span>
+          <span class="text-[11px] opacity-75">v4 / v6 分别标注</span>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <div
+            v-for="chip in aiChips" :key="chip.name"
+            class="inline-flex items-center gap-2 rounded-md bg-background/90 px-2.5 py-1.5 text-xs font-medium text-neutral-800 dark:text-neutral-200 shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
           >
-            <Icon :icon="chatGpt.icon" class="size-3.5" :class="stateIconClass(chatGpt.state)" />
-            <span>ChatGPT</span>
-            <span v-if="chatGpt.region" class="font-mono text-[10px] leading-none text-muted-foreground">{{ chatGpt.region }}</span>
-            <span class="text-[11px] font-normal text-muted-foreground">{{ chatGpt.state === 'dns' ? 'DNS' : '' }}</span>
-          </span>
-          <span v-else class="text-xs text-muted-foreground">--</span>
+            <span>{{ chip.name }}</span>
+            <template v-if="chip.v4 || chip.v6">
+              <span
+                class="inline-flex items-center gap-1"
+                :title="`IPv4：${chip.v4 ? chip.v4.label : '未检测'}${chip.v4?.region ? ` (${chip.v4.region})` : ''}`"
+              >
+                <span class="font-mono text-[10px] text-muted-foreground">v4</span>
+                <Icon v-if="chip.v4" :icon="chip.v4.icon" class="size-3" :class="stateIconClass(chip.v4.state)" />
+                <span v-else class="text-muted-foreground/50 text-[11px]">-</span>
+              </span>
+              <span
+                class="inline-flex items-center gap-1"
+                :title="`IPv6：${chip.v6 ? chip.v6.label : '未检测/无v6'}${chip.v6?.region ? ` (${chip.v6.region})` : ''}`"
+              >
+                <span class="font-mono text-[10px] text-muted-foreground">v6</span>
+                <Icon v-if="chip.v6" :icon="chip.v6.icon" class="size-3" :class="stateIconClass(chip.v6.state)" />
+                <span v-else class="text-muted-foreground/50 text-[11px]">-</span>
+              </span>
+            </template>
+            <span v-else class="text-[11px] font-normal text-muted-foreground">未检测</span>
+          </div>
         </div>
       </div>
 
