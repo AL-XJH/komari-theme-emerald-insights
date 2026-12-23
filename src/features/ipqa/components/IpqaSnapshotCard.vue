@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { IpqaMediaPresentation, IpqaMediaState } from '../mediaStatus'
 import type { IpqaDailyPairedReport, IpqaNormalizedReport } from '../types'
 import { Icon } from '@iconify/vue'
 import { computed, onMounted, ref, watch } from 'vue'
@@ -50,6 +51,7 @@ watch(() => props.uuid, () => {
   latestReport.value = null
   void loadSnapshot()
 })
+
 const mediaServices = [
   { name: 'YouTube', keys: ['YouTube', 'Youtube', 'youtube'] },
   { name: 'Netflix', keys: ['Netflix', 'netflix'] },
@@ -58,7 +60,15 @@ const mediaServices = [
   { name: 'Reddit', keys: ['Reddit', 'reddit'] },
 ]
 
-function getMediaItem(media: IpqaNormalizedReport['media'] | undefined, ...names: string[]) {
+interface MediaChip {
+  name: string
+  region?: string
+  state: IpqaMediaState
+  icon: string
+  label: string
+}
+
+function getMediaItem(media: IpqaNormalizedReport['media'] | undefined, ...names: string[]): IpqaMediaPresentation & { region?: string } | null {
   if (!media)
     return null
   for (const n of names) {
@@ -75,6 +85,30 @@ function getMediaItem(media: IpqaNormalizedReport['media'] | undefined, ...names
   return null
 }
 
+function buildMediaChips(media: IpqaNormalizedReport['media'] | undefined): MediaChip[] {
+  const chips: MediaChip[] = []
+  for (const s of mediaServices) {
+    const item = getMediaItem(media, ...s.keys)
+    if (item) {
+      chips.push({
+        name: s.name,
+        region: item.region,
+        state: item.state,
+        icon: item.icon,
+        label: item.label,
+      })
+    }
+  }
+  return chips
+}
+
+const mediaRows = computed(() => ({
+  v4: buildMediaChips(latestReport.value?.v4?.media),
+  v6: buildMediaChips(latestReport.value?.v6?.media),
+}))
+
+const riskStyle = computed(() => getRiskColor(latestReport.value?.summary.highestRiskCategory ?? 'Unknown'))
+
 const chatGpt = computed(() => {
   const report = latestReport.value
   if (!report)
@@ -82,10 +116,30 @@ const chatGpt = computed(() => {
   const keys = ['ChatGPT', 'chatgpt', 'OpenAI']
   const v4 = getMediaItem(report.v4?.media, ...keys)
   const v6 = getMediaItem(report.v6?.media, ...keys)
-  return [v4, v6].find(item => item?.unlocked)
-    ?? v4 ?? v6
-    ?? (report.summary.aiSummary.ChatGPT ? resolveMediaStatus(report.summary.aiSummary.ChatGPT) : null)
+  const item = v4 ?? v6 ?? (report.summary.aiSummary.ChatGPT ? resolveMediaStatus(report.summary.aiSummary.ChatGPT) : null)
+  if (!item)
+    return null
+  const summaryItem = report.summary.aiSummary.ChatGPT
+  return {
+    state: item.state,
+    icon: item.icon,
+    label: item.label,
+    region: 'region' in item ? item.region : summaryItem?.region,
+  }
 })
+
+// 语义色 token：与主题 success / warning / destructive 保持一致
+const stateIconClasses: Record<IpqaMediaState, string> = {
+  unlocked: 'text-success',
+  dns: 'text-success',
+  limited: 'text-warning',
+  blocked: 'text-destructive',
+  unknown: 'text-muted-foreground',
+}
+
+function stateIconClass(state: IpqaMediaState): string {
+  return stateIconClasses[state] ?? stateIconClasses.unknown
+}
 </script>
 
 <template>
@@ -133,76 +187,85 @@ const chatGpt = computed(() => {
 
     <div
       v-else-if="latestReport"
-      class="rounded-sm bg-neutral-500/5 p-2.5 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs"
+      class="space-y-3"
     >
-      <!-- Risk Category -->
-      <div class="inline-flex items-center gap-2">
-        <span class="text-muted-foreground shrink-0">综合风控评级：</span>
-        <div
-          class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-xs font-medium border"
-          :class="[
-            getRiskColor(latestReport.summary.highestRiskCategory).bg,
-            getRiskColor(latestReport.summary.highestRiskCategory).text,
-            getRiskColor(latestReport.summary.highestRiskCategory).border,
-          ]"
-        >
-          <span class="w-1.5 h-1.5 rounded-full" :class="getRiskColor(latestReport.summary.highestRiskCategory).dot" />
-          <span>{{ getRiskLabel(latestReport.summary.highestRiskCategory) }}</span>
+      <!-- 摘要行：综合风控 + AI 解锁 -->
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2.5">
+        <div class="inline-flex items-center gap-2">
+          <span class="text-xs text-muted-foreground">综合风控</span>
+          <span
+            class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium"
+            :class="[riskStyle.bg, riskStyle.text]"
+            :title="latestReport.summary.highestRiskSource ? `风险来源：${latestReport.summary.highestRiskSource}` : undefined"
+          >
+            <span class="size-1.5 rounded-full" :class="riskStyle.dot" />
+            {{ getRiskLabel(latestReport.summary.highestRiskCategory) }}
+          </span>
         </div>
-      </div>
 
-      <!-- Media Unlocking with v4 & v6 in ONE row -->
-      <div class="inline-flex items-center gap-2 flex-wrap min-w-0">
-        <span class="text-muted-foreground shrink-0">流媒体解锁：</span>
-        <div class="inline-flex items-center gap-4 flex-wrap text-xs">
-          <!-- v4 -->
-          <div v-if="latestReport.v4" class="inline-flex items-center gap-1.5 flex-wrap">
-            <span class="font-mono text-xs px-1 py-0.2 rounded bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300 font-semibold">v4</span>
-            <template v-for="s in mediaServices" :key="s.name">
-              <span
-                v-if="getMediaItem(latestReport.v4?.media, ...s.keys)"
-                class="font-medium"
-                :class="getMediaItem(latestReport.v4?.media, ...s.keys)?.textClass"
-                :title="getMediaItem(latestReport.v4?.media, ...s.keys)?.label"
-              >
-                {{ s.name }}{{ getMediaItem(latestReport.v4?.media, ...s.keys)?.region ? `[${getMediaItem(latestReport.v4?.media, ...s.keys)?.region}]` : '' }}
-              </span>
-            </template>
-          </div>
-
-          <!-- v6 -->
-          <div v-if="latestReport.v6" class="inline-flex items-center gap-1.5 flex-wrap">
-            <span class="font-mono text-xs px-1 py-0.2 rounded bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300 font-semibold">v6</span>
-            <template v-for="s in mediaServices" :key="s.name">
-              <span
-                v-if="getMediaItem(latestReport.v6?.media, ...s.keys)"
-                class="font-medium"
-                :class="getMediaItem(latestReport.v6?.media, ...s.keys)?.textClass"
-                :title="getMediaItem(latestReport.v6?.media, ...s.keys)?.label"
-              >
-                {{ s.name }}{{ getMediaItem(latestReport.v6?.media, ...s.keys)?.region ? `[${getMediaItem(latestReport.v6?.media, ...s.keys)?.region}]` : '' }}
-              </span>
-            </template>
-          </div>
-
-          <div v-if="!latestReport.v4 && !latestReport.v6" class="text-muted-foreground">
-            --
-          </div>
-        </div>
-      </div>
-
-      <!-- AI Unlocking -->
-      <div class="inline-flex items-center gap-2 shrink-0">
-        <span class="text-muted-foreground shrink-0">AI 解锁：</span>
-        <div class="font-medium text-xs">
+        <div class="inline-flex items-center gap-2">
+          <span class="text-xs text-muted-foreground">AI 解锁</span>
           <span
             v-if="chatGpt"
-            :class="chatGpt.textClass"
-            :title="chatGpt.label"
+            class="inline-flex items-center gap-1.5 rounded-md bg-neutral-500/[0.07] px-2 py-1 text-xs font-medium text-neutral-800 dark:text-neutral-200"
+            :title="`ChatGPT：${chatGpt.label}${chatGpt.region ? ` (${chatGpt.region})` : ''}`"
           >
-            ChatGPT {{ chatGpt.state === 'dns' ? '' : chatGpt.label }}
+            <Icon :icon="chatGpt.icon" class="size-3.5" :class="stateIconClass(chatGpt.state)" />
+            <span>ChatGPT</span>
+            <span v-if="chatGpt.region" class="font-mono text-[10px] leading-none text-muted-foreground">{{ chatGpt.region }}</span>
+            <span class="text-[11px] font-normal text-muted-foreground">{{ chatGpt.state === 'dns' ? 'DNS' : '' }}</span>
           </span>
-          <span v-else class="text-muted-foreground">--</span>
+          <span v-else class="text-xs text-muted-foreground">--</span>
+        </div>
+      </div>
+
+      <!-- 流媒体：左侧固定 v4/v6 标签列 + 右侧平台胶囊，换行不错位 -->
+      <div class="rounded-lg bg-neutral-500/[0.04] p-2.5 space-y-2">
+        <div class="flex items-center justify-between text-xs text-muted-foreground">
+          <span>流媒体解锁</span>
+          <span class="text-[11px] opacity-75">悬停查看状态详情</span>
+        </div>
+
+        <div
+          v-if="mediaRows.v4.length || mediaRows.v6.length"
+          class="grid grid-cols-[2.25rem_minmax(0,1fr)] items-start gap-x-2.5 gap-y-2"
+        >
+          <template v-if="mediaRows.v4.length">
+            <span class="inline-flex h-6 items-center justify-center rounded-md bg-neutral-500/10 px-1 font-mono text-[11px] font-semibold text-neutral-600 dark:text-neutral-300">
+              v4
+            </span>
+            <div class="flex flex-wrap gap-1.5">
+              <span
+                v-for="chip in mediaRows.v4" :key="`v4-${chip.name}`"
+                class="inline-flex items-center gap-1 rounded-md bg-background/90 px-2 py-1 text-xs font-medium text-neutral-800 dark:text-neutral-200 shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
+                :title="`${chip.name}：${chip.label}${chip.region ? ` (${chip.region})` : ''}`"
+              >
+                <Icon :icon="chip.icon" class="size-3 shrink-0" :class="stateIconClass(chip.state)" />
+                <span>{{ chip.name }}</span>
+                <span v-if="chip.region" class="font-mono text-[10px] leading-none text-muted-foreground">{{ chip.region }}</span>
+              </span>
+            </div>
+          </template>
+
+          <template v-if="mediaRows.v6.length">
+            <span class="inline-flex h-6 items-center justify-center rounded-md bg-neutral-500/10 px-1 font-mono text-[11px] font-semibold text-neutral-600 dark:text-neutral-300">
+              v6
+            </span>
+            <div class="flex flex-wrap gap-1.5">
+              <span
+                v-for="chip in mediaRows.v6" :key="`v6-${chip.name}`"
+                class="inline-flex items-center gap-1 rounded-md bg-background/90 px-2 py-1 text-xs font-medium text-neutral-800 dark:text-neutral-200 shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
+                :title="`${chip.name}：${chip.label}${chip.region ? ` (${chip.region})` : ''}`"
+              >
+                <Icon :icon="chip.icon" class="size-3 shrink-0" :class="stateIconClass(chip.state)" />
+                <span>{{ chip.name }}</span>
+                <span v-if="chip.region" class="font-mono text-[10px] leading-none text-muted-foreground">{{ chip.region }}</span>
+              </span>
+            </div>
+          </template>
+        </div>
+        <div v-else class="text-xs text-muted-foreground py-1">
+          --
         </div>
       </div>
     </div>

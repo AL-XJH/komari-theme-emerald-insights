@@ -1154,36 +1154,37 @@ watch(
 
 <template>
   <div class="flex flex-col gap-4">
-    <!-- 时间选择器 -->
-    <Tabs v-model="selectedView" class="w-full items-center">
-      <div class="min-w-0 flex-1 overflow-x-auto pointer-events-auto p-4 -m-4">
-        <TabsList class="w-max h-8 tabs-elevated bg-background/80 rounded-md p-1">
-          <TabsTrigger
-            v-for="view in availableViews" :key="view.label" :value="view.label"
-            class="h-6.5 flex-none shrink-0 text-xs border-none rounded-sm transition-all duration-200 hover:bg-background/60 data-[state=active]:bg-background data-[state=active]:font-semibold data-[state=active]:text-neutral-700 dark:data-[state=active]:text-neutral-200 data-[state=active]:shadow-[0_1px_3px_rgba(0,0,0,0.12)] dark:data-[state=active]:shadow-[0_1px_4px_rgba(255,255,255,0.12)]"
-          >
-            {{ view.label }}
-          </TabsTrigger>
-        </TabsList>
-      </div>
-      <div class="md:flex-1" />
-      <div class="flex gap-2 items-center">
+    <!-- 时间选择器：手机两行（筛选一行、全选按钮一行），桌面同行 -->
+    <div class="flex w-full flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <Tabs v-model="selectedView" class="w-full min-w-0 sm:w-auto sm:flex-1">
+        <div class="w-full overflow-x-auto py-2">
+          <TabsList class="w-max h-8 tabs-elevated bg-background/80 rounded-md p-1">
+            <TabsTrigger
+              v-for="view in availableViews" :key="view.label" :value="view.label"
+              class="h-6.5 flex-none shrink-0 text-xs border-none rounded-sm transition-all duration-200 hover:bg-background/60 data-[state=active]:bg-background data-[state=active]:font-semibold data-[state=active]:text-neutral-700 dark:data-[state=active]:text-neutral-200 data-[state=active]:shadow-[0_1px_3px_rgba(0,0,0,0.12)] dark:data-[state=active]:shadow-[0_1px_4px_rgba(255,255,255,0.12)]"
+            >
+              {{ view.label }}
+            </TabsTrigger>
+          </TabsList>
+        </div>
+      </Tabs>
+      <div class="flex shrink-0 items-center gap-2 self-end sm:self-auto">
         <Button
-          variant="ghost" size="xs" class="h-7 rounded-sm border-none bg-background/60 hover:bg-background"
-          :class="[selectedTaskIds.length === tasks.length && 'bg-background !text-neutral-600']"
+          variant="ghost" size="xs" class="h-8 rounded-md border-none soft-card bg-background/80 hover:bg-background text-xs text-muted-foreground"
+          :class="[selectedTaskIds.length === tasks.length && 'bg-background text-neutral-800 dark:text-neutral-200 font-semibold']"
           @click="showAllTasks"
         >
           全选
         </Button>
         <Button
-          variant="ghost" size="xs" class="h-7 rounded-sm border-none bg-background/60 hover:bg-background"
-          :class="[!selectedTaskIds.length && 'bg-background !text-neutral-600']"
+          variant="ghost" size="xs" class="h-8 rounded-md border-none soft-card bg-background/80 hover:bg-background text-xs text-muted-foreground"
+          :class="[!selectedTaskIds.length && 'bg-background text-neutral-800 dark:text-neutral-200 font-semibold']"
           @click="hideAllTasks"
         >
           全不选
         </Button>
       </div>
-    </Tabs>
+    </div>
 
     <!-- 内容区域 -->
     <Spinner :show="loading" content-class="flex flex-col gap-4">
