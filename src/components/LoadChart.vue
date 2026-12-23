@@ -499,7 +499,7 @@ const cpuChartOption = computed(() => ({
     selected: cpuLegendSelected.value,
     formatter: (name: string) => {
       if (name === 'Steal')
-        return `Steal ×${appStore.cpuStealMultiplier}`
+        return 'Steal'
       return name
     },
     bottom: 4,
