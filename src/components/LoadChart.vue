@@ -151,7 +151,7 @@ const stealSamples = shallowRef<StealSample[]>([])
 let stealRequestGeneration = 0
 async function refreshSteal() {
   const generation = ++stealRequestGeneration
-  if (!canFetchSteal.value)
+  if (!canFetchSteal.value || isRealtime.value)
     return
   const uuid = props.uuid
   const view = selectedView.value
@@ -188,6 +188,7 @@ function statusToRecordFormat(records: StatusRecord[]): RecordFormat[] {
     client: r.client,
     time: r.time,
     cpu: r.cpu ?? null,
+    cpu_steal: r.cpu_steal ?? null,
     gpu: r.gpu ?? null,
     gpu_usage: null,
     gpu_memory: null,
@@ -325,11 +326,31 @@ const chartData = computed(() => {
   return fillMissingTimePoints(data, intervalSec, hours * 3600, maxGap)
 })
 
+const realtimeStealSamples = computed<StealSample[]>(() => {
+  if (!isRealtime.value)
+    return []
+  const samples: StealSample[] = []
+  let previousTime: number | null = null
+  for (const record of remoteData.value) {
+    const value = record.cpu_steal
+    if (typeof value !== 'number' || !Number.isFinite(value) || value < 0 || value > 100)
+      continue
+    const time = dayjs(record.time).valueOf()
+    if (!Number.isFinite(time))
+      continue
+    const from = previousTime !== null && time > previousTime ? previousTime : time - 3000
+    samples.push({ from, time, value })
+    previousTime = time
+  }
+  return samples
+})
+
 const stealChartValues = computed(() => {
   if (!appStore.enableCpuSteal)
     return []
   const bucketMs = isRealtime.value ? 0 : loadChartIntervalSec.value * 1000
-  return alignStealToTimeline(chartData.value.map(r => r.time), stealSamples.value, bucketMs)
+  const samples = isRealtime.value ? realtimeStealSamples.value : stealSamples.value
+  return alignStealToTimeline(chartData.value.map(r => r.time), samples, bucketMs)
 })
 
 // The display amplification never changes collected Steal measurements.

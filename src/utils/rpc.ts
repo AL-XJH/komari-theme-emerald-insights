@@ -189,6 +189,7 @@ export interface NodeStatus {
   client: string
   time: string
   cpu: number
+  cpu_steal?: number
   gpu: number
   ram: number
   ram_total: number
@@ -218,6 +219,7 @@ export interface StatusRecord {
   client: string
   time: string
   cpu: number
+  cpu_steal?: number
   gpu: number
   ram: number
   ram_total: number
