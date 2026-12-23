@@ -2,7 +2,7 @@
   "name": "Emerald · XJH",
   "short": "emerald-insights-mono",
   "description": "现代翡翠风格全功能监控主题：集成资源概览大盘、30天在线率、IP质量与流媒体/AI解锁一览（支持查看详细评分与能力）、流量重置趋势以及节点成本与续费分析。 / Modern emerald theme featuring Resource Insights, 30-day availability, IP quality & streaming unlock overview, traffic reset trends, and VPS cost/renewal analytics.",
-  "version": "2.2.26",
+  "version": "2.2.27",
   "author": "AL-XJH",
   "url": "https://github.com/AL-XJH/komari-theme-emerald-insights",
   "preview": "preview.png",
@@ -250,8 +250,8 @@
         "name": "Steal 曲线放大倍率",
         "type": "select",
         "default": "10",
-        "options": "1,5,10,20,50",
-        "help": "仅改变 Steal 曲线的显示高度，可选择 ×1、×5、×10、×20、×50；放大后最多显示到 100% 图表顶部，悬停仍显示真实 Steal 百分比。CPU 与系统负载不受影响。"
+        "options": "1,5,10,20",
+        "help": "仅改变 Steal 曲线的显示高度，可选择 ×1、×5、×10、×20；放大后最多显示到 100% 图表顶部，悬停仍显示真实 Steal 百分比。CPU 与系统负载不受影响。"
       },
       {
         "key": "cpu_steal_default_visible",
