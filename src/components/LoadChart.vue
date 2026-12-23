@@ -159,7 +159,9 @@ async function refreshSteal() {
     return
   const hours = selectedHours.value || 0.5
   const to = Date.now()
-  const from = to - Math.min(90 * 24, Math.max(1, hours)) * 3600000 - 600000
+  const from = isRealtime.value
+    ? to - 8 * 60 * 1000
+    : to - Math.min(90 * 24, Math.max(1, hours)) * 3600000 - 600000
   const samples = await fetchCpuStealHistory(uuid, from, to)
   if (generation === stealRequestGeneration && uuid === props.uuid && view === selectedView.value)
     stealSamples.value = samples
