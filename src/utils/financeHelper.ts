@@ -278,8 +278,8 @@ export function formatFinanceAmount(amount: number, currency: CurrencyCode): {
 } {
   const safeAmount = Number.isFinite(amount) ? amount : 0
   const value = new Intl.NumberFormat('zh-CN', {
-    maximumFractionDigits: 2,
-    minimumFractionDigits: Math.abs(safeAmount) < 100000 ? 2 : 0,
+    maximumFractionDigits: 0,
+    minimumFractionDigits: 0,
     notation: Math.abs(safeAmount) >= 100000 ? 'compact' : 'standard',
   }).format(safeAmount)
 
