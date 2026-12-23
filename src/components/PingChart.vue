@@ -1157,10 +1157,10 @@ watch(
     <!-- 时间选择器 -->
     <Tabs v-model="selectedView" class="w-full items-center">
       <div class="min-w-0 flex-1 overflow-x-auto pointer-events-auto">
-        <TabsList class="w-max h-8 bg-background/60 rounded-md">
+        <TabsList class="w-max h-8 soft-card bg-background/70 rounded-md p-1">
           <TabsTrigger
             v-for="view in availableViews" :key="view.label" :value="view.label"
-            class="h-6.5 flex-none shrink-0 text-xs border-none data-[state=active]:text-neutral-600 shadow-none rounded-sm"
+            class="h-6.5 flex-none shrink-0 text-xs border-none rounded-sm transition-all duration-200 hover:bg-background/60 data-[state=active]:bg-background data-[state=active]:font-semibold data-[state=active]:text-neutral-700 dark:data-[state=active]:text-neutral-200 data-[state=active]:shadow-[0_1px_3px_rgba(0,0,0,0.12)] dark:data-[state=active]:shadow-[0_1px_4px_rgba(255,255,255,0.12)]"
           >
             {{ view.label }}
           </TabsTrigger>
@@ -1202,7 +1202,7 @@ watch(
         >
           <div
             v-for="task in latestValues" :key="task.id"
-            class="flex cursor-pointer select-none items-center gap-3 rounded-md p-2 transition-all bg-background/60 hover:bg-background hover:shadow-[0_0_0_1px] hover:shadow-neutral-600/10"
+            class="flex cursor-pointer select-none items-center gap-3 rounded-md p-2 transition-all soft-card bg-background/80 hover:bg-background"
             :class="[
               !selectedTaskIds.includes(task.id) && 'opacity-30',
             ]"
