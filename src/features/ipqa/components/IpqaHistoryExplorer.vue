@@ -118,18 +118,18 @@ function swapDates() {
 
 <template>
   <div class="min-w-0 space-y-4 text-neutral-800 dark:text-neutral-200">
-    <button type="button" class="flex w-full items-center justify-between gap-2 rounded-xl border border-neutral-200 bg-white/80 p-4 text-left dark:border-neutral-800 dark:bg-neutral-900/80" :aria-expanded="expanded" @click="expanded = !expanded">
+    <button type="button" class="flex w-full items-center justify-between gap-2 rounded-md soft-card bg-background/80 p-4 text-left border-none" :aria-expanded="expanded" @click="expanded = !expanded">
       <span class="flex items-center gap-2 text-sm font-semibold"><Icon icon="lucide:history" class="size-4 text-neutral-500" />历史时间轴与快照对比 · {{ ipVersion }}</span>
       <Icon :icon="expanded ? 'lucide:chevron-up' : 'lucide:chevron-down'" class="size-4 shrink-0" />
     </button>
     <template v-if="expanded">
-      <div class="space-y-3 rounded-xl border border-neutral-200 bg-neutral-50/40 p-4 dark:border-neutral-900 dark:bg-neutral-950/20">
+      <div class="space-y-3 rounded-md bg-neutral-500/[0.04] p-4">
         <p class="text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
           各项目独立采用变化感知采样：优先保留首尾与实际属性变化日，再补充稳定日期。每天一个快照，日内变化请查看 IPQA 原始归档；相邻日期指相邻可用归档日。范围以最新归档为基准。
         </p>
         <div class="flex flex-wrap items-center gap-3 text-xs">
           <label class="flex items-center gap-2">时间范围
-            <select v-model="range" class="rounded-md border border-neutral-300 bg-white px-2 py-1.5 dark:border-neutral-700 dark:bg-neutral-900" aria-label="历史时间范围">
+            <select v-model="range" class="rounded-md bg-background px-2.5 py-1.5 text-xs text-foreground soft-card border-none" aria-label="历史时间范围">
               <option value="7">最近 7 天</option><option value="30">最近 30 天</option><option value="all">全部已加载日期</option>
             </select>
           </label>
@@ -142,14 +142,14 @@ function swapDates() {
       <p v-if="loading" role="status" class="flex items-center gap-2 p-3 text-xs text-neutral-500">
         <Icon icon="lucide:loader-2" class="size-4 animate-spin" />正在读取每日归档（{{ entries.length }} / {{ availableDates.length }}）…
       </p>
-      <div v-if="failedDates.length && !loading" role="alert" class="rounded-lg border border-amber-300 bg-amber-50 p-3 text-xs text-amber-800 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-300">
+      <div v-if="failedDates.length && !loading" role="alert" class="rounded-md bg-neutral-500/[0.06] p-3 text-xs text-neutral-700 dark:text-neutral-200">
         {{ failedDates.length }} 个日期读取失败或归档已不存在：{{ failedDates.join('、') }}。这些日期显示为空缺，不推测跨空缺的变化。
         <button type="button" class="ml-2 underline" @click="load">
           重试失败日期
         </button>
       </div>
       <template v-if="!loading">
-        <section ref="comparisonElement" class="scroll-mt-6 space-y-3 rounded-xl border border-neutral-200 bg-white/80 p-4 dark:border-neutral-800 dark:bg-neutral-900/80" aria-label="历史快照对比">
+        <section ref="comparisonElement" class="scroll-mt-6 space-y-3 rounded-md bg-neutral-500/[0.03] p-4" aria-label="历史快照对比">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h3 class="flex items-center gap-2 text-sm font-semibold">
               <Icon icon="lucide:git-compare-arrows" class="size-4 text-neutral-500" />快照对比
@@ -158,15 +158,15 @@ function swapDates() {
           </div>
           <div class="flex flex-wrap items-end gap-3 text-xs">
             <label class="flex min-w-0 flex-col gap-1">对比前
-              <select v-model="beforeDate" aria-label="对比前日期" class="max-w-full rounded-md border border-neutral-300 bg-white px-2 py-2 dark:border-neutral-700 dark:bg-neutral-900">
+              <select v-model="beforeDate" aria-label="对比前日期" class="max-w-full rounded-md bg-background px-2.5 py-1.5 text-xs text-foreground soft-card border-none">
                 <option v-for="date in availableDates" :key="date" :value="date">{{ date }}</option>
               </select>
             </label>
-            <button type="button" class="rounded-md border border-neutral-200 p-2 dark:border-neutral-700" aria-label="交换对比日期" @click="swapDates">
+            <button type="button" class="rounded-md bg-background p-2 soft-card border-none" aria-label="交换对比日期" @click="swapDates">
               <Icon icon="lucide:arrow-left-right" class="size-4" />
             </button>
             <label class="flex min-w-0 flex-col gap-1">对比后
-              <select v-model="afterDate" aria-label="对比后日期" class="max-w-full rounded-md border border-neutral-300 bg-white px-2 py-2 dark:border-neutral-700 dark:bg-neutral-900">
+              <select v-model="afterDate" aria-label="对比后日期" class="max-w-full rounded-md bg-background px-2.5 py-1.5 text-xs text-foreground soft-card border-none">
                 <option v-for="date in availableDates" :key="date" :value="date">{{ date }}</option>
               </select>
             </label>
@@ -182,7 +182,7 @@ function swapDates() {
             {{ beforeDate === afterDate ? '选择了同一天的快照。' : '所选快照在当前项目中没有属性变化。' }}
           </p>
           <div v-if="comparisonRows.length" class="space-y-2 sm:hidden">
-            <article v-for="row in comparisonRows" :key="`${row.section}.${row.field}`" class="rounded-lg border border-neutral-100 p-3 dark:border-neutral-800" :class="row.changed ? 'bg-amber-50/50 dark:bg-amber-950/20' : ''">
+            <article v-for="row in comparisonRows" :key="`${row.section}.${row.field}`" class="rounded-md bg-background p-3" :class="row.changed ? 'bg-amber-50/50 dark:bg-amber-950/20' : ''">
               <h4 class="mb-2 break-words text-xs font-medium" :title="row.field">
                 <span class="mb-1 block text-neutral-500">{{ row.section }} · {{ row.changed ? '已变化' : '未变化' }}</span>{{ historyFieldLabel(row.field) }}
               </h4>

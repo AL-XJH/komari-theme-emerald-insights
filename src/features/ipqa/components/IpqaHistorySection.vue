@@ -29,7 +29,7 @@ function pointStatus(point: typeof timeline.value[number]): string {
 </script>
 
 <template>
-  <section class="min-w-0 rounded-md rounded-md soft-card bg-background/80 hover:bg-background transition-colors p-4" :aria-label="`${definition.label}历史时间轴`">
+  <section class="min-w-0 rounded-md soft-card bg-background/80 hover:bg-background transition-colors p-4" :aria-label="`${definition.label}历史时间轴`">
     <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
       <h3 class="flex items-center gap-2 text-sm font-semibold">
         <Icon :icon="definition.icon" class="size-4 text-neutral-500" />
