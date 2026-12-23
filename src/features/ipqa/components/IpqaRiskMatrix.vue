@@ -45,20 +45,20 @@ function getProviderScore(node: IpqaNodeOverview, providerKey: string, ipVer: 'v
 </script>
 
 <template>
-  <div class="p-4 rounded-xl bg-neutral-50/50 dark:bg-neutral-800/30 border border-neutral-200/80 dark:border-neutral-800 flex flex-col h-full">
+  <div class="p-4 rounded-md soft-card bg-background/80 flex flex-col h-full">
     <div class="flex items-center justify-between mb-3">
       <div class="flex items-center gap-2">
-        <Icon icon="lucide:shield" class="w-4 h-4 text-indigo-500" />
+        <Icon icon="lucide:shield" class="w-4 h-4 text-muted-foreground" />
         <h4 class="font-semibold text-xs text-neutral-800 dark:text-neutral-200">
           风控数据库评分矩阵
         </h4>
       </div>
       <!-- v4 / v6 toggle -->
-      <div class="flex items-center rounded-md bg-neutral-200/60 dark:bg-neutral-800 p-0.5" role="group">
+      <div class="flex items-center rounded-md bg-neutral-500/10 p-0.5" role="group">
         <button
           type="button"
           class="rounded px-2 py-0.5 text-xs font-medium transition-colors"
-          :class="selectedIpVersion === 'v4' ? 'bg-white dark:bg-neutral-700 text-indigo-600 dark:text-indigo-300 shadow-xs' : 'text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200'"
+          :class="selectedIpVersion === 'v4' ? 'bg-background text-neutral-800 dark:text-neutral-200 shadow-[0_1px_3px_rgba(0,0,0,0.12)] dark:shadow-[0_1px_4px_rgba(255,255,255,0.12)] font-semibold' : 'text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200'"
           @click="selectedIpVersion = 'v4'"
         >
           IPv4
@@ -66,7 +66,7 @@ function getProviderScore(node: IpqaNodeOverview, providerKey: string, ipVer: 'v
         <button
           type="button"
           class="rounded px-2 py-0.5 text-xs font-medium transition-colors"
-          :class="selectedIpVersion === 'v6' ? 'bg-white dark:bg-neutral-700 text-indigo-600 dark:text-indigo-300 shadow-xs' : 'text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200'"
+          :class="selectedIpVersion === 'v6' ? 'bg-background text-neutral-800 dark:text-neutral-200 shadow-[0_1px_3px_rgba(0,0,0,0.12)] dark:shadow-[0_1px_4px_rgba(255,255,255,0.12)] font-semibold' : 'text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200'"
           @click="selectedIpVersion = 'v6'"
         >
           IPv6
@@ -77,7 +77,7 @@ function getProviderScore(node: IpqaNodeOverview, providerKey: string, ipVer: 'v
     <div class="overflow-x-auto flex-1">
       <table class="w-full text-xs text-left">
         <thead>
-          <tr class="border-b border-neutral-200 dark:border-neutral-800 text-xs text-neutral-600 dark:text-neutral-400">
+          <tr class="border-b border-neutral-500/10 text-muted-foreground">
             <th class="py-2 pr-3 font-medium">
               节点
             </th>
@@ -86,8 +86,8 @@ function getProviderScore(node: IpqaNodeOverview, providerKey: string, ipVer: 'v
             </th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-neutral-100 dark:divide-neutral-800/40">
-          <tr v-for="node in nodes" :key="node.uuid" class="hover:bg-white/50 dark:hover:bg-neutral-800/50 transition-colors">
+        <tbody class="divide-y divide-neutral-500/[0.06]">
+          <tr v-for="node in nodes" :key="node.uuid" class="hover:bg-neutral-500/[0.03] transition-colors">
             <td class="py-2.5 pr-3 font-medium text-neutral-800 dark:text-neutral-200 max-w-[120px] truncate">
               {{ node.name }}
             </td>

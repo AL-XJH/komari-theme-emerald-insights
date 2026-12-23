@@ -36,7 +36,7 @@ function formatStr(val: unknown): string {
 <template>
   <div class="space-y-4">
     <!-- Main Identity Card -->
-    <div class="p-4 rounded-xl bg-white/80 dark:bg-neutral-900/80 border border-neutral-200/80 dark:border-neutral-800/80 shadow-xs">
+    <div class="p-4 rounded-md soft-card bg-background/80 hover:bg-background transition-colors">
       <div class="flex items-center gap-2 mb-3">
         <Icon icon="lucide:network" class="w-4 h-4 text-neutral-500" />
         <h4 class="font-semibold text-xs text-neutral-800 dark:text-neutral-200">
@@ -45,7 +45,7 @@ function formatStr(val: unknown): string {
       </div>
 
       <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs">
-        <div class="p-2.5 rounded-lg bg-neutral-50 dark:bg-neutral-800/40 border border-neutral-100 dark:border-neutral-800/60">
+        <div class="p-2.5 rounded-md bg-neutral-500/[0.04]">
           <div class="text-xs text-neutral-600 dark:text-neutral-400 mb-0.5">
             IP 地址
           </div>
@@ -54,7 +54,7 @@ function formatStr(val: unknown): string {
           </div>
         </div>
 
-        <div class="p-2.5 rounded-lg bg-neutral-50 dark:bg-neutral-800/40 border border-neutral-100 dark:border-neutral-800/60">
+        <div class="p-2.5 rounded-md bg-neutral-500/[0.04]">
           <div class="text-xs text-neutral-600 dark:text-neutral-400 mb-0.5">
             国家 / 地区
           </div>
@@ -63,7 +63,7 @@ function formatStr(val: unknown): string {
           </div>
         </div>
 
-        <div class="p-2.5 rounded-lg bg-neutral-50 dark:bg-neutral-800/40 border border-neutral-100 dark:border-neutral-800/60">
+        <div class="p-2.5 rounded-md bg-neutral-500/[0.04]">
           <div class="text-xs text-neutral-600 dark:text-neutral-400 mb-0.5">
             城市
           </div>
@@ -72,7 +72,7 @@ function formatStr(val: unknown): string {
           </div>
         </div>
 
-        <div class="p-2.5 rounded-lg bg-neutral-50 dark:bg-neutral-800/40 border border-neutral-100 dark:border-neutral-800/60">
+        <div class="p-2.5 rounded-md bg-neutral-500/[0.04]">
           <div class="text-xs text-neutral-600 dark:text-neutral-400 mb-0.5">
             原生 / 广播类型
           </div>
@@ -86,7 +86,7 @@ function formatStr(val: unknown): string {
           </div>
         </div>
 
-        <div class="p-2.5 rounded-lg bg-neutral-50 dark:bg-neutral-800/40 border border-neutral-100 dark:border-neutral-800/60">
+        <div class="p-2.5 rounded-md bg-neutral-500/[0.04]">
           <div class="text-xs text-neutral-600 dark:text-neutral-400 mb-0.5">
             ASN
           </div>
@@ -95,7 +95,7 @@ function formatStr(val: unknown): string {
           </div>
         </div>
 
-        <div class="p-2.5 rounded-lg bg-neutral-50 dark:bg-neutral-800/40 border border-neutral-100 dark:border-neutral-800/60">
+        <div class="p-2.5 rounded-md bg-neutral-500/[0.04]">
           <div class="text-xs text-neutral-600 dark:text-neutral-400 mb-0.5">
             ISP 运营商
           </div>
@@ -104,7 +104,7 @@ function formatStr(val: unknown): string {
           </div>
         </div>
 
-        <div class="p-2.5 rounded-lg bg-neutral-50 dark:bg-neutral-800/40 border border-neutral-100 dark:border-neutral-800/60 md:col-span-2">
+        <div class="p-2.5 rounded-md bg-neutral-500/[0.04] md:col-span-2">
           <div class="text-xs text-neutral-600 dark:text-neutral-400 mb-0.5">
             所属组织机构 (Organization)
           </div>
@@ -118,9 +118,9 @@ function formatStr(val: unknown): string {
     <!-- Usage and Company Classifications -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
       <!-- Usage Classification -->
-      <div class="p-4 rounded-xl bg-white/80 dark:bg-neutral-900/80 border border-neutral-200/80 dark:border-neutral-800/80 shadow-xs">
+      <div class="p-4 rounded-md soft-card bg-background/80 hover:bg-background transition-colors">
         <div class="flex items-center gap-2 mb-2.5">
-          <Icon icon="lucide:tag" class="w-4 h-4 text-indigo-500" />
+          <Icon icon="lucide:tag" class="w-4 h-4 text-muted-foreground" />
           <h4 class="font-semibold text-xs text-neutral-800 dark:text-neutral-200">
             各数据库使用类型判断 (Usage Type)
           </h4>
@@ -129,7 +129,7 @@ function formatStr(val: unknown): string {
           <div
             v-for="(val, db) in report.type.usage"
             :key="db"
-            class="flex items-center justify-between py-1 border-b border-neutral-100 dark:border-neutral-800/60 last:border-0"
+            class="flex items-center justify-between py-1 border-b border-neutral-500/10/60 last:border-0"
           >
             <span class="text-neutral-600 dark:text-neutral-400">{{ db }}</span>
             <span class="font-medium" :class="getTypeColorClass(val)">{{ formatStr(val) }}</span>
@@ -141,9 +141,9 @@ function formatStr(val: unknown): string {
       </div>
 
       <!-- Company Classification -->
-      <div class="p-4 rounded-xl bg-white/80 dark:bg-neutral-900/80 border border-neutral-200/80 dark:border-neutral-800/80 shadow-xs">
+      <div class="p-4 rounded-md soft-card bg-background/80 hover:bg-background transition-colors">
         <div class="flex items-center gap-2 mb-2.5">
-          <Icon icon="lucide:building-2" class="w-4 h-4 text-blue-500" />
+          <Icon icon="lucide:building-2" class="w-4 h-4 text-muted-foreground" />
           <h4 class="font-semibold text-xs text-neutral-800 dark:text-neutral-200">
             各数据库公司/机构类型 (Company Type)
           </h4>
@@ -152,7 +152,7 @@ function formatStr(val: unknown): string {
           <div
             v-for="(val, db) in report.type.company"
             :key="db"
-            class="flex items-center justify-between py-1 border-b border-neutral-100 dark:border-neutral-800/60 last:border-0"
+            class="flex items-center justify-between py-1 border-b border-neutral-500/10/60 last:border-0"
           >
             <span class="text-neutral-600 dark:text-neutral-400">{{ db }}</span>
             <span class="font-medium" :class="getTypeColorClass(val)">{{ formatStr(val) }}</span>

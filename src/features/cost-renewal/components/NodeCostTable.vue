@@ -26,7 +26,7 @@ const filteredNodes = computed(() => {
 </script>
 
 <template>
-  <div class="rounded-lg border border-border/70 bg-card/60 p-4 shadow-xs">
+  <div class="rounded-md rounded-md soft-card bg-background/80 hover:bg-background transition-colors p-4">
     <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <div class="flex items-center gap-2">
         <Icon icon="lucide:table-properties" class="size-4 text-neutral-600 dark:text-neutral-400" />
@@ -45,7 +45,7 @@ const filteredNodes = computed(() => {
           v-model="searchQuery"
           type="text"
           placeholder="搜索节点名称、周期..."
-          class="h-8 w-full rounded-md border border-border/60 bg-background/80 pl-8 pr-3 text-xs text-foreground placeholder:text-muted-foreground focus:border-neutral-500 focus:outline-none focus:ring-1 focus:ring-neutral-500"
+          class="h-8 w-full rounded-md bg-background soft-card pl-8 pr-3 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none"
         >
       </div>
     </div>

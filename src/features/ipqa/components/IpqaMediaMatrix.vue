@@ -18,6 +18,8 @@ const services = [
   { keys: ['TikTok', 'tiktok'], label: 'TikTok' },
   { keys: ['Reddit', 'reddit'], label: 'Reddit' },
   { keys: ['ChatGPT', 'chatgpt', 'OpenAI'], label: 'ChatGPT', isAi: true },
+  { keys: ['Claude', 'claude'], label: 'Claude', isAi: true },
+  { keys: ['Gemini', 'gemini'], label: 'Gemini', isAi: true },
 ]
 
 function getMediaUnlock(node: IpqaNodeOverview, serviceKeys: string[], isAi: boolean, ipVer: 'v4' | 'v6') {
@@ -26,7 +28,7 @@ function getMediaUnlock(node: IpqaNodeOverview, serviceKeys: string[], isAi: boo
 </script>
 
 <template>
-  <div class="p-4 rounded-xl bg-neutral-50/50 dark:bg-neutral-800/30 border border-neutral-200/80 dark:border-neutral-800 flex flex-col h-full">
+  <div class="p-4 rounded-md soft-card bg-background/80 flex flex-col h-full">
     <div class="flex items-center justify-between mb-3">
       <div class="flex items-center gap-2">
         <Icon icon="lucide:tv" class="w-4 h-4 text-neutral-500" />
@@ -36,11 +38,11 @@ function getMediaUnlock(node: IpqaNodeOverview, serviceKeys: string[], isAi: boo
       </div>
 
       <!-- v4 / v6 toggle -->
-      <div class="flex items-center rounded-md bg-neutral-200/60 dark:bg-neutral-800 p-0.5" role="group">
+      <div class="flex items-center rounded-md bg-neutral-500/10 p-0.5" role="group">
         <button
           type="button"
           class="rounded px-2 py-0.5 text-xs font-medium transition-colors"
-          :class="selectedIpVersion === 'v4' ? 'bg-white dark:bg-neutral-700 text-neutral-600 dark:text-neutral-300 shadow-xs' : 'text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200'"
+          :class="selectedIpVersion === 'v4' ? 'bg-background text-neutral-800 dark:text-neutral-200 shadow-[0_1px_3px_rgba(0,0,0,0.12)] dark:shadow-[0_1px_4px_rgba(255,255,255,0.12)] font-semibold' : 'text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200'"
           @click="selectedIpVersion = 'v4'"
         >
           IPv4
@@ -48,7 +50,7 @@ function getMediaUnlock(node: IpqaNodeOverview, serviceKeys: string[], isAi: boo
         <button
           type="button"
           class="rounded px-2 py-0.5 text-xs font-medium transition-colors"
-          :class="selectedIpVersion === 'v6' ? 'bg-white dark:bg-neutral-700 text-neutral-600 dark:text-neutral-300 shadow-xs' : 'text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200'"
+          :class="selectedIpVersion === 'v6' ? 'bg-background text-neutral-800 dark:text-neutral-200 shadow-[0_1px_3px_rgba(0,0,0,0.12)] dark:shadow-[0_1px_4px_rgba(255,255,255,0.12)] font-semibold' : 'text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200'"
           @click="selectedIpVersion = 'v6'"
         >
           IPv6
@@ -56,18 +58,18 @@ function getMediaUnlock(node: IpqaNodeOverview, serviceKeys: string[], isAi: boo
       </div>
     </div>
 
-    <div class="flex flex-wrap gap-x-3 gap-y-1 mb-2 text-xs">
-      <span class="text-neutral-700 dark:text-neutral-300">✓ 已解锁</span>
-      <span class="text-yellow-700 dark:text-yellow-300">⚡ DNS 解锁</span>
-      <span class="text-amber-700 dark:text-amber-300">⊖ 受限</span>
-      <span class="text-rose-600 dark:text-rose-400">× 未解锁</span>
-      <span class="text-neutral-400">— 未检测</span>
+    <div class="flex flex-wrap gap-x-3 gap-y-1 mb-2 text-[11px] text-muted-foreground">
+      <span class="inline-flex items-center gap-1"><Icon icon="lucide:check" class="size-3 text-success" /> 已解锁</span>
+      <span class="inline-flex items-center gap-1"><Icon icon="lucide:zap" class="size-3 text-success" /> DNS</span>
+      <span class="inline-flex items-center gap-1"><Icon icon="lucide:circle-minus" class="size-3 text-warning" /> 受限</span>
+      <span class="inline-flex items-center gap-1"><Icon icon="lucide:x" class="size-3 text-destructive" /> 未解锁</span>
+      <span class="inline-flex items-center gap-1">— 未检测</span>
     </div>
 
     <div class="overflow-x-auto flex-1">
       <table class="w-full text-xs text-left">
         <thead>
-          <tr class="border-b border-neutral-200 dark:border-neutral-800 text-xs text-neutral-600 dark:text-neutral-400">
+          <tr class="border-b border-neutral-500/10 text-muted-foreground">
             <th class="py-2 pr-3 font-medium">
               节点
             </th>
@@ -76,8 +78,8 @@ function getMediaUnlock(node: IpqaNodeOverview, serviceKeys: string[], isAi: boo
             </th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-neutral-100 dark:divide-neutral-800/40">
-          <tr v-for="node in nodes" :key="node.uuid" class="hover:bg-white/50 dark:hover:bg-neutral-800/50 transition-colors">
+        <tbody class="divide-y divide-neutral-500/[0.06]">
+          <tr v-for="node in nodes" :key="node.uuid" class="hover:bg-neutral-500/[0.03] transition-colors">
             <td class="py-2.5 pr-3 font-medium text-neutral-800 dark:text-neutral-200 max-w-[120px] truncate">
               {{ node.name }}
             </td>
@@ -90,11 +92,11 @@ function getMediaUnlock(node: IpqaNodeOverview, serviceKeys: string[], isAi: boo
                 :aria-label="`${s.label}：${getMediaUnlock(node, s.keys, Boolean(s.isAi), selectedIpVersion).label}`"
               >
                 <Icon :icon="getMediaUnlock(node, s.keys, Boolean(s.isAi), selectedIpVersion).icon" class="w-3.5 h-3.5" />
-                <span v-if="getMediaUnlock(node, s.keys, Boolean(s.isAi), selectedIpVersion).region && getMediaUnlock(node, s.keys, Boolean(s.isAi), selectedIpVersion).unlocked" class="text-xs">
-                  [{{ getMediaUnlock(node, s.keys, Boolean(s.isAi), selectedIpVersion).region }}]
+                <span v-if="getMediaUnlock(node, s.keys, Boolean(s.isAi), selectedIpVersion).region && getMediaUnlock(node, s.keys, Boolean(s.isAi), selectedIpVersion).unlocked" class="font-mono text-[10px] text-muted-foreground">
+                  {{ getMediaUnlock(node, s.keys, Boolean(s.isAi), selectedIpVersion).region }}
                 </span>
               </span>
-              <span v-else class="text-neutral-300 dark:text-neutral-600">--</span>
+              <span v-else class="text-neutral-300 dark:text-neutral-600">—</span>
             </td>
           </tr>
         </tbody>

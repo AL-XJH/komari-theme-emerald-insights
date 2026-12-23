@@ -36,7 +36,7 @@ async function handleRefreshAll() {
 </script>
 
 <template>
-  <div class="mx-auto max-w-[1280px] px-4 py-6 overflow-x-hidden space-y-6">
+  <div class="mx-auto max-w-[1280px] px-4 py-6 overflow-x-hidden space-y-4">
     <!-- Hero Header -->
     <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div>
@@ -49,9 +49,6 @@ async function handleRefreshAll() {
             返回首页
           </RouterLink>
         </div>
-        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-600 dark:text-neutral-400">
-          Resource Insights
-        </p>
         <h1 class="text-2xl font-bold tracking-tight text-neutral-800 dark:text-neutral-100 sm:text-3xl">
           资源概览
         </h1>
@@ -64,7 +61,7 @@ async function handleRefreshAll() {
       <div class="flex items-center gap-2 self-start sm:self-end">
         <button
           type="button"
-          class="inline-flex items-center gap-2 rounded-xl border border-neutral-200/80 dark:border-neutral-800/80 bg-white/90 dark:bg-neutral-900/90 px-3.5 py-2 text-xs font-medium text-neutral-700 dark:text-neutral-300 shadow-xs hover:bg-neutral-50 dark:hover:bg-neutral-800/60 transition-colors disabled:opacity-50 cursor-pointer"
+          class="inline-flex items-center gap-2 rounded-md soft-card bg-background/80 hover:bg-background px-3.5 py-2 text-xs font-medium text-neutral-700 dark:text-neutral-300 transition-colors disabled:opacity-50 cursor-pointer border-none"
           :disabled="refreshing"
           title="刷新全部概览数据"
           @click="handleRefreshAll"
@@ -80,7 +77,7 @@ async function handleRefreshAll() {
     </div>
 
     <!-- Top Grid: Traffic Trends (left) + 30-day Uptime (right) -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
       <div class="lg:col-span-7">
         <TrafficTrendCard ref="trafficCardRef" :nodes="nodesStore.nodes" :loading="refreshing" />
       </div>

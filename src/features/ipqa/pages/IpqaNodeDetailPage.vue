@@ -291,7 +291,7 @@ const activeNormalizedReport = computed<IpqaNormalizedReport | null>(() => {
             <h1 class="min-w-0 text-xl font-bold tracking-tight text-neutral-800 dark:text-neutral-100 sm:text-3xl break-words" :class="nameExpanded ? '' : 'line-clamp-2 sm:line-clamp-none'" :title="node?.name">
               {{ node?.name || '节点 IPQA 档案' }}
             </h1>
-            <span class="shrink-0 text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-300">
+            <span class="shrink-0 text-xs font-medium px-2 py-0.5 rounded-full bg-neutral-500/10 text-neutral-600 dark:text-neutral-300">
               IPQA 归档
             </span>
           </div>
@@ -324,7 +324,7 @@ const activeNormalizedReport = computed<IpqaNormalizedReport | null>(() => {
     <!-- No Archive State -->
     <div
       v-else-if="!currentReport && !errorMessage"
-      class="py-16 px-4 text-center rounded-2xl bg-white/80 dark:bg-neutral-900/80 border border-neutral-200/80 dark:border-neutral-800/80"
+      class="py-16 px-4 text-center rounded-md soft-card bg-background/80"
     >
       <Icon icon="lucide:file-x-2" class="w-10 h-10 mx-auto mb-2 text-neutral-300 dark:text-neutral-600" />
       <h3 class="text-sm font-semibold text-neutral-700 dark:text-neutral-300 mb-1">
@@ -359,13 +359,13 @@ const activeNormalizedReport = computed<IpqaNormalizedReport | null>(() => {
       </p>
 
       <!-- Tabs -->
-      <div class="flex items-center gap-1 border-b border-neutral-200 dark:border-neutral-800 overflow-x-auto pb-px">
+      <div class="flex items-center gap-1.5 overflow-x-auto py-1.5">
         <button
           v-for="tab in tabs"
           :key="tab.key"
           type="button"
-          class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium border-b-2 transition-colors whitespace-nowrap cursor-pointer"
-          :class="activeTab === tab.key ? 'border-neutral-500 text-neutral-600 dark:text-neutral-400' : 'border-transparent text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200'"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer border-none"
+          :class="activeTab === tab.key ? 'bg-background text-neutral-800 dark:text-neutral-100 font-semibold shadow-[0_1px_3px_rgba(0,0,0,0.12)] dark:shadow-[0_1px_4px_rgba(255,255,255,0.12)]' : 'text-muted-foreground hover:text-neutral-700 dark:hover:text-neutral-200 bg-background/60'"
           :aria-pressed="activeTab === tab.key"
           @click="activeTab = tab.key"
         >

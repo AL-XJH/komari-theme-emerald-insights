@@ -96,7 +96,7 @@ const chartOption = computed(() => {
   const uploads = days.map(d => d.uploadBytes)
   const totals = days.map(d => d.totalBytes)
 
-  const textColor = isDark.value ? '#94a3b8' : '#64748b'
+  const textColor = isDark.value ? 'rgba(255, 255, 255, 0.55)' : 'rgba(0, 0, 0, 0.55)'
   const splitLineColor = isDark.value ? 'rgba(255, 255, 255, 0.06)' : 'rgba(0, 0, 0, 0.06)'
 
   return {
@@ -105,8 +105,8 @@ const chartOption = computed(() => {
     animationDurationUpdate: 120,
     tooltip: {
       trigger: 'axis',
-      backgroundColor: isDark.value ? '#1e293b' : '#ffffff',
-      borderColor: isDark.value ? '#334155' : '#e2e8f0',
+      backgroundColor: isDark.value ? 'rgba(40, 40, 40, 0.95)' : 'rgba(255, 255, 255, 0.96)',
+      borderColor: isDark.value ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.06)',
       textStyle: { color: isDark.value ? '#f8fafc' : '#0f172a', fontSize: 12 },
       formatter: (params: any[]) => {
         if (!params || params.length === 0)
@@ -133,11 +133,11 @@ const chartOption = computed(() => {
           return html
         }
         html += `<div style="display:flex;justify-content:space-between;gap:16px;margin:2px 0;">`
-        html += `<span style="color:#6b7280;">● 下行流量:</span><strong>${day.downloadBytes !== null ? formatBytes(day.downloadBytes) : '--'}</strong></div>`
+        html += `<span style="color:#737373;">● 下行流量:</span><strong>${day.downloadBytes !== null ? formatBytes(day.downloadBytes) : '--'}</strong></div>`
         html += `<div style="display:flex;justify-content:space-between;gap:16px;margin:2px 0;">`
-        html += `<span style="color:#0ea5e9;">● 上行流量:</span><strong>${day.uploadBytes !== null ? formatBytes(day.uploadBytes) : '--'}</strong></div>`
+        html += `<span style="color:#a3a3a3;">● 上行流量:</span><strong>${day.uploadBytes !== null ? formatBytes(day.uploadBytes) : '--'}</strong></div>`
         html += `<div style="display:flex;justify-content:space-between;gap:16px;margin-top:4px;border-top:1px solid ${splitLineColor};padding-top:4px;">`
-        html += `<span style="color:#f59e0b;">● 每日总量:</span><strong>${day.totalBytes !== null ? formatBytes(day.totalBytes) : '--'}</strong></div>`
+        html += `<span style="color:${textColor};">● 每日总量:</span><strong>${day.totalBytes !== null ? formatBytes(day.totalBytes) : '--'}</strong></div>`
         return html
       },
     },
@@ -175,7 +175,7 @@ const chartOption = computed(() => {
         type: 'bar',
         stack: 'traffic',
         barMaxWidth: 18,
-        itemStyle: { color: '#6b7280', borderRadius: [0, 0, 2, 2] },
+        itemStyle: { color: '#737373', borderRadius: [0, 0, 2, 2] },
         data: downloads,
       },
       {
@@ -183,7 +183,7 @@ const chartOption = computed(() => {
         type: 'bar',
         stack: 'traffic',
         barMaxWidth: 18,
-        itemStyle: { color: '#0ea5e9', borderRadius: [2, 2, 0, 0] },
+        itemStyle: { color: '#a3a3a3', borderRadius: [2, 2, 0, 0] },
         data: uploads,
       },
       {
@@ -192,8 +192,8 @@ const chartOption = computed(() => {
         smooth: true,
         showSymbol: false,
         connectNulls: false,
-        lineStyle: { color: '#f59e0b', width: 2 },
-        itemStyle: { color: '#f59e0b' },
+        lineStyle: { color: isDark.value ? '#e5e5e5' : '#262626', width: 2 },
+        itemStyle: { color: isDark.value ? '#e5e5e5' : '#262626' },
         data: totals,
       },
     ],
@@ -269,12 +269,12 @@ const rangeSummary = computed(() => {
 
 <template>
   <!-- Card root ALWAYS stays mounted -->
-  <div class="flex flex-col justify-between rounded-lg border border-border/70 bg-card/60 p-4 shadow-xs">
+  <div class="flex flex-col justify-between rounded-md soft-card bg-background/80 hover:bg-background p-4 h-full transition-colors">
     <!-- Header -->
     <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-2">
         <Icon icon="lucide:activity" class="size-4 text-neutral-600 dark:text-neutral-400" />
-        <h2 class="text-sm font-semibold text-foreground">
+        <h2 class="text-sm font-semibold text-neutral-800 dark:text-neutral-100">
           每日流量趋势
         </h2>
         <span
@@ -316,7 +316,7 @@ const rangeSummary = computed(() => {
             :title="getRangeTooltip(opt.value)"
             class="rounded px-2 py-1 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40"
             :class="selectedRange === opt.value
-              ? 'bg-background text-neutral-700 dark:text-neutral-300 shadow-xs'
+              ? 'bg-background text-neutral-800 dark:text-neutral-200 font-semibold shadow-[0_1px_3px_rgba(0,0,0,0.12)] dark:shadow-[0_1px_4px_rgba(255,255,255,0.12)]'
               : 'text-muted-foreground hover:text-foreground'"
             @click="selectedRange = opt.value"
           >
@@ -329,7 +329,7 @@ const rangeSummary = computed(() => {
     <!-- Range Cumulative Stats Banner for 7d, 30d, cycle -->
     <div
       v-if="rangeSummary.hasData && trafficView.state !== 'loading'"
-      class="mb-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-lg bg-muted/40 px-3.5 py-2 text-xs border border-border/50"
+      class="mb-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-md bg-neutral-500/[0.05] px-3.5 py-2 text-xs"
     >
       <div v-if="props.loading || refreshing" class="flex items-center gap-3">
         <div class="h-4 w-28 animate-pulse rounded bg-muted" />
@@ -341,14 +341,14 @@ const rangeSummary = computed(() => {
         <div class="flex items-center gap-1.5">
           <span class="inline-block size-2 rounded-full bg-neutral-500" />
           <span class="text-muted-foreground text-xs">下行</span>
-          <span class="font-semibold text-neutral-600 dark:text-neutral-400">{{ formatBytes(rangeSummary.down) }}</span>
+          <span class="font-semibold text-neutral-800 dark:text-neutral-200">{{ formatBytes(rangeSummary.down) }}</span>
         </div>
         <div class="flex items-center gap-1.5">
-          <span class="inline-block size-2 rounded-full bg-sky-500" />
+          <span class="inline-block size-2 rounded-full bg-neutral-400 dark:bg-neutral-500" />
           <span class="text-muted-foreground text-xs">上行</span>
-          <span class="font-semibold text-sky-600 dark:text-sky-400">{{ formatBytes(rangeSummary.up) }}</span>
+          <span class="font-semibold text-neutral-800 dark:text-neutral-200">{{ formatBytes(rangeSummary.up) }}</span>
         </div>
-        <div class="flex items-center gap-1.5 pl-2 border-l border-border/70">
+        <div class="flex items-center gap-1.5 pl-2 border-l border-neutral-500/15">
           <span class="text-muted-foreground text-xs">总量</span>
           <span class="font-bold text-foreground text-[13px]">{{ formatBytes(rangeSummary.total) }}</span>
         </div>
@@ -377,7 +377,7 @@ const rangeSummary = computed(() => {
     <!-- Coarse Rollup Warning Notice -->
     <div
       v-if="trafficView.hasCoarseRollup"
-      class="mb-3 px-3 py-1.5 rounded bg-amber-50 dark:bg-amber-950/30 border border-amber-200/60 dark:border-amber-900/40 text-xs text-amber-700 dark:text-amber-300 flex items-center gap-2"
+      class="mb-3 px-3 py-1.5 rounded-md bg-neutral-500/[0.06] text-xs text-muted-foreground flex items-center gap-2"
     >
       <Icon icon="lucide:alert-triangle" class="w-3.5 h-3.5 shrink-0" />
       <span>{{ trafficView.coarseWarning || '存在跨越午夜的粗粒度历史聚合，无法精确切分' }}</span>
@@ -387,9 +387,9 @@ const rangeSummary = computed(() => {
     <div class="relative min-h-64 w-full flex-1">
       <div
         v-if="props.loading || refreshing"
-        class="absolute inset-0 z-10 flex items-center justify-center rounded-xl bg-background/60"
+        class="absolute inset-0 z-10 flex items-center justify-center rounded-md bg-background/60"
       >
-        <div class="flex items-center gap-2 rounded-lg bg-card/90 px-3 py-1.5 text-xs text-muted-foreground shadow-xs border border-border/50">
+        <div class="flex items-center gap-2 rounded-lg bg-background/90 px-3 py-1.5 text-xs text-muted-foreground soft-card">
           <Icon icon="lucide:loader-2" class="size-4 animate-spin text-neutral-600" />
           <span>正在重新聚合流量数据...</span>
         </div>

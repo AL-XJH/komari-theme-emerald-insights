@@ -35,7 +35,7 @@ function getStatusBadge(status: string): { label: string, color: string } {
     case 'fresh':
       return { label: '运行正常', color: 'bg-neutral-50 text-neutral-700 dark:bg-neutral-950/40 dark:text-neutral-300' }
     case 'pending_today':
-      return { label: '等待生成', color: 'bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300' }
+      return { label: '等待生成', color: 'bg-neutral-100 text-neutral-600 dark:bg-neutral-800 dark:text-neutral-300' }
     case 'not_installed':
       return { label: '未安装', color: 'bg-neutral-100 text-neutral-500 dark:bg-neutral-800 dark:text-neutral-400' }
     case 'no_archive':
@@ -47,6 +47,20 @@ function getStatusBadge(status: string): { label: string, color: string } {
       return { label: '采集异常', color: 'bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300' }
     default:
       return { label: '未知', color: 'bg-neutral-100 text-neutral-500 dark:bg-neutral-800 dark:text-neutral-400' }
+  }
+}
+
+function stateIconColor(state?: string): string {
+  switch (state) {
+    case 'unlocked':
+    case 'dns':
+      return 'text-success'
+    case 'limited':
+      return 'text-warning'
+    case 'blocked':
+      return 'text-destructive'
+    default:
+      return 'text-muted-foreground'
   }
 }
 
@@ -84,7 +98,7 @@ function findAi(node: IpqaNodeOverview, ...names: string[]) {
     <div
       v-for="node in nodes"
       :key="node.uuid"
-      class="p-4 rounded-xl bg-white/80 dark:bg-neutral-900/80 border border-neutral-200/80 dark:border-neutral-800/80 shadow-xs flex flex-col justify-between hover:border-neutral-500/50 transition-colors"
+      class="p-3.5 rounded-md soft-card bg-background/80 hover:bg-background flex flex-col justify-between transition-colors"
     >
       <!-- Top: Node Name & Status -->
       <div>
@@ -111,15 +125,15 @@ function findAi(node: IpqaNodeOverview, ...names: string[]) {
         <!-- Meta row: Date & IP version toggle buttons -->
         <div class="flex items-center justify-between text-xs text-neutral-600 dark:text-neutral-400 mb-3">
           <span>存档: {{ getActiveDate(node) }}</span>
-          <div class="flex items-center gap-1">
+          <div class="flex items-center gap-0.5 rounded-md bg-neutral-500/10 p-0.5">
             <button
               type="button"
               class="text-xs px-2 py-0.5 rounded font-mono font-medium transition-all"
               :class="[
                 getActiveVersion(node) === 'v4'
-                  ? 'bg-indigo-600 text-white shadow-xs font-bold'
+                  ? 'bg-background text-neutral-800 dark:text-neutral-200 shadow-[0_1px_3px_rgba(0,0,0,0.12)] dark:shadow-[0_1px_4px_rgba(255,255,255,0.12)] font-semibold'
                   : node.has_ipv4
-                    ? 'bg-indigo-50 text-indigo-600 dark:bg-indigo-950/50 dark:text-indigo-300 hover:bg-indigo-100 cursor-pointer'
+                    ? 'text-muted-foreground hover:text-neutral-800 dark:hover:text-neutral-200 cursor-pointer'
                     : 'bg-neutral-100 text-neutral-400 dark:bg-neutral-800 opacity-40 cursor-not-allowed',
               ]"
               :disabled="!node.has_ipv4"
@@ -133,9 +147,9 @@ function findAi(node: IpqaNodeOverview, ...names: string[]) {
               class="text-xs px-2 py-0.5 rounded font-mono font-medium transition-all"
               :class="[
                 getActiveVersion(node) === 'v6'
-                  ? 'bg-indigo-600 text-white shadow-xs font-bold'
+                  ? 'bg-background text-neutral-800 dark:text-neutral-200 shadow-[0_1px_3px_rgba(0,0,0,0.12)] dark:shadow-[0_1px_4px_rgba(255,255,255,0.12)] font-semibold'
                   : node.has_ipv6
-                    ? 'bg-indigo-50 text-indigo-600 dark:bg-indigo-950/50 dark:text-indigo-300 hover:bg-indigo-100 cursor-pointer'
+                    ? 'text-muted-foreground hover:text-neutral-800 dark:hover:text-neutral-200 cursor-pointer'
                     : 'bg-neutral-100 text-neutral-400 dark:bg-neutral-800 opacity-40 cursor-not-allowed',
               ]"
               :disabled="!node.has_ipv6"
@@ -151,11 +165,11 @@ function findAi(node: IpqaNodeOverview, ...names: string[]) {
         <div class="mb-3 flex items-center justify-between">
           <span class="text-xs text-neutral-600 dark:text-neutral-400">风控评级</span>
           <div
-            class="inline-flex items-center gap-1.5 text-xs font-medium px-2 py-0.5 rounded-lg border"
+            class="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-0.5 rounded-full"
             :class="[
               getRiskColor(getActiveRisk(node).category).bg,
               getRiskColor(getActiveRisk(node).category).text,
-              getRiskColor(getActiveRisk(node).category).border,
+
             ]"
           >
             <span class="w-1.5 h-1.5 rounded-full" :class="getRiskColor(getActiveRisk(node).category).dot" />
@@ -169,51 +183,54 @@ function findAi(node: IpqaNodeOverview, ...names: string[]) {
         <!-- Media & AI Highlights -->
         <div class="space-y-1.5 mb-3 text-xs">
           <div class="flex items-center justify-between">
-            <span class="text-neutral-600 dark:text-neutral-400">流媒体:</span>
+            <span class="text-muted-foreground">流媒体</span>
             <div class="flex items-center gap-1.5 flex-wrap justify-end">
-              <!-- YouTube -->
-              <span
-                v-if="findMedia(node, 'YouTube', 'Youtube')"
-                class="text-xs px-1.5 py-0.5 rounded font-medium"
-                :class="findMedia(node, 'YouTube', 'Youtube')?.badgeClass"
-                :title="findMedia(node, 'YouTube', 'Youtube')?.label"
+              <template
+                v-for="m in [
+                  { name: 'YouTube', keys: ['YouTube', 'Youtube'] },
+                  { name: 'TikTok', keys: ['TikTok', 'tiktok'] },
+                  { name: 'Netflix', keys: ['Netflix', 'netflix'] },
+                  { name: 'Reddit', keys: ['Reddit', 'reddit'] },
+                ]" :key="m.name"
               >
-                YouTube{{ findMedia(node, 'YouTube', 'Youtube')?.region ? ` [${findMedia(node, 'YouTube', 'Youtube')?.region}]` : '' }}
-              </span>
-              <!-- TikTok -->
-              <span
-                v-if="findMedia(node, 'TikTok', 'tiktok')"
-                class="text-xs px-1.5 py-0.5 rounded font-medium"
-                :class="findMedia(node, 'TikTok', 'tiktok')?.badgeClass"
-                :title="findMedia(node, 'TikTok', 'tiktok')?.label"
+                <span
+                  v-if="findMedia(node, ...m.keys)"
+                  class="text-xs px-1.5 py-0.5 rounded-md font-medium inline-flex items-center gap-1 bg-neutral-500/[0.06] text-neutral-700 dark:text-neutral-200"
+                  :title="`${m.name}：${findMedia(node, ...m.keys)?.label}${findMedia(node, ...m.keys)?.region ? ` (${findMedia(node, ...m.keys)?.region})` : ''}`"
+                >
+                  <Icon :icon="findMedia(node, ...m.keys)!.icon" class="size-3 shrink-0" :class="stateIconColor(findMedia(node, ...m.keys)!.state)" />
+                  {{ m.name }}
+                </span>
+              </template>
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-muted-foreground shrink-0">AI 解锁</span>
+            <div class="flex items-center gap-1.5 flex-wrap justify-end">
+              <template
+                v-for="ai in [
+                  { label: 'GPT', keys: ['ChatGPT', 'chatgpt', 'OpenAI'] },
+                  { label: 'Claude', keys: ['Claude', 'claude'] },
+                  { label: 'Gemini', keys: ['Gemini', 'gemini'] },
+                ]" :key="ai.label"
               >
-                TikTok{{ findMedia(node, 'TikTok', 'tiktok')?.region ? ` [${findMedia(node, 'TikTok', 'tiktok')?.region}]` : '' }}
-              </span>
-              <!-- Reddit -->
-              <span
-                v-if="findMedia(node, 'Reddit', 'reddit')"
-                class="text-xs px-1.5 py-0.5 rounded font-medium"
-                :class="findMedia(node, 'Reddit', 'reddit')?.badgeClass"
-                :title="findMedia(node, 'Reddit', 'reddit')?.label"
-              >
-                Reddit{{ findMedia(node, 'Reddit', 'reddit')?.region ? ` [${findMedia(node, 'Reddit', 'reddit')?.region}]` : '' }}
-              </span>
-              <!-- GPT -->
-              <span
-                v-if="findAi(node, 'ChatGPT', 'chatgpt', 'OpenAI')"
-                class="text-xs px-1.5 py-0.5 rounded font-medium"
-                :class="findAi(node, 'ChatGPT', 'chatgpt', 'OpenAI')?.badgeClass"
-                :title="findAi(node, 'ChatGPT', 'chatgpt', 'OpenAI')?.label"
-              >
-                GPT
-              </span>
+                <span
+                  v-if="findAi(node, ...ai.keys)"
+                  class="text-xs px-1.5 py-0.5 rounded-md font-medium inline-flex items-center gap-1 bg-neutral-500/[0.06] text-neutral-700 dark:text-neutral-200"
+                  :title="`${ai.label}：${findAi(node, ...ai.keys)?.label}`"
+                >
+                  <Icon :icon="findAi(node, ...ai.keys)!.icon" class="size-3 shrink-0" :class="stateIconColor(findAi(node, ...ai.keys)!.state)" />
+                  {{ ai.label }}
+                </span>
+                <span v-else class="text-xs px-1.5 py-0.5 rounded-md bg-neutral-500/[0.03] text-muted-foreground/60">{{ ai.label }}</span>
+              </template>
             </div>
           </div>
         </div>
       </div>
 
       <!-- Footer: Changes & Link -->
-      <div class="pt-2 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-between text-xs">
+      <div class="pt-2 border-t border-neutral-500/10 flex items-center justify-between text-xs">
         <span class="text-xs text-neutral-600 dark:text-neutral-400">
           今日变动: {{ node.changes_today }} 项
         </span>

@@ -39,7 +39,7 @@ function handleValueChange(val: any) {
 <template>
   <SelectRoot :model-value="props.modelValue" @update:model-value="handleValueChange">
     <SelectTrigger
-      class="group inline-flex h-8 min-w-[150px] max-w-[220px] items-center justify-between gap-2 rounded-md border border-border/60 bg-background/80 px-2.5 text-xs font-medium text-foreground shadow-xs transition-colors hover:border-neutral-500/60 hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-500/25 data-[state=open]:border-neutral-500 data-[state=open]:ring-2 data-[state=open]:ring-neutral-500/15"
+      class="group inline-flex h-8 min-w-[150px] max-w-[220px] items-center justify-between gap-2 rounded-md soft-card border-none bg-background/80 hover:bg-background px-2.5 text-xs font-medium text-foreground transition-colors focus-visible:outline-none"
       aria-label="选择节点"
     >
       <div class="flex items-center gap-2 min-w-0 truncate">
@@ -67,7 +67,7 @@ function handleValueChange(val: any) {
       <SelectContent
         position="popper"
         :side-offset="6"
-        class="z-50 min-w-[170px] max-w-[260px] overflow-hidden rounded-lg border border-border/70 bg-popover/95 p-1 text-foreground shadow-lg backdrop-blur-sm select-motion"
+        class="z-50 min-w-[170px] max-w-[260px] overflow-hidden rounded-md bg-popover/95 p-1 text-foreground soft-card backdrop-blur-sm select-motion"
       >
         <SelectViewport class="p-0.5 max-h-64 overflow-y-auto w-full">
           <!-- All nodes option -->

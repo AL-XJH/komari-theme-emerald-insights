@@ -66,7 +66,7 @@ function getStatusStyle(status: string) {
 </script>
 
 <template>
-  <div class="rounded-lg border border-border/70 bg-card/60 p-4 shadow-xs">
+  <div class="rounded-md rounded-md soft-card bg-background/80 hover:bg-background transition-colors p-4">
     <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <div class="flex items-center gap-2">
         <Icon icon="lucide:calendar-clock" class="size-4 text-neutral-600 dark:text-neutral-400" />
@@ -111,7 +111,7 @@ function getStatusStyle(status: string) {
         <div
           v-for="item in timelineItems"
           :key="item.uuid"
-          class="group flex flex-col justify-between gap-2 rounded-md border border-border/40 bg-background/50 p-3 transition-colors hover:border-neutral-500/40 sm:flex-row sm:items-center"
+          class="group flex flex-col justify-between gap-2 rounded-md bg-neutral-500/[0.04] p-3 transition-colors hover:bg-neutral-500/[0.08] sm:flex-row sm:items-center"
         >
           <div class="flex items-center gap-3 min-w-0">
             <span

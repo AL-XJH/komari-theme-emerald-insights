@@ -36,7 +36,7 @@ function handleDateChange(val: any) {
 </script>
 
 <template>
-  <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-2xl bg-card/80 backdrop-blur border border-border/70 shadow-xs">
+  <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-md soft-card bg-background/80">
     <!-- Date selector -->
     <div class="flex flex-wrap items-center gap-2 min-w-0">
       <div class="p-1.5 rounded-lg bg-muted text-muted-foreground">
@@ -46,7 +46,7 @@ function handleDateChange(val: any) {
         <span class="text-xs text-muted-foreground hidden sm:inline">检测存档日期:</span>
         <SelectRoot :model-value="props.currentDate" @update:model-value="handleDateChange">
           <SelectTrigger
-            class="group inline-flex h-8 min-w-[150px] items-center justify-between gap-2 rounded-md border border-border/60 bg-background/80 px-2.5 text-xs font-medium text-foreground shadow-xs transition-colors hover:border-neutral-500/60 hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-500/25 data-[state=open]:border-neutral-500 data-[state=open]:ring-2 data-[state=open]:ring-neutral-500/15 cursor-pointer"
+            class="group inline-flex h-8 min-w-[150px] items-center justify-between gap-2 rounded-md bg-background px-2.5 text-xs font-medium text-foreground transition-colors hover:bg-background focus-visible:outline-none border-none shadow-[0_1px_3px_rgba(0,0,0,0.08)] cursor-pointer"
             aria-label="选择检测存档日期"
           >
             <div class="flex items-center gap-1.5 min-w-0 truncate">
@@ -64,7 +64,7 @@ function handleDateChange(val: any) {
             <SelectContent
               position="popper"
               :side-offset="6"
-              class="z-50 min-w-[160px] max-w-[240px] overflow-hidden rounded-lg border border-border/70 bg-popover/95 p-1 text-foreground shadow-lg backdrop-blur-sm select-motion"
+              class="z-50 min-w-[160px] max-w-[240px] overflow-hidden rounded-md bg-popover/95 p-1 text-foreground soft-card backdrop-blur-sm select-motion"
             >
               <SelectViewport class="p-0.5 max-h-64 overflow-y-auto w-full">
                 <SelectItem
@@ -93,7 +93,7 @@ function handleDateChange(val: any) {
     </div>
 
     <!-- IPv4 / IPv6 Switch -->
-    <div class="flex items-center gap-1 p-1 bg-neutral-100 dark:bg-neutral-800/80 rounded-xl">
+    <div class="flex items-center gap-1 p-1 bg-neutral-500/10 rounded-md">
       <button
         type="button"
         class="px-3 py-1 rounded-lg text-xs font-medium transition-colors"

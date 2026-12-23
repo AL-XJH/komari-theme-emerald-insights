@@ -24,16 +24,14 @@ defineExpose({
 </script>
 
 <template>
-  <div class="bg-white/90 dark:bg-neutral-900/90 border border-neutral-200/80 dark:border-neutral-800/80 rounded-2xl p-5 shadow-xs flex flex-col h-full">
+  <div class="soft-card bg-background/80 hover:bg-background rounded-md p-4 flex flex-col h-full transition-colors">
     <!-- Header -->
     <div class="flex items-center justify-between mb-3">
-      <div class="flex items-center gap-2">
-        <div class="p-2 rounded-xl bg-neutral-500/10 text-neutral-600 dark:text-neutral-400">
-          <Icon icon="lucide:activity" class="w-5 h-5" />
-        </div>
-        <div>
+      <div class="flex items-center gap-2 min-w-0">
+        <div class="min-w-0">
           <div class="flex items-center gap-2">
-            <h3 class="font-semibold text-neutral-800 dark:text-neutral-100">
+            <Icon icon="lucide:activity" class="size-4 text-muted-foreground shrink-0" />
+            <h3 class="text-sm font-semibold text-neutral-800 dark:text-neutral-100">
               近 30 天在线率
             </h3>
             <span
@@ -44,11 +42,11 @@ defineExpose({
               v-else-if="fleetView.fleetUptimeRatio !== null"
               class="text-xs font-medium px-2 py-0.5 rounded-full transition-colors bg-neutral-100/70 text-neutral-700 dark:bg-neutral-950/50 dark:text-neutral-300"
             >
-              Fleet {{ fleetView.fleetUptimeText }}
+              全网 {{ fleetView.fleetUptimeText }}
             </span>
           </div>
           <p class="text-xs text-neutral-600 dark:text-neutral-400">
-            基于 WebSocket 实时在线事件账本精确统计
+            基于在线事件账本统计
           </p>
         </div>
       </div>
@@ -91,7 +89,7 @@ defineExpose({
     <!-- Error notice -->
     <div
       v-else-if="state === 'error'"
-      class="mb-3 px-3 py-2 rounded-lg bg-rose-50 dark:bg-rose-950/30 border border-rose-200/60 dark:border-rose-900/40 text-xs text-rose-700 dark:text-rose-300 flex items-center gap-2"
+      class="mb-3 px-3 py-2 rounded-md bg-destructive/10 text-xs text-destructive flex items-center gap-2"
     >
       <Icon icon="lucide:alert-circle" class="w-4 h-4 shrink-0" />
       <span>{{ errorMessage || '在线率获取失败' }}</span>
@@ -141,7 +139,7 @@ defineExpose({
           <div class="flex items-center gap-2 mb-1">
             <span
               class="w-2 h-2 rounded-full shrink-0"
-              :class="node.isLiveOnline ? 'bg-neutral-500' : 'bg-rose-500'"
+              :class="node.isLiveOnline ? 'bg-success' : 'bg-destructive'"
               :title="node.isLiveOnline ? '当前在线' : '当前离线'"
             />
             <span class="font-medium text-neutral-800 dark:text-neutral-200 truncate">
@@ -153,7 +151,7 @@ defineExpose({
           <div class="w-full bg-neutral-100 dark:bg-neutral-800 h-1.5 rounded-full overflow-hidden">
             <div
               class="h-full rounded-full transition-all duration-300"
-              :class="node.uptimeRatio !== null && node.uptimeRatio >= 0.99 ? 'bg-neutral-500' : (node.uptimeRatio !== null && node.uptimeRatio >= 0.95 ? 'bg-amber-500' : (node.uptimeRatio !== null ? 'bg-rose-500' : 'bg-transparent'))"
+              :class="node.uptimeRatio !== null && node.uptimeRatio >= 0.99 ? 'bg-success' : (node.uptimeRatio !== null && node.uptimeRatio >= 0.95 ? 'bg-warning' : (node.uptimeRatio !== null ? 'bg-destructive' : 'bg-transparent'))"
               :style="{ width: `${(node.uptimeRatio ?? 0) * 100}%` }"
             />
           </div>
@@ -181,7 +179,7 @@ defineExpose({
     <!-- Footer Stats -->
     <div
       v-if="state !== 'unsupported'"
-      class="mt-4 pt-3 border-t border-neutral-100 dark:border-neutral-800/80 flex items-center justify-between text-xs text-neutral-600 dark:text-neutral-400"
+      class="mt-4 pt-3 border-t border-neutral-500/10 flex items-center justify-between text-xs text-muted-foreground"
     >
       <span>跟踪节点: {{ fleetView.coveredNodes }} / {{ fleetView.totalNodes }} 台</span>
       <span :class="fleetView.fleetUptimeRatio !== null ? 'text-neutral-600 dark:text-neutral-400' : 'text-neutral-600 dark:text-neutral-400'">

@@ -29,7 +29,7 @@ function pointStatus(point: typeof timeline.value[number]): string {
 </script>
 
 <template>
-  <section class="min-w-0 rounded-xl border border-neutral-200 bg-white/80 p-4 dark:border-neutral-800 dark:bg-neutral-900/80" :aria-label="`${definition.label}历史时间轴`">
+  <section class="min-w-0 rounded-md rounded-md soft-card bg-background/80 hover:bg-background transition-colors p-4" :aria-label="`${definition.label}历史时间轴`">
     <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
       <h3 class="flex items-center gap-2 text-sm font-semibold">
         <Icon :icon="definition.icon" class="size-4 text-neutral-500" />
@@ -59,7 +59,7 @@ function pointStatus(point: typeof timeline.value[number]): string {
     <button v-if="timeline.length > 8" type="button" class="mb-3 text-xs text-neutral-700 underline dark:text-neutral-300" :aria-expanded="expanded" @click="expanded = !expanded">
       {{ expanded ? '恢复变化感知采样' : '展开完整时间轴' }}
     </button>
-    <div v-if="fields.length && columns.length" class="max-h-96 overflow-auto rounded-lg border border-neutral-100 dark:border-neutral-800" tabindex="0" :aria-label="`${definition.label}历史数据表，可横向滚动`">
+    <div v-if="fields.length && columns.length" class="max-h-96 overflow-auto rounded-md bg-neutral-500/[0.04]" tabindex="0" :aria-label="`${definition.label}历史数据表，可横向滚动`">
       <table class="w-full text-left text-xs">
         <thead class="sticky top-0 bg-neutral-50 dark:bg-neutral-900">
           <tr>

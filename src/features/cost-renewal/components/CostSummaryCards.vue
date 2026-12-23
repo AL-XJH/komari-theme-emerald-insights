@@ -50,7 +50,7 @@ const cards = computed(() => [
     <div
       v-for="card in cards"
       :key="card.label"
-      class="flex flex-col justify-between rounded-lg border border-border/70 bg-card/60 p-4 shadow-xs transition-colors hover:border-neutral-500/40"
+      class="flex flex-col justify-between rounded-md rounded-md soft-card bg-background/80 hover:bg-background transition-colors"
     >
       <div class="flex items-center justify-between">
         <span class="text-xs font-medium text-muted-foreground">{{ card.label }}</span>

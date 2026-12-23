@@ -14,13 +14,13 @@ function getSeverityBadge(sev: string): { label: string, color: string } {
     case 'WARNING':
       return { label: '风险预警', color: 'bg-orange-100 text-orange-700 dark:bg-orange-950/60 dark:text-orange-300' }
     default:
-      return { label: '状态提示', color: 'bg-blue-100 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300' }
+      return { label: '状态提示', color: 'bg-neutral-500/10 text-neutral-600 dark:text-neutral-300' }
   }
 }
 </script>
 
 <template>
-  <div class="p-4 rounded-xl bg-neutral-50/50 dark:bg-neutral-800/30 border border-neutral-200/80 dark:border-neutral-800">
+  <div class="p-4 rounded-md soft-card bg-background/80">
     <div class="flex items-center justify-between mb-3">
       <div class="flex items-center gap-2">
         <Icon icon="lucide:history" class="w-4 h-4 text-neutral-500" />
@@ -43,7 +43,7 @@ function getSeverityBadge(sev: string): { label: string, color: string } {
         v-for="(change, idx) in changes"
         :key="idx"
         :to="`/ip-quality/${change.nodeUuid}?date=${change.date}`"
-        class="p-2.5 rounded-lg bg-white dark:bg-neutral-800 border border-neutral-100 dark:border-neutral-700/60 flex items-center justify-between gap-3 text-xs transition-colors hover:border-neutral-300 dark:hover:border-neutral-600 group"
+        class="p-2.5 rounded-md bg-neutral-500/[0.04] flex items-center justify-between gap-3 text-xs transition-colors hover:bg-neutral-500/[0.08] group"
       >
         <div class="min-w-0 flex-1">
           <div class="flex items-center gap-2 mb-1">
