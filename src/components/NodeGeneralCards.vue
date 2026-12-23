@@ -156,7 +156,7 @@ onMounted(async () => {
     <div :class="cardGridClass">
       <CardX
         hoverable
-        class="group h-full border-none rounded-md transition-colors bg-background/60 hover:bg-background"
+        class="group h-full border border-border/60 shadow-sm rounded-md transition-colors bg-background/80 hover:bg-background"
         :class="[
           showVisualPanel ? 'col-span-4 row-span-1 col-start-1 row-start-2' : 'col-span-1 row-start-2 col-start-1 min-h-18 md:min-h-24',
         ]"
@@ -177,7 +177,7 @@ onMounted(async () => {
       </CardX>
       <CardX
         hoverable
-        class="group h-full border-none rounded-md transition-colors bg-background/60 hover:bg-background"
+        class="group h-full border border-border/60 shadow-sm rounded-md transition-colors bg-background/80 hover:bg-background"
         :class="[
           showVisualPanel ? 'col-span-4 row-span-1 col-start-5 row-start-2' : 'col-span-1 row-start-2 col-start-2 min-h-18 md:min-h-24',
         ]"
@@ -202,7 +202,7 @@ onMounted(async () => {
       >
         <CardX
           hoverable
-          class="group h-full border-none rounded-md transition-colors bg-background/60 hover:bg-background"
+          class="group h-full border border-border/60 shadow-sm rounded-md transition-colors bg-background/80 hover:bg-background"
           content-class="h-full !p-3" @click="openFinanceCard = !openFinanceCard"
         >
           <div class="flex h-full flex-col justify-between gap-1">
@@ -294,7 +294,7 @@ onMounted(async () => {
       </div>
       <CardX
         hoverable
-        class="group h-full border-none rounded-md transition-colors bg-background/60 hover:bg-background"
+        class="group h-full border border-border/60 shadow-sm rounded-md transition-colors bg-background/80 hover:bg-background"
         :class="[
           showVisualPanel ? 'col-span-4 row-span-1 col-start-9 row-start-1' : 'col-span-1 row-start-1 col-start-3 min-h-18 md:min-h-24',
         ]"
@@ -331,7 +331,7 @@ onMounted(async () => {
 
       <CardX
         hoverable
-        class="group h-full border-none rounded-md transition-colors bg-background/60 hover:bg-background"
+        class="group h-full border border-border/60 shadow-sm rounded-md transition-colors bg-background/80 hover:bg-background"
         :class="[
           showVisualPanel ? 'col-span-4 row-span-1 col-start-1 row-start-1' : 'col-span-1 row-start-1 col-start-1 min-h-18 md:min-h-24',
         ]"
@@ -358,7 +358,7 @@ onMounted(async () => {
       </CardX>
       <CardX
         hoverable
-        class="group h-full border-none rounded-md transition-colors bg-background/60 hover:bg-background"
+        class="group h-full border border-border/60 shadow-sm rounded-md transition-colors bg-background/80 hover:bg-background"
         :class="[
           showVisualPanel ? 'col-span-4 row-span-1 col-start-5 row-start-1' : 'col-span-1 row-start-1 col-start-2 min-h-18 md:min-h-24',
         ]"

@@ -91,7 +91,7 @@ const chatGpt = computed(() => {
 <template>
   <CardX
     size="small"
-    class="group border-none transition-colors rounded-md bg-background/60 hover:bg-background"
+    class="group border border-border/60 shadow-sm transition-colors rounded-md bg-background/80 hover:bg-background"
   >
     <template #header>
       <div class="flex items-center gap-1.5">

@@ -227,7 +227,7 @@ const trafficProgressStyle = computed(() => ({
   <div class="instance-detail flex min-w-0 flex-col gap-4 px-4">
     <div v-if="!data" class="py-4">
       <CardX
-        class="border-none transition-colors rounded-md bg-background/60 hover:bg-background"
+        class="border border-border/60 shadow-sm transition-colors rounded-md bg-background/80 hover:bg-background"
       >
         <Empty description="节点不存在或已被删除">
           <template #header-extra>
@@ -264,7 +264,7 @@ const trafficProgressStyle = computed(() => ({
           <div v-if="layout.showCost" class="grid grid-cols-2 gap-4 lg:grid-cols-4" data-node-detail-info="cost">
             <CardX
               v-for="item in metricCards" :key="item.label" hoverable size="small"
-              class="group h-full border-none transition-colors rounded-md bg-background/60 hover:bg-background"
+              class="group h-full border border-border/60 shadow-sm transition-colors rounded-md bg-background/80 hover:bg-background"
               content-class="h-full !p-3"
             >
               <div class="flex h-full min-h-10 md:min-h-18 flex-col justify-between gap-3">
@@ -293,7 +293,7 @@ const trafficProgressStyle = computed(() => ({
           <div v-if="layout.showHardwareSystem" class="grid grid-cols-1 gap-4 lg:grid-cols-2" data-node-detail-info="hardware-system">
             <CardX
               title="硬件信息" size="small"
-              class="group h-full border-none transition-colors rounded-md bg-background/60 hover:bg-background"
+              class="group h-full border border-border/60 shadow-sm transition-colors rounded-md bg-background/80 hover:bg-background"
             >
               <div class="gap-3 grid grid-cols-3">
                 <div
@@ -311,7 +311,7 @@ const trafficProgressStyle = computed(() => ({
 
             <CardX
               title="系统信息" size="small"
-              class="group h-full border-none transition-colors rounded-md bg-background/60 hover:bg-background"
+              class="group h-full border border-border/60 shadow-sm transition-colors rounded-md bg-background/80 hover:bg-background"
             >
               <div class="gap-3 grid grid-cols-1 sm:grid-cols-2">
                 <div
@@ -339,7 +339,7 @@ const trafficProgressStyle = computed(() => ({
           <div v-if="layout.showStorageNetwork" class="grid grid-cols-1 gap-4 lg:grid-cols-2" data-node-detail-info="storage-network">
             <CardX
               title="存储信息" size="small"
-              class="group h-full border-none transition-colors rounded-md bg-background/60 hover:bg-background"
+              class="group h-full border border-border/60 shadow-sm transition-colors rounded-md bg-background/80 hover:bg-background"
             >
               <div class="gap-3 grid grid-cols-3">
                 <div
@@ -357,7 +357,7 @@ const trafficProgressStyle = computed(() => ({
 
             <CardX
               title="网络信息" size="small"
-              class="group h-full border-none transition-colors rounded-md bg-background/60 hover:bg-background"
+              class="group h-full border border-border/60 shadow-sm transition-colors rounded-md bg-background/80 hover:bg-background"
               content-class="pt-0"
             >
               <div class="gap-3 grid grid-cols-2">
