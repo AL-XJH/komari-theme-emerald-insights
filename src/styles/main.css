@@ -349,24 +349,24 @@
 .soft-card {
   box-shadow:
     0 0 1px rgba(0, 0, 0, 0.05),
-    0 0 28px rgba(0, 0, 0, 0.10);
+    0 0 20px rgba(0, 0, 0, 0.09);
   transition: box-shadow 280ms var(--motion-ease), transform 280ms var(--motion-ease);
 }
 
 .soft-card:hover {
   box-shadow:
     0 2px 4px rgba(0, 0, 0, 0.06),
-    0 18px 40px -12px rgba(0, 0, 0, 0.24);
+    0 14px 30px -10px rgba(0, 0, 0, 0.22);
 }
 
 .dark .soft-card {
   box-shadow:
-    0 0 1px rgba(255, 255, 255, 0.04),
-    0 0 52px 4px rgba(255, 255, 255, 0.20);
+    0 0 1px rgba(255, 255, 255, 0.05),
+    0 0 24px 2px rgba(255, 255, 255, 0.18);
 }
 
 .dark .soft-card:hover {
   box-shadow:
-    0 0 4px rgba(255, 255, 255, 0.05),
-    0 0 68px 8px rgba(255, 255, 255, 0.40);
+    0 2px 4px rgba(255, 255, 255, 0.10),
+    0 14px 30px -10px rgba(255, 255, 255, 0.32);
 }
