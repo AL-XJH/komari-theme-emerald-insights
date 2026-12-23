@@ -44,7 +44,7 @@ const tagDisplay = computed(() => getNodeTagDisplay(props.node, appStore.lang))
 <template>
   <CardX
     hoverable
-    class="node-card h-full w-full cursor-pointer border border-border/60 shadow-sm transition-[background-color,box-shadow,translate] duration-200 rounded-md bg-background/80 hover:bg-background hover:shadow-neutral-600/10 hover:shadow-[0_0_20px,0_0_0_1px] motion-safe:hover:-translate-y-0.5 hover:z-1"
+    class="node-card h-full w-full cursor-pointer shadow-sm transition-[background-color,box-shadow,translate] duration-200 rounded-md bg-background/80 hover:bg-background hover:shadow-neutral-600/10 hover:shadow-[0_0_20px,0_0_0_1px] motion-safe:hover:-translate-y-0.5 hover:z-1"
     :class="[!props.node.online && 'shadow-[0_0_0_1px] !shadow-red-600/20']"
     @click="emit('click')"
   >

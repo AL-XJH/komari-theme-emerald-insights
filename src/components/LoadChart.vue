@@ -967,7 +967,7 @@ onMounted(() => {
         <CardX
           v-if="showPrimaryCharts"
           size="small"
-          class="border border-border/60 shadow-sm transition-colors rounded-md bg-background/80 hover:bg-background"
+          class="shadow-sm transition-colors rounded-md bg-background/80 hover:bg-background"
         >
           <template #header>
             <div class="flex items-center justify-between">
@@ -988,7 +988,7 @@ onMounted(() => {
         <CardX
           v-if="showPrimaryCharts"
           size="small"
-          class="border border-border/60 shadow-sm transition-colors rounded-md bg-background/80 hover:bg-background"
+          class="shadow-sm transition-colors rounded-md bg-background/80 hover:bg-background"
         >
           <template #header>
             <div class="flex items-center justify-between">
@@ -1018,7 +1018,7 @@ onMounted(() => {
         <CardX
           v-if="showExtraCharts"
           size="small"
-          class="border border-border/60 shadow-sm transition-colors rounded-md bg-background/80 hover:bg-background"
+          class="shadow-sm transition-colors rounded-md bg-background/80 hover:bg-background"
         >
           <template #header>
             <div class="flex items-center justify-between">
@@ -1047,7 +1047,7 @@ onMounted(() => {
         <CardX
           v-if="showPrimaryCharts"
           size="small"
-          class="border border-border/60 shadow-sm transition-colors rounded-md bg-background/80 hover:bg-background"
+          class="shadow-sm transition-colors rounded-md bg-background/80 hover:bg-background"
         >
           <template #header>
             <div class="flex items-center justify-between">
@@ -1081,7 +1081,7 @@ onMounted(() => {
         <CardX
           v-if="showExtraCharts"
           size="small"
-          class="border border-border/60 shadow-sm transition-colors rounded-md bg-background/80 hover:bg-background"
+          class="shadow-sm transition-colors rounded-md bg-background/80 hover:bg-background"
         >
           <template #header>
             <div class="flex items-center justify-between">
@@ -1102,7 +1102,7 @@ onMounted(() => {
         <CardX
           v-if="showExtraCharts"
           size="small"
-          class="border border-border/60 shadow-sm transition-colors rounded-md bg-background/80 hover:bg-background"
+          class="shadow-sm transition-colors rounded-md bg-background/80 hover:bg-background"
         >
           <template #header>
             <div class="flex items-center justify-between">
