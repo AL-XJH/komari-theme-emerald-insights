@@ -114,7 +114,7 @@ function restorePingFocus(event: Event) {
         v-if="nodeList.length !== 0"
         name="node-card-switch"
         tag="div"
-        class="pointer-events-auto gap-3 grid grid-cols-1 sm:grid-cols-[repeat(auto-fill,minmax(300px,1fr))]"
+        class="pointer-events-auto gap-4 grid grid-cols-1 sm:grid-cols-[repeat(auto-fill,minmax(300px,1fr))]"
       >
         <div
           v-for="node in nodeList"
