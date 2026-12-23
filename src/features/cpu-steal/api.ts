@@ -38,7 +38,7 @@ export async function fetchCpuStealHistory(
       metric_keys: ['cpu.steal'],
       entity_id: uuid,
       hours,
-      max_points: hours <= 1 ? 150 : 720,
+      max_points: hours <= 1 ? 1200 : 720,
       aggregation: 'avg',
       fill_empty: false,
     })
