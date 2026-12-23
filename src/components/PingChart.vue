@@ -1317,7 +1317,7 @@ watch(
 
         <!-- 图表 -->
         <div
-          class="rounded-md shadow-sm p-4 transition-colors bg-background/80 hover:bg-background"
+          class="rounded-md soft-card p-4 transition-colors bg-background/80 hover:bg-background"
           :class="[
             showLoss ? 'h-96' : 'h-80',
           ]"

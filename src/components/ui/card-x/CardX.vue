@@ -43,8 +43,8 @@ const headerPaddingClass = computed(() => {
 <template>
   <div
     :class="cn(
-      'bg-card text-card-foreground flex flex-col rounded-lg border',
-      hoverable && 'transition-colors hover:border-foreground/30',
+      'bg-card text-card-foreground soft-card flex flex-col rounded-lg',
+      hoverable && 'cursor-pointer',
       props.class,
     )"
   >
