@@ -103,8 +103,9 @@ function restorePingFocus(event: Event) {
       <div v-if="nodesStore.groups.length" class="flex flex-wrap gap-2 pointer-events-auto">
         <Button
           v-for="group in nodesStore.groups" :key="group"
-          variant="outline" size="sm" :aria-pressed="appStore.nodeSelectedGroup === group"
-          :class="appStore.nodeSelectedGroup === group && 'text-neutral-600'"
+          variant="ghost" size="sm" :aria-pressed="appStore.nodeSelectedGroup === group"
+          class="border-none soft-card bg-background/80 hover:bg-background rounded-md transition-all"
+          :class="appStore.nodeSelectedGroup === group ? 'bg-background text-neutral-700 dark:text-neutral-200 font-semibold' : 'text-muted-foreground'"
           @click="appStore.nodeSelectedGroup = appStore.nodeSelectedGroup === group ? 'all' : group"
         >
           {{ group }}
