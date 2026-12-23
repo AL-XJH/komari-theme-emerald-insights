@@ -149,7 +149,7 @@ function restorePingFocus(event: Event) {
           <DialogDescription class="sr-only">
             选择时间范围查看该节点的延迟和丢包历史。
           </DialogDescription>
-          <div class="absolute inset-0 mx-0 max-w-none overflow-hidden bg-slate-50 dark:bg-slate-900/50 -z-9 zoom-90">
+          <div class="absolute inset-0 mx-0 max-w-none overflow-hidden bg-neutral-50 dark:bg-neutral-900/50 -z-9 zoom-90">
             <div class="absolute top-0 left-1/2 -ml-152 h-100 w-325 dark:mask-[linear-gradient(white,transparent)]">
               <div
                 class="absolute inset-0 bg-linear-to-r from-neutral-500 to-neutral-300 mask-[radial-gradient(farthest-side_at_top,white,transparent)] opacity-40 dark:from-neutral-500/30 dark:to-neutral-300/30 dark:opacity-100"

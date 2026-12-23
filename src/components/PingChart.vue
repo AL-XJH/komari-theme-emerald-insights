@@ -1216,7 +1216,7 @@ watch(
                 <span class="text-sm font-semibold truncate">{{ task.name }}</span>
                 <div class="flex-1" />
                 <DataTooltip placement="left" content-class="!rounded p-3 w-60 backdrop-blur">
-                  <Button variant="ghost" size="icon-xs" class="text-slate-500" @click.stop>
+                  <Button variant="ghost" size="icon-xs" class="text-neutral-500" @click.stop>
                     <Icon icon="carbon:information" :width="14" :height="14" />
                   </Button>
                   <template #content>
@@ -1308,7 +1308,7 @@ watch(
               placement="top"
               content-class="whitespace-nowrap text-[11px]"
             >
-              <Button variant="ghost" size="icon-xs" class="text-slate-500">
+              <Button variant="ghost" size="icon-xs" class="text-neutral-500">
                 <Icon icon="carbon:information" :width="14" :height="14" />
               </Button>
             </DataTooltip>

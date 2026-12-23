@@ -165,7 +165,7 @@ onMounted(async () => {
         <div class="flex h-full flex-col justify-between gap-1">
           <div class="flex items-start justify-between">
             <span class="text-xs font-medium tracking-wider text-muted-foreground">月均成本</span>
-            <Icon icon="tabler:calendar-month" :width="20" :height="20" class="text-slate-500/20 group-hover:text-slate-500 transition-colors" />
+            <Icon icon="tabler:calendar-month" :width="20" :height="20" class="text-neutral-500/20 group-hover:text-neutral-500 transition-colors" />
           </div>
           <Transition name="panel" mode="out-in">
             <div :key="`formattedMonthlyAverageCost-${summaryTransitionKey}`" class="flex min-w-0 items-baseline gap-1">
@@ -186,7 +186,7 @@ onMounted(async () => {
         <div class="flex h-full flex-col justify-between gap-1">
           <div class="flex items-start justify-between">
             <span class="text-xs font-medium tracking-wider text-muted-foreground">年均成本</span>
-            <Icon icon="tabler:calendar-stats" :width="20" :height="20" class="text-slate-500/20 group-hover:text-slate-500 transition-colors" />
+            <Icon icon="tabler:calendar-stats" :width="20" :height="20" class="text-neutral-500/20 group-hover:text-neutral-500 transition-colors" />
           </div>
           <Transition name="panel" mode="out-in">
             <div :key="`formattedAnnualAverageCost-${summaryTransitionKey}`" class="flex min-w-0 items-baseline gap-1">
@@ -210,7 +210,7 @@ onMounted(async () => {
               <span class="text-xs font-medium tracking-wider text-muted-foreground">剩余价值</span>
               <Icon
                 icon="tabler:cash" :width="20" :height="20"
-                class="text-slate-500/20 group-hover:text-slate-500 transition-colors"
+                class="text-neutral-500/20 group-hover:text-neutral-500 transition-colors"
               />
             </div>
             <Transition name="panel" mode="out-in">
@@ -305,7 +305,7 @@ onMounted(async () => {
             <span class="text-xs font-medium tracking-wider text-muted-foreground">累计流量</span>
             <Icon
               icon="tabler:download" :width="20" :height="20"
-              class="text-slate-500/20 group-hover:text-slate-500 transition-colors"
+              class="text-neutral-500/20 group-hover:text-neutral-500 transition-colors"
             />
           </div>
           <DataTooltip
@@ -342,7 +342,7 @@ onMounted(async () => {
             <span class="text-xs font-medium tracking-wider text-muted-foreground">实时上行</span>
             <Icon
               icon="tabler:chevrons-up" :width="20" :height="20"
-              class="text-slate-500/20 group-hover:text-slate-500 transition-colors"
+              class="text-neutral-500/20 group-hover:text-neutral-500 transition-colors"
             />
           </div>
           <Transition name="panel" mode="out-in">
@@ -369,7 +369,7 @@ onMounted(async () => {
             <span class="text-xs font-medium tracking-wider text-muted-foreground">实时下行</span>
             <Icon
               icon="tabler:chevrons-down" :width="20" :height="20"
-              class="text-slate-500/20 group-hover:text-slate-500 transition-colors"
+              class="text-neutral-500/20 group-hover:text-neutral-500 transition-colors"
             />
           </div>
           <Transition name="panel" mode="out-in">

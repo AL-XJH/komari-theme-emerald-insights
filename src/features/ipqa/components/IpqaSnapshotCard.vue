@@ -133,7 +133,7 @@ const chatGpt = computed(() => {
 
     <div
       v-else-if="latestReport"
-      class="rounded-sm bg-slate-500/5 p-2.5 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs"
+      class="rounded-sm bg-neutral-500/5 p-2.5 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs"
     >
       <!-- Risk Category -->
       <div class="inline-flex items-center gap-2">
