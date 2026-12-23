@@ -1,9 +1,8 @@
 import type { Page } from '@playwright/test'
-import { expect } from '@playwright/test'
 
 export const uuid = 'browser-test-node'
 export const now = Date.parse('2026-11-10T12:00:00Z')
-export const stealHistory = '/api/plugin/cpu-steal-monitor/v1/history'
+export const stealMetricKey = 'cpu.steal'
 export const pingTask = 'Browser fixture ping'
 export const node = {
   uuid,
@@ -25,24 +24,28 @@ export const node = {
   swap_total: 2 ** 29,
   disk_total: 2 ** 32,
 }
-const records = Array.from({ length: 5 }, (_, index) => ({
-  client: uuid,
-  time: new Date(now - (5 - index) * 10_000).toISOString(),
-  online: true,
-  cpu: 28.5,
-  load: 0.75,
-  ram: 2 ** 29,
-  disk: 2 ** 31,
-  net_in: 2048,
-  net_out: 1024,
-  process: 50,
-  connections: 4,
-}))
+function makeRecords(hasSteal: boolean) {
+  return Array.from({ length: 5 }, (_, index) => ({
+    client: uuid,
+    time: new Date(now - (5 - index) * 10_000).toISOString(),
+    online: true,
+    cpu: 28.5,
+    ...(hasSteal ? { cpu_steal: 2.5 } : {}),
+    load: 0.75,
+    ram: 2 ** 29,
+    disk: 2 ** 31,
+    net_in: 2048,
+    net_out: 1024,
+    process: 50,
+    connections: 4,
+  }))
+}
+const baseRecords = makeRecords(true)
 const rpcResults: Record<string, unknown> = {
   'rpc.ping': 'pong',
   'common:getNodes': { [uuid]: node },
-  'common:getNodesLatestStatus': { [uuid]: records.at(-1) },
-  'common:getNodeRecentStatus': { count: records.length, records },
+  'common:getNodesLatestStatus': { [uuid]: baseRecords.at(-1) },
+  'common:getNodeRecentStatus': { count: baseRecords.length, records: baseRecords },
 }
 
 export interface RpcRequest {
@@ -119,6 +122,7 @@ export async function mockKomari(page: Page, baseURL: string, pluginStatus: 200 
         })
       case '/api/rpc2': {
         const call = request.postDataJSON() as RpcRequest
+        const statusRecords = makeRecords(pluginStatus === 200)
         const homeResults: Record<string, unknown> = homeLineCount
           ? {
               'common:getNodes': {
@@ -126,8 +130,8 @@ export async function mockKomari(page: Page, baseURL: string, pluginStatus: 200 
                 [edgeUuid]: { ...node, uuid: edgeUuid, name: 'Edge fixture node' },
               },
               'common:getNodesLatestStatus': {
-                [uuid]: { ...records.at(-1), net_out: speeds?.up ?? 1024, net_in: speeds?.down ?? 2048, load5: 0.3, load15: 0.2, uptime: 8 * 86400 },
-                [edgeUuid]: { ...records.at(-1), client: edgeUuid, online: !edgeOffline, uptime: 8 * 86400 },
+                [uuid]: { ...statusRecords.at(-1), net_out: speeds?.up ?? 1024, net_in: speeds?.down ?? 2048, load5: 0.3, load15: 0.2, uptime: 8 * 86400 },
+                [edgeUuid]: { ...statusRecords.at(-1), client: edgeUuid, online: !edgeOffline, uptime: 8 * 86400 },
               },
               'public:getPublicPingTasks': homeTasks,
               'common:getRecords': call.params?.type === 'ping'
@@ -138,20 +142,17 @@ export async function mockKomari(page: Page, baseURL: string, pluginStatus: 200 
                 : { records: [] },
             }
           : {}
-        const result = homeResults[call.method] ?? rpcResults[call.method] ?? (ping ? pingRpcResult(call) : undefined)
+        const baseResults: Record<string, unknown> = {
+          ...rpcResults,
+          'common:getNodesLatestStatus': { [uuid]: statusRecords.at(-1) },
+          'common:getNodeRecentStatus': { count: statusRecords.length, records: statusRecords },
+        }
+        const result = homeResults[call.method] ?? baseResults[call.method] ?? (ping ? pingRpcResult(call) : undefined)
         const reply = result !== undefined
           ? { result }
           : { error: { code: -32601, message: 'Method not found' } }
         return route.fulfill({ json: { jsonrpc: '2.0', id: call.id, ...reply } })
       }
-      case stealHistory:
-        expect(url.searchParams.get('uuid')).toBe(uuid)
-        expect(Number(url.searchParams.get('from'))).toBeLessThan(now - 120_000)
-        expect(Number(url.searchParams.get('to'))).toBe(now)
-        return route.fulfill({
-          status: pluginStatus,
-          json: { schemaVersion: 1, uuid, samples: [{ from: now - 120_000, time: now, value: 2.5 }] },
-        })
       default:
         return url.pathname.startsWith('/api/')
           ? route.fulfill({ status: 404, json: { message: 'Not found' } })
@@ -165,7 +166,7 @@ export async function mockKomari(page: Page, baseURL: string, pluginStatus: 200 
     const fillText = CanvasRenderingContext2D.prototype.fillText
     CanvasRenderingContext2D.prototype.fillText = function (...args) {
       const [text, x, y] = args
-      if (text === 'Steal ×10') {
+      if (text === 'Steal') {
         const metrics = this.measureText(text)
         const center = new DOMPoint(
           x + (metrics.actualBoundingBoxRight - metrics.actualBoundingBoxLeft) / 2,

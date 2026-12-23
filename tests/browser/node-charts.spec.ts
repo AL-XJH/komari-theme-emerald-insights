@@ -1,7 +1,7 @@
 import type { Locator, Page } from '@playwright/test'
 import type { RpcRequest } from './komariFixture'
 import { expect, test } from '@playwright/test'
-import { mockKomari, node, pingTask, stealHistory, uuid } from './komariFixture'
+import { mockKomari, node, pingTask, uuid } from './komariFixture'
 
 test('homepage ping slots share the configured count and use native task fallback', async ({ page, baseURL }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
@@ -183,13 +183,17 @@ test('node cards show upload and download speed in place of disk and keep offlin
   }
 })
 
-async function openCpuChart(page: Page, baseURL: string, pluginStatus: 200 | 404) {
-  await mockKomari(page, baseURL, pluginStatus)
-  const pluginResponse = page.waitForResponse(response => new URL(response.url()).pathname === stealHistory)
+async function openCpuChart(page: Page, baseURL: string, withSteal: boolean) {
+  await mockKomari(page, baseURL, withSteal ? 200 : 404)
+  let legacyPluginCalls = 0
+  page.on('request', (request) => {
+    if (new URL(request.url()).pathname.startsWith('/api/plugin/cpu-steal-monitor'))
+      legacyPluginCalls++
+  })
   await page.goto(`/instance/${uuid}`)
-  expect((await pluginResponse).status()).toBe(pluginStatus)
   const canvas = page.locator('canvas[data-steal-legend]')
   await expect(canvas).toBeVisible()
+  expect(legacyPluginCalls).toBe(0)
   return canvas
 }
 
@@ -218,7 +222,7 @@ async function expectNativeTooltip(page: Page) {
 }
 
 test('CPU and load render, and the Steal legend reveals raw percent', async ({ page, baseURL }) => {
-  const canvas = await openCpuChart(page, baseURL!, 200)
+  const canvas = await openCpuChart(page, baseURL!, true)
   const steal = page.getByText('Steal（真实值，2 分钟均值）', { exact: true })
   await hoverPlot(canvas)
   await expectNativeTooltip(page)
@@ -236,8 +240,8 @@ test('CPU and load render, and the Steal legend reveals raw percent', async ({ p
   await expect(steal).toBeHidden()
 })
 
-test('CPU and load keep rendering when the Steal plugin is missing', async ({ page, baseURL }) => {
-  const canvas = await openCpuChart(page, baseURL!, 404)
+test('CPU and load keep rendering when agent reports no steal metric', async ({ page, baseURL }) => {
+  const canvas = await openCpuChart(page, baseURL!, false)
   await toggleSteal(canvas)
   await hoverPlot(canvas)
   const tooltip = await expectNativeTooltip(page)

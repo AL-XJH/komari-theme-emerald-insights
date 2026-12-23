@@ -12,7 +12,7 @@ test('Steal functionality stays enabled but the chart line starts hidden', () =>
   const enable = entries[heading + 1]
   assert.equal(enable?.key, 'enable_cpu_steal')
   assert.equal(enable?.default, true)
-  assert.match(enable?.help ?? '', /插件商店/)
+  assert.match(enable?.help ?? '', /无需额外插件/)
   assert.ok(!('url' in enable))
   const multiplier = entries[heading + 2]
   assert.equal(multiplier?.key, 'cpu_steal_multiplier')
@@ -29,7 +29,7 @@ test('ECharts retains manual legend selection independently of data updates', ()
   const component = readFileSync(new URL('../../src/components/LoadChart.vue', import.meta.url), 'utf8')
   assert.match(component, /@legendselectchanged="onCpuLegendSelectChanged"/)
   assert.match(component, /selected: cpuLegendSelected.value/)
-  assert.match(component, /Steal ×/)
+  assert.match(component, /name: 'Steal'/)
   assert.match(component, /formatRealSteal\(realValue\)/)
   assert.match(component, /stealDisplayValues.value/)
 })

@@ -1,6 +1,6 @@
 import type { Locator } from '@playwright/test'
 import { expect, test } from '@playwright/test'
-import { mockKomari, stealHistory, uuid } from './komariFixture'
+import { mockKomari, stealMetricKey, uuid } from './komariFixture'
 
 const sectionSelector = '[data-node-detail-section]'
 const groupSelector = '[data-node-detail-info]'
@@ -58,7 +58,10 @@ for (const scenario of [
   test(`node detail uses ${scenario.title} and reflows on desktop, tablet and phone`, async ({ page, baseURL }) => {
     const stealRequests: string[] = []
     page.on('request', (request) => {
-      if (new URL(request.url()).pathname === stealHistory)
+      const url = new URL(request.url())
+      if (url.pathname.startsWith('/api/plugin/cpu-steal-monitor'))
+        stealRequests.push(request.url())
+      if (url.pathname === '/api/rpc2' && request.method() === 'POST' && String(request.postData()).includes(stealMetricKey))
         stealRequests.push(request.url())
     })
     await mockKomari(page, baseURL!, 404, true, undefined, undefined, undefined, undefined, undefined, {

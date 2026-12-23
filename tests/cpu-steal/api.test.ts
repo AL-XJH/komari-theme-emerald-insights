@@ -1,57 +1,49 @@
 import assert from 'node:assert/strict'
+// eslint-disable-next-line test/no-import-node-test -- Tests use Node's built-in runner, not Vitest.
+import { test } from 'node:test'
 import { fetchCpuStealHistory } from '../../src/features/cpu-steal/api'
+import { getSharedRpc, resetSharedRpc } from '../../src/utils/rpc'
 
-// Emerald Insights is an optional consumer of the standalone history v1 API.
-const previousFetch = globalThis.fetch
-async function withFetch(stub: typeof globalThis.fetch, work: () => Promise<void>) {
-  globalThis.fetch = stub
-  try {
-    await work()
-  }
-  finally {
-    globalThis.fetch = previousFetch
-  }
-}
+test('CPU Steal history reads metricstore cpu.steal via RPC and filters invalid points', async (t) => {
+  resetSharedRpc()
+  const rpc = getSharedRpc().getClient()
+  t.after(() => resetSharedRpc())
 
-await withFetch(async (url, options) => {
-  assert.ok(String(url).startsWith('/api/plugin/cpu-steal-monitor/v1/history?'))
-  assert.ok(String(url).includes('uuid=node-A'))
-  assert.equal((options as RequestInit).cache, 'no-store')
-  return {
-    ok: true,
-    json: async () => ({
-      schemaVersion: 1,
-      uuid: 'node-A',
-      intervalSeconds: 120,
-      samples: [
-        { from: 120000, time: 240000, value: 2.5 },
-        { from: 0, time: 120000, value: 0 },
-        { from: 240000, time: 360000, value: 150 },
-        { from: 0, time: 10, value: Number.NaN },
+  let calledMethod = ''
+  let calledParams: Record<string, unknown> = {}
+  rpc.call = async (method: string, params?: Record<string, unknown>) => {
+    calledMethod = method
+    calledParams = params ?? {}
+    return {
+      series: [
+        {
+          metric_key: 'cpu.steal',
+          points: [
+            { time: '1970-01-01T00:03:00Z', value: 2.5 },
+            { time: '1970-01-01T00:01:00Z', value: 0 },
+            { time: '1970-01-01T00:04:00Z', value: 150 },
+            { time: '1970-01-01T00:05:00Z', value: null },
+          ],
+        },
       ],
-    }),
-  } as Response
-}, async () => {
+    }
+  }
+
   const samples = await fetchCpuStealHistory('node-A', 0, 240000)
+  assert.equal(calledMethod, 'public:queryMetrics')
+  assert.deepEqual(calledParams.metric_keys, ['cpu.steal'])
+  assert.equal(calledParams.entity_id, 'node-A')
+  assert.ok(Math.abs(Number(calledParams.hours) - 4 / 60) < 1e-9)
   assert.deepEqual(samples, [
-    { from: 0, time: 120000, value: 0 },
-    { from: 120000, time: 240000, value: 2.5 },
+    { from: 0, time: 60000, value: 0 },
+    { from: 60000, time: 180000, value: 2.5 },
   ])
-})
 
-await withFetch(async () => ({ ok: false, status: 404 }) as Response, async () => {
+  rpc.call = async () => {
+    throw new Error('Method not found')
+  }
   assert.deepEqual(await fetchCpuStealHistory('node-A', 0, 240000), [])
-})
 
-await withFetch(async () => {
-  throw new Error('connection refused')
-}, async () => {
-  assert.deepEqual(await fetchCpuStealHistory('node-A', 0, 240000), [])
-})
-
-await withFetch(async () => ({
-  ok: true,
-  json: async () => ({ schemaVersion: 2, uuid: 'node-A', samples: [] }),
-}) as Response, async () => {
+  rpc.call = async () => ({ series: [] })
   assert.deepEqual(await fetchCpuStealHistory('node-A', 0, 240000), [])
 })

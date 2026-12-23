@@ -1,4 +1,4 @@
-import { getSharedRpc } from '@/utils/rpc'
+import { getSharedRpc } from '../../utils/rpc'
 
 export interface StealSample {
   from: number
