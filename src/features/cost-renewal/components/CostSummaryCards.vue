@@ -24,14 +24,14 @@ const cards = computed(() => [
     value: formatCny(props.summary.annualBudgetCny),
     detail: '按 12 个月折算估算',
     icon: 'lucide:calendar-range',
-    accent: 'text-sky-600 dark:text-sky-400',
+    accent: 'text-muted-foreground',
   },
   {
     label: '近期续费金额',
     value: formatCny(props.summary.upcomingRenewalCny),
     detail: `未来 30 天内应续 ${props.summary.upcomingRenewalCount} 台节点`,
     icon: 'lucide:credit-card',
-    accent: 'text-amber-600 dark:text-amber-400',
+    accent: 'text-muted-foreground',
   },
   {
     label: '即将续费节点数',
@@ -50,14 +50,14 @@ const cards = computed(() => [
     <div
       v-for="card in cards"
       :key="card.label"
-      class="flex flex-col justify-between rounded-md rounded-md soft-card bg-background/80 hover:bg-background transition-colors"
+      class="flex flex-col justify-between gap-1 rounded-md soft-card bg-background/80 hover:bg-background transition-colors p-4"
     >
       <div class="flex items-center justify-between">
         <span class="text-xs font-medium text-muted-foreground">{{ card.label }}</span>
         <Icon :icon="card.icon" class="size-4" :class="card.accent" aria-hidden="true" />
       </div>
 
-      <div class="my-3">
+      <div class="my-2.5">
         <div v-if="loading" class="h-8 w-24 animate-pulse rounded bg-muted" />
         <div v-else class="text-2xl font-bold tracking-tight text-foreground tabular-nums">
           {{ card.value }}

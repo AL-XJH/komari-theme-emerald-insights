@@ -66,7 +66,7 @@ function getStatusStyle(status: string) {
 </script>
 
 <template>
-  <div class="rounded-md rounded-md soft-card bg-background/80 hover:bg-background transition-colors p-4">
+  <div class="rounded-md soft-card bg-background/80 hover:bg-background transition-colors p-4">
     <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <div class="flex items-center gap-2">
         <Icon icon="lucide:calendar-clock" class="size-4 text-neutral-600 dark:text-neutral-400" />

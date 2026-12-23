@@ -121,7 +121,7 @@ const sitename = computed(() => appStore.publicSettings?.sitename || 'Komari Mon
             size="icon-sm"
             :aria-label="nav.title"
             :aria-current="nav.active ? 'page' : undefined"
-            :class="nav.active ? 'relative border-current bg-accent font-semibold after:absolute after:bottom-0.5 after:h-0.5 after:w-3 after:rounded-full after:bg-current' : ''"
+            :class="nav.active ? 'bg-accent text-accent-foreground font-semibold' : 'text-muted-foreground hover:text-foreground'"
             @pointerenter="prefetchNavigation(nav.route)"
             @focus="prefetchNavigation(nav.route)"
             @pointerdown="prefetchNavigation(nav.route)"
