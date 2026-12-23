@@ -168,7 +168,7 @@ watch([() => props.uuid, selectedView, canFetchSteal], () => {
   stealSamples.value = []
   void refreshSteal()
 }, { immediate: true })
-useIntervalFn(refreshSteal, 120000)
+useIntervalFn(refreshSteal, computed(() => (isRealtime.value ? 3000 : 120000)))
 const loading = ref(false)
 const isInitialLoad = ref(true) // 是否为首次加载（用于控制实时模式下的 NSpin 显示）
 const error = ref<string | null>(null)
