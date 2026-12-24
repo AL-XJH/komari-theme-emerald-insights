@@ -38,7 +38,7 @@ function pointStatus(point: typeof timeline.value[number]): string {
       <span class="text-xs text-neutral-500 dark:text-neutral-400">{{ changedCount }} 个变化日 · {{ points.length }} / {{ timeline.length }} 个日期</span>
     </div>
     <div v-if="timeline.length" class="mb-3 flex items-stretch gap-2 overflow-x-auto pb-2" aria-label="关键日期">
-      <div v-for="point in points" :key="point.date" class="shrink-0 rounded-lg border px-3 py-2 text-xs" :class="!point.report ? 'border-amber-300 dark:border-amber-800' : point.changed ? 'border-neutral-300 bg-neutral-50/50 dark:border-neutral-800 dark:bg-neutral-950/30' : 'border-neutral-200 dark:border-neutral-700'">
+      <div v-for="point in points" :key="point.date" class="shrink-0 rounded-md px-3 py-2 text-xs" :class="point.changed ? 'bg-neutral-500/[0.09]' : 'bg-neutral-500/[0.04]'">
         <button type="button" class="block font-mono font-medium underline-offset-4 hover:underline" :aria-label="`查看 ${point.date} 快照`" @click="emit('selectDate', point.date)">
           {{ point.date }}
         </button>
@@ -61,7 +61,7 @@ function pointStatus(point: typeof timeline.value[number]): string {
     </button>
     <div v-if="fields.length && columns.length" class="max-h-96 overflow-auto rounded-md bg-neutral-500/[0.04]" tabindex="0" :aria-label="`${definition.label}历史数据表，可横向滚动`">
       <table class="w-full text-left text-xs">
-        <thead class="sticky top-0 bg-neutral-50 dark:bg-neutral-900">
+        <thead class="sticky top-0 bg-background text-muted-foreground shadow-[0_1px_0_0_rgba(0,0,0,0.06)]">
           <tr>
             <th scope="col" class="min-w-40 p-2 font-medium">
               项目 / 数据源

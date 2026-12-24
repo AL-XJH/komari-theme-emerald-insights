@@ -18,9 +18,9 @@ const filteredChanges = computed(() => {
 function getSeverityBadge(sev: string): { label: string, color: string } {
   switch (sev) {
     case 'CRITICAL':
-      return { label: '关键变更', color: 'bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300' }
+      return { label: '关键变更', color: 'bg-destructive/10 text-destructive' }
     case 'WARNING':
-      return { label: '风险预警', color: 'bg-orange-100 text-orange-700 dark:bg-orange-950/60 dark:text-orange-300' }
+      return { label: '风险预警', color: 'bg-amber-500/10 text-warning' }
     default:
       return { label: '状态提示', color: 'bg-blue-100 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300' }
   }
@@ -28,13 +28,13 @@ function getSeverityBadge(sev: string): { label: string, color: string } {
 </script>
 
 <template>
-  <div class="p-4 rounded-xl bg-white/80 dark:bg-neutral-900/80 border border-neutral-200/80 dark:border-neutral-800/80 shadow-xs">
+  <div class="p-4 rounded-md soft-card bg-background/80 space-y-3">
     <div class="flex items-center justify-between mb-3">
       <div class="flex items-center gap-2">
-        <Icon icon="lucide:history" class="w-4 h-4 text-neutral-500" />
-        <h4 class="font-semibold text-xs text-neutral-800 dark:text-neutral-200">
+        <Icon icon="lucide:history" class="w-4 h-4 text-muted-foreground" />
+        <h3 class="text-sm font-semibold text-neutral-800 dark:text-neutral-200">
           历史属性与风险变动记录
-        </h4>
+        </h3>
       </div>
       <span class="text-xs text-neutral-600 dark:text-neutral-400">
         共 {{ filteredChanges.length }} 条变动
@@ -50,7 +50,7 @@ function getSeverityBadge(sev: string): { label: string, color: string } {
       <div
         v-for="(change, idx) in filteredChanges"
         :key="idx"
-        class="p-3 rounded-xl bg-neutral-50/70 dark:bg-neutral-800/40 border border-neutral-100 dark:border-neutral-800/60 text-xs"
+        class="p-3 rounded-md bg-neutral-500/[0.04] text-xs"
       >
         <div class="flex items-center justify-between mb-1.5">
           <div class="flex items-center gap-2">

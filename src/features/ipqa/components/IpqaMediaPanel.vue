@@ -26,11 +26,11 @@ function iconClass(state: IpqaMediaState): string {
     <div class="flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2">
         <Icon icon="lucide:tv-2" class="w-4 h-4 text-muted-foreground" />
-        <h4 class="font-semibold text-xs text-neutral-800 dark:text-neutral-200">
+        <h3 class="text-sm font-semibold text-neutral-800 dark:text-neutral-200">
           流媒体与 AI 平台解锁状态
-        </h4>
+        </h3>
       </div>
-      <span class="text-[11px] text-muted-foreground">流媒体与 AI 解锁结果明细</span>
+      <span class="text-xs text-muted-foreground">共 {{ Object.keys(report.media).length }} 个平台</span>
     </div>
 
     <div v-if="Object.keys(report.media).length === 0" class="text-xs text-muted-foreground py-4 text-center">
@@ -41,26 +41,27 @@ function iconClass(state: IpqaMediaState): string {
       <div
         v-for="(serviceData, serviceName) in report.media"
         :key="serviceName"
-        class="p-3 rounded-md bg-neutral-500/[0.04] flex flex-col justify-between gap-2"
+        class="p-3 rounded-md bg-neutral-500/[0.04] flex flex-col justify-between gap-2.5"
       >
-        <div class="flex items-center justify-between gap-1.5">
-          <span class="font-medium text-neutral-800 dark:text-neutral-200 truncate">
-            {{ serviceName === 'ChatGPT' || serviceName === 'Claude' || serviceName === 'Gemini' }}
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-medium text-neutral-800 dark:text-neutral-200 truncate" :title="String(serviceName)">
+            {{ serviceName }}
           </span>
           <span
             v-if="resolveMediaRegion(serviceData, String(serviceName))"
-            class="font-mono text-[10px] text-muted-foreground shrink-0"
+            class="shrink-0 rounded bg-neutral-500/10 px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground"
           >
             {{ resolveMediaRegion(serviceData, String(serviceName)) }}
           </span>
         </div>
 
         <div
-          class="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-700 dark:text-neutral-200"
+          class="inline-flex items-center gap-1.5 text-xs font-medium"
+          :class="iconClass(resolveMediaStatus(serviceData).state)"
           :title="serviceData.status"
         >
-          <Icon :icon="resolveMediaStatus(serviceData).icon" class="size-3.5 shrink-0" :class="iconClass(resolveMediaStatus(serviceData).state)" />
-          <span>{{ resolveMediaStatus(serviceData).label }}</span>
+          <Icon :icon="resolveMediaStatus(serviceData).icon" class="size-3.5 shrink-0" />
+          <span class="text-neutral-700 dark:text-neutral-200">{{ resolveMediaStatus(serviceData).label }}</span>
         </div>
       </div>
     </div>

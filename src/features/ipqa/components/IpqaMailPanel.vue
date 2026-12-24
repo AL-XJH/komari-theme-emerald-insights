@@ -71,16 +71,16 @@ const reachableMailboxCount = computed(() => mailboxResults.value.filter(m => m.
       <div class="flex items-center justify-between mb-3">
         <div class="flex items-center gap-2">
           <Icon icon="lucide:mail" class="w-4 h-4 text-muted-foreground" />
-          <h4 class="font-semibold text-xs text-neutral-800 dark:text-neutral-200">
+          <h3 class="text-sm font-semibold text-neutral-800 dark:text-neutral-200">
             邮件服务信誉与 DNS 黑名单 (DNSBL)
-          </h4>
+          </h3>
         </div>
         <span class="text-[11px] text-muted-foreground">SMTP 25 端口握手探测</span>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
         <!-- DNSBL Counter -->
-        <div class="p-3 rounded-lg bg-neutral-500/[0.04]">
+        <div class="p-3 rounded-md bg-neutral-500/[0.04]">
           <div class="text-xs text-muted-foreground mb-1.5">
             DNS 黑名单命中数
           </div>
@@ -97,7 +97,7 @@ const reachableMailboxCount = computed(() => mailboxResults.value.filter(m => m.
         </div>
 
         <!-- Port 25 outbound -->
-        <div class="p-3 rounded-lg bg-neutral-500/[0.04]">
+        <div class="p-3 rounded-md bg-neutral-500/[0.04]">
           <div class="text-xs text-muted-foreground mb-1.5">
             出站 25 端口 (SMTP)
           </div>
@@ -114,7 +114,7 @@ const reachableMailboxCount = computed(() => mailboxResults.value.filter(m => m.
         </div>
 
         <!-- Mailbox summary -->
-        <div class="p-3 rounded-lg bg-neutral-500/[0.04]">
+        <div class="p-3 rounded-md bg-neutral-500/[0.04]">
           <div class="text-xs text-muted-foreground mb-1.5">
             邮局可达统计
           </div>

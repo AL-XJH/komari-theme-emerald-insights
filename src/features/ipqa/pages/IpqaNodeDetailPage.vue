@@ -308,7 +308,7 @@ const activeNormalizedReport = computed<IpqaNormalizedReport | null>(() => {
       </div>
     </div>
 
-    <div v-if="errorMessage" role="alert" class="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-300">
+    <div v-if="errorMessage" role="alert" class="flex flex-wrap items-center justify-between gap-2 rounded-md soft-card bg-background/80 p-3 text-sm text-warning">
       <span>{{ errorMessage }}</span>
       <button type="button" class="font-medium underline" :disabled="loading" @click="loadArchive(props.archiveDate)">
         重试
@@ -359,13 +359,13 @@ const activeNormalizedReport = computed<IpqaNormalizedReport | null>(() => {
       </p>
 
       <!-- Tabs -->
-      <div class="flex items-center gap-1.5 overflow-x-auto py-1.5">
+      <div class="inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-md tabs-elevated bg-muted p-1">
         <button
           v-for="tab in tabs"
           :key="tab.key"
           type="button"
           class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer border-none"
-          :class="activeTab === tab.key ? 'bg-background text-neutral-800 dark:text-neutral-100 font-semibold shadow-[0_1px_3px_rgba(0,0,0,0.12)] dark:shadow-[0_1px_4px_rgba(255,255,255,0.12)]' : 'text-muted-foreground hover:text-neutral-700 dark:hover:text-neutral-200 bg-background/60'"
+          :class="activeTab === tab.key ? 'bg-background text-foreground font-semibold shadow-xs' : 'text-muted-foreground hover:text-foreground bg-transparent'"
           :aria-pressed="activeTab === tab.key"
           @click="activeTab = tab.key"
         >
