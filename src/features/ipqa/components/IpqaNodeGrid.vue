@@ -42,6 +42,8 @@ function getStatusBadge(status: string): { label: string, color: string } {
       return { label: '暂无归档', color: 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300' }
     case 'stale':
       return { label: '归档过期', color: 'bg-orange-50 text-orange-700 dark:bg-orange-950/40 dark:text-orange-300' }
+    case 'future_date':
+      return { label: '日期超前', color: 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300' }
     case 'sync_error':
     case 'collection_error':
       return { label: '采集异常', color: 'bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300' }
@@ -206,6 +208,33 @@ function findAi(node: IpqaNodeOverview, ...names: string[]) {
                 :title="findAi(node, 'ChatGPT', 'chatgpt', 'OpenAI')?.label"
               >
                 GPT
+              </span>
+              <!-- Claude -->
+              <span
+                v-if="findAi(node, 'Claude', 'claude', 'Anthropic')"
+                class="text-xs px-1.5 py-0.5 rounded font-medium"
+                :class="findAi(node, 'Claude', 'claude', 'Anthropic')?.badgeClass"
+                :title="findAi(node, 'Claude', 'claude', 'Anthropic')?.label"
+              >
+                Claude
+              </span>
+              <!-- Gemini -->
+              <span
+                v-if="findAi(node, 'Gemini', 'gemini')"
+                class="text-xs px-1.5 py-0.5 rounded font-medium"
+                :class="findAi(node, 'Gemini', 'gemini')?.badgeClass"
+                :title="findAi(node, 'Gemini', 'gemini')?.label"
+              >
+                Gemini
+              </span>
+              <!-- Grok -->
+              <span
+                v-if="findAi(node, 'Grok', 'grok', 'xAI')"
+                class="text-xs px-1.5 py-0.5 rounded font-medium"
+                :class="findAi(node, 'Grok', 'grok', 'xAI')?.badgeClass"
+                :title="findAi(node, 'Grok', 'grok', 'xAI')?.label"
+              >
+                Grok
               </span>
             </div>
           </div>

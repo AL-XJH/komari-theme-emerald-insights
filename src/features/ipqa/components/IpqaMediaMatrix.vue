@@ -1,24 +1,49 @@
 <script setup lang="ts">
 import type { IpqaNodeOverview } from '../types'
 import { Icon } from '@iconify/vue'
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { findProtocolOverviewService } from '../overviewSelectors'
+
+interface MatrixService {
+  keys: string[]
+  label: string
+  isAi?: boolean
+}
 
 defineProps<{
   nodes: IpqaNodeOverview[]
 }>()
 
 const selectedIpVersion = ref<'v4' | 'v6'>('v4')
+const selectedGroup = ref<'media' | 'ai_web' | 'all'>('media')
 
-const services = [
+const mediaServices: MatrixService[] = [
   { keys: ['YouTube', 'Youtube', 'youtube'], label: 'YouTube' },
   { keys: ['Netflix', 'netflix'], label: 'Netflix' },
   { keys: ['DisneyPlus', 'disney+', 'Disney+'], label: 'Disney+' },
-  { keys: ['AmazonPrimeVideo', 'amazonpv', 'amazon', 'primevideo'], label: 'Prime Video' },
+  { keys: ['AmazonPrimeVideo', 'PrimeVideo', 'amazonpv', 'amazon', 'primevideo'], label: 'Prime Video' },
   { keys: ['TikTok', 'tiktok'], label: 'TikTok' },
-  { keys: ['Reddit', 'reddit'], label: 'Reddit' },
-  { keys: ['ChatGPT', 'chatgpt', 'OpenAI'], label: 'ChatGPT', isAi: true },
+  { keys: ['HBOMax', 'HBO Max', 'hbomax', 'Max'], label: 'HBOMax' },
+  { keys: ['iQiyi', 'iqiyi', 'iQIYI'], label: 'iQiyi' },
 ]
+
+const aiWebServices: MatrixService[] = [
+  { keys: ['ChatGPT', 'chatgpt', 'OpenAI'], label: 'ChatGPT', isAi: true },
+  { keys: ['Claude', 'claude', 'Anthropic'], label: 'Claude', isAi: true },
+  { keys: ['Gemini', 'gemini'], label: 'Gemini', isAi: true },
+  { keys: ['MetaAI', 'Meta AI', 'metaai'], label: 'MetaAI', isAi: true },
+  { keys: ['Grok', 'grok', 'xAI'], label: 'Grok', isAi: true },
+  { keys: ['Reddit', 'reddit'], label: 'Reddit' },
+  { keys: ['Wikipedia', 'wikipedia', 'Wiki'], label: 'Wikipedia' },
+]
+
+const services = computed<MatrixService[]>(() => {
+  if (selectedGroup.value === 'media')
+    return mediaServices
+  if (selectedGroup.value === 'ai_web')
+    return aiWebServices
+  return [...mediaServices, ...aiWebServices]
+})
 
 function getMediaUnlock(node: IpqaNodeOverview, serviceKeys: string[], isAi: boolean, ipVer: 'v4' | 'v6') {
   return findProtocolOverviewService(node, ipVer, serviceKeys, isAi ? 'ai' : 'media')
@@ -27,7 +52,7 @@ function getMediaUnlock(node: IpqaNodeOverview, serviceKeys: string[], isAi: boo
 
 <template>
   <div class="p-4 rounded-xl bg-neutral-50/50 dark:bg-neutral-800/30 border border-neutral-200/80 dark:border-neutral-800 flex flex-col h-full">
-    <div class="flex items-center justify-between mb-3">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
       <div class="flex items-center gap-2">
         <Icon icon="lucide:tv" class="w-4 h-4 text-emerald-500" />
         <h4 class="font-semibold text-xs text-neutral-800 dark:text-neutral-200">
@@ -35,24 +60,54 @@ function getMediaUnlock(node: IpqaNodeOverview, serviceKeys: string[], isAi: boo
         </h4>
       </div>
 
-      <!-- v4 / v6 toggle -->
-      <div class="flex items-center rounded-md bg-neutral-200/60 dark:bg-neutral-800 p-0.5" role="group">
-        <button
-          type="button"
-          class="rounded px-2 py-0.5 text-xs font-medium transition-colors"
-          :class="selectedIpVersion === 'v4' ? 'bg-white dark:bg-neutral-700 text-emerald-600 dark:text-emerald-300 shadow-xs' : 'text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200'"
-          @click="selectedIpVersion = 'v4'"
-        >
-          IPv4
-        </button>
-        <button
-          type="button"
-          class="rounded px-2 py-0.5 text-xs font-medium transition-colors"
-          :class="selectedIpVersion === 'v6' ? 'bg-white dark:bg-neutral-700 text-emerald-600 dark:text-emerald-300 shadow-xs' : 'text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200'"
-          @click="selectedIpVersion = 'v6'"
-        >
-          IPv6
-        </button>
+      <div class="flex items-center gap-2 flex-wrap">
+        <!-- Service group toggle -->
+        <div class="flex items-center rounded-md bg-neutral-200/60 dark:bg-neutral-800 p-0.5" role="group">
+          <button
+            type="button"
+            class="rounded px-2 py-0.5 text-xs font-medium transition-colors"
+            :class="selectedGroup === 'media' ? 'bg-white dark:bg-neutral-700 text-emerald-600 dark:text-emerald-300 shadow-xs' : 'text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200'"
+            @click="selectedGroup = 'media'"
+          >
+            流媒体
+          </button>
+          <button
+            type="button"
+            class="rounded px-2 py-0.5 text-xs font-medium transition-colors"
+            :class="selectedGroup === 'ai_web' ? 'bg-white dark:bg-neutral-700 text-emerald-600 dark:text-emerald-300 shadow-xs' : 'text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200'"
+            @click="selectedGroup = 'ai_web'"
+          >
+            AI &amp; Web
+          </button>
+          <button
+            type="button"
+            class="rounded px-2 py-0.5 text-xs font-medium transition-colors"
+            :class="selectedGroup === 'all' ? 'bg-white dark:bg-neutral-700 text-emerald-600 dark:text-emerald-300 shadow-xs' : 'text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200'"
+            @click="selectedGroup = 'all'"
+          >
+            全部
+          </button>
+        </div>
+
+        <!-- v4 / v6 toggle -->
+        <div class="flex items-center rounded-md bg-neutral-200/60 dark:bg-neutral-800 p-0.5" role="group">
+          <button
+            type="button"
+            class="rounded px-2 py-0.5 text-xs font-medium transition-colors"
+            :class="selectedIpVersion === 'v4' ? 'bg-white dark:bg-neutral-700 text-emerald-600 dark:text-emerald-300 shadow-xs' : 'text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200'"
+            @click="selectedIpVersion = 'v4'"
+          >
+            IPv4
+          </button>
+          <button
+            type="button"
+            class="rounded px-2 py-0.5 text-xs font-medium transition-colors"
+            :class="selectedIpVersion === 'v6' ? 'bg-white dark:bg-neutral-700 text-emerald-600 dark:text-emerald-300 shadow-xs' : 'text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200'"
+            @click="selectedIpVersion = 'v6'"
+          >
+            IPv6
+          </button>
+        </div>
       </div>
     </div>
 
@@ -61,7 +116,7 @@ function getMediaUnlock(node: IpqaNodeOverview, serviceKeys: string[], isAi: boo
       <span class="text-yellow-700 dark:text-yellow-300">⚡ DNS 解锁</span>
       <span class="text-amber-700 dark:text-amber-300">⊖ 受限</span>
       <span class="text-rose-600 dark:text-rose-400">× 未解锁</span>
-      <span class="text-neutral-400">— 未检测</span>
+      <span class="text-neutral-400">— 未检测 / 无 IPv6</span>
     </div>
 
     <div class="overflow-x-auto flex-1">

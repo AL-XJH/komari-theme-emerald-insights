@@ -1,4 +1,4 @@
-export type IpqaMediaState = 'unlocked' | 'dns' | 'limited' | 'blocked' | 'unknown'
+export type IpqaMediaState = 'unlocked' | 'dns' | 'limited' | 'blocked' | 'unsupported' | 'unknown'
 
 export interface IpqaMediaService {
   status?: string
@@ -41,6 +41,12 @@ const appearances = {
     textClass: 'text-rose-600 dark:text-rose-400',
     badgeClass: 'bg-rose-50 text-rose-600 dark:bg-rose-950/40 dark:text-rose-400',
   },
+  unsupported: {
+    label: '无 IPv6',
+    icon: 'lucide:minus',
+    textClass: 'text-neutral-400 dark:text-neutral-500',
+    badgeClass: 'bg-neutral-100 text-neutral-500 dark:bg-neutral-800 dark:text-neutral-400',
+  },
   unknown: {
     label: '未检测',
     icon: 'lucide:minus',
@@ -49,6 +55,9 @@ const appearances = {
   },
 } satisfies Record<IpqaMediaState, Omit<IpqaMediaPresentation, 'state' | 'unlocked'>>
 
+const noIpv6Status = /无\s*ipv6|\bno\s*ipv6\b/i
+const captchaStatus = /需验证|\bcaptcha\b/i
+const readOnlyStatus = /只读|\brdonly\b|read[-_\s]*only/i
 const blockedStatus = /未解锁|不解锁|失败|屏蔽|不支持|无法|^(?:no|blocked?|failed|unsupported)\b|not\s+(?:unlocked|supported|available)/i
 const restrictedStatus = /中国|禁会员|^(?:china|cn|noprem)\b/i
 const limitedStatus = /仅自制|仅网页|仅APP|originals|nf\.only|webonly|apponly|机房|\bidc\b|待支持|pending|受约束|\blimited\b/i
@@ -61,9 +70,22 @@ export function resolveMediaStatus(service?: IpqaMediaService | null): IpqaMedia
   const rawType = service?.type ?? service?.Type
   const unlockType = typeof rawType === 'string' ? rawType : ''
   let state: IpqaMediaState = 'unknown'
+  let labelOverride: string | undefined
 
-  // Negative and limited results must precede the positive substring "解锁".
-  if (blockedStatus.test(status) || restrictedStatus.test(status)) {
+  // Negative, unsupported, and limited results must precede the positive substring "解锁".
+  if (noIpv6Status.test(status)) {
+    state = 'unsupported'
+    labelOverride = '无 IPv6'
+  }
+  else if (captchaStatus.test(status)) {
+    state = 'limited'
+    labelOverride = '需验证'
+  }
+  else if (readOnlyStatus.test(status)) {
+    state = 'limited'
+    labelOverride = '只读'
+  }
+  else if (blockedStatus.test(status) || restrictedStatus.test(status)) {
     state = 'blocked'
   }
   else if (limitedStatus.test(status)) {
@@ -81,7 +103,7 @@ export function resolveMediaStatus(service?: IpqaMediaService | null): IpqaMedia
     ...appearance,
     state,
     unlocked: state === 'unlocked' || state === 'dns' || state === 'limited',
-    label: state === 'dns' || state === 'unknown' || restrictedStatus.test(status) ? appearance.label : (status || appearance.label),
+    label: labelOverride ?? (state === 'dns' || state === 'unknown' || restrictedStatus.test(status) ? appearance.label : (status || appearance.label)),
   }
 }
 

@@ -525,5 +525,46 @@ describe('iPQA protocol-specific overview selectors', () => {
     assert.equal(resolveMediaRegion({ region: 'HK' }, 'DisneyPlus'), 'HK')
     assert.equal(resolveMediaRegion({ region: '[HK]' }, 'DisneyPlus'), 'HK')
   })
+
+  it('handles CAPTCHA, RdOnly, and No IPv6 media statuses and exact-match selector precedence', () => {
+    for (const status of ['CAPTCHA', '需验证']) {
+      const res = resolveMediaStatus({ status })
+      assert.equal(res.state, 'limited')
+      assert.equal(res.unlocked, true)
+      assert.equal(res.label, '需验证')
+    }
+    for (const status of ['RdOnly', '只读']) {
+      const res = resolveMediaStatus({ status })
+      assert.equal(res.state, 'limited')
+      assert.equal(res.unlocked, true)
+      assert.equal(res.label, '只读')
+    }
+    for (const status of ['No IPv6', '无IPv6', '无 IPv6']) {
+      const res = resolveMediaStatus({ status })
+      assert.equal(res.state, 'unsupported')
+      assert.equal(res.unlocked, false)
+      assert.equal(res.label, '无 IPv6')
+    }
+
+    const node = {
+      has_ipv4: true,
+      v4: {
+        media: {
+          HBOMax: { status: 'Yes', region: 'US' },
+          Max: { status: 'Block', region: '' },
+        },
+        ai: {
+          Claude: { status: 'Yes', region: 'US' },
+          Gemini: { status: 'CAPTCHA', region: 'US' },
+          Grok: { status: 'Limited', region: 'US' },
+        },
+      },
+    } as any
+
+    assert.equal(findProtocolOverviewService(node, 'v4', ['HBOMax', 'Max'], 'media').state, 'unlocked')
+    assert.equal(findProtocolOverviewService(node, 'v4', ['Claude'], 'ai').state, 'unlocked')
+    assert.equal(findProtocolOverviewService(node, 'v4', ['Gemini'], 'ai').state, 'limited')
+    assert.equal(findProtocolOverviewService(node, 'v4', ['Grok'], 'ai').state, 'limited')
+  })
 })
 

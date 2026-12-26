@@ -61,10 +61,23 @@ const mediaServices = [
 function getMediaItem(media: IpqaNormalizedReport['media'] | undefined, ...names: string[]) {
   if (!media)
     return null
-  for (const n of names) {
-    const lower = n.toLowerCase()
-    for (const [k, v] of Object.entries(media)) {
-      if (k.toLowerCase() === lower || k.toLowerCase().includes(lower)) {
+  const entries = Object.entries(media)
+  const normalizeKey = (key: string) => key.toLowerCase().replace(/[\s_-]+/g, '')
+  const targets = names.map(normalizeKey).filter(Boolean)
+
+  for (const target of targets) {
+    for (const [k, v] of entries) {
+      if (normalizeKey(k) === target) {
+        return {
+          ...resolveMediaStatus(v),
+          region: resolveMediaRegion(v, k),
+        }
+      }
+    }
+  }
+  for (const target of targets) {
+    for (const [k, v] of entries) {
+      if (normalizeKey(k).includes(target)) {
         return {
           ...resolveMediaStatus(v),
           region: resolveMediaRegion(v, k),
@@ -75,16 +88,24 @@ function getMediaItem(media: IpqaNormalizedReport['media'] | undefined, ...names
   return null
 }
 
-const chatGpt = computed(() => {
+const aiServiceDefs = [
+  { name: 'ChatGPT', keys: ['ChatGPT', 'chatgpt', 'OpenAI'] },
+  { name: 'Claude', keys: ['Claude', 'claude', 'Anthropic'] },
+  { name: 'Gemini', keys: ['Gemini', 'gemini'] },
+  { name: 'Grok', keys: ['Grok', 'grok', 'xAI'] },
+]
+
+const aiItems = computed(() => {
   const report = latestReport.value
   if (!report)
-    return null
-  const keys = ['ChatGPT', 'chatgpt', 'OpenAI']
-  const v4 = getMediaItem(report.v4?.media, ...keys)
-  const v6 = getMediaItem(report.v6?.media, ...keys)
-  return [v4, v6].find(item => item?.unlocked)
-    ?? v4 ?? v6
-    ?? (report.summary.aiSummary.ChatGPT ? resolveMediaStatus(report.summary.aiSummary.ChatGPT) : null)
+    return []
+  return aiServiceDefs.flatMap((def) => {
+    const v4 = getMediaItem(report.v4?.media, ...def.keys)
+    const v6 = getMediaItem(report.v6?.media, ...def.keys)
+    const fallback = getMediaItem(report.summary.aiSummary as IpqaNormalizedReport['media'], ...def.keys)
+    const picked = [v4, v6].find(item => item?.unlocked) ?? v4 ?? v6 ?? fallback
+    return picked ? [{ name: def.name, item: picked }] : []
+  })
 })
 </script>
 
@@ -192,18 +213,19 @@ const chatGpt = computed(() => {
       </div>
 
       <!-- AI Unlocking -->
-      <div class="inline-flex items-center gap-2 shrink-0">
+      <div class="inline-flex items-center gap-2 flex-wrap">
         <span class="text-muted-foreground shrink-0">AI 解锁：</span>
-        <div class="font-medium text-xs">
+        <div v-if="aiItems.length > 0" class="inline-flex items-center gap-2 flex-wrap font-medium text-xs">
           <span
-            v-if="chatGpt"
-            :class="chatGpt.textClass"
-            :title="chatGpt.label"
+            v-for="entry in aiItems"
+            :key="entry.name"
+            :class="entry.item.textClass"
+            :title="entry.item.label"
           >
-            ChatGPT {{ chatGpt.state === 'dns' ? '' : chatGpt.label }}
+            {{ entry.name }} {{ entry.item.state === 'dns' ? '' : entry.item.label }}
           </span>
-          <span v-else class="text-muted-foreground">--</span>
         </div>
+        <span v-else class="text-muted-foreground text-xs">--</span>
       </div>
     </div>
   </CardX>
