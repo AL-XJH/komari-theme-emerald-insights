@@ -1,7 +1,7 @@
 import type { Locator, Page } from '@playwright/test'
 import type { RpcRequest } from './komariFixture'
 import { expect, test } from '@playwright/test'
-import { mockKomari, node, pingTask, uuid } from './komariFixture'
+import { mockKomari, node, now, pingTask, uuid } from './komariFixture'
 
 test('homepage ping slots share the configured count and use native task fallback', async ({ page, baseURL }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
@@ -223,7 +223,7 @@ async function expectNativeTooltip(page: Page) {
 
 test('CPU and load render, and the Steal legend reveals raw percent', async ({ page, baseURL }) => {
   const canvas = await openCpuChart(page, baseURL!, true)
-  const steal = page.getByText('Steal（真实值，2 分钟均值）', { exact: true })
+  const steal = page.getByText('Steal（真实值）', { exact: true })
   await hoverPlot(canvas)
   await expectNativeTooltip(page)
   await expect(steal).toBeHidden()
@@ -247,6 +247,47 @@ test('CPU and load keep rendering when agent reports no steal metric', async ({ 
   const tooltip = await expectNativeTooltip(page)
   await expect(tooltip).not.toContainText('NaN')
   await expect(tooltip.getByText('2.50%', { exact: true })).toBeHidden()
+})
+
+test('CPU Steal history keeps missing metric buckets empty and uses native bucket starts', async ({ page, baseURL }) => {
+  await mockKomari(page, baseURL!, 200)
+  const start = now - 3600000
+  const records = Array.from({ length: 60 }, (_, index) => ({
+    client: uuid,
+    time: new Date(start + index * 60000).toISOString(),
+    cpu: 28.5,
+    load: 0.75,
+  }))
+  const calls: RpcRequest[] = []
+  await page.route('**/api/records/load?*', route => route.fulfill({ json: { data: { records } } }))
+  await page.route('**/api/rpc2', async (route) => {
+    const call = route.request().postDataJSON() as RpcRequest
+    if (call.method !== 'public:queryMetrics' || call.params?.metric_keys?.[0] !== 'cpu.steal')
+      return route.fallback()
+    calls.push(call)
+    const points = [10, 45].map(index => ({ time: records[index]!.time, value: index === 10 ? 2 : 8 }))
+    return route.fulfill({ json: { jsonrpc: '2.0', id: call.id, result: {
+      series: [{ metric_key: 'cpu.steal', entity_id: uuid, interval_seconds: 60, downsampled: true, points }],
+    } } })
+  })
+  await page.goto(`/instance/${uuid}`)
+  const canvas = page.locator('canvas[data-steal-legend]')
+  await expect(canvas).toBeVisible()
+  await toggleSteal(canvas)
+  const tabs = page.getByRole('tablist').filter({ has: page.getByRole('tab', { name: '实时', exact: true }) })
+  await tabs.getByRole('tab', { name: '1 小时', exact: true }).click()
+  await expect.poll(() => calls.length).toBeGreaterThan(0)
+  expect(calls[0]!.params?.start).toBeDefined()
+  expect(calls[0]!.params?.end).toBe(new Date(now).toISOString())
+  await expect(canvas).toBeVisible()
+  const bounds = await canvas.boundingBox()
+  expect(bounds).not.toBeNull()
+  for (const [index, expected] of [[10, '2.00%'], [30, '-%'], [45, '8.00%']] as const) {
+    await canvas.hover({ position: { x: 56 + (bounds!.width - 80) * index / 59, y: bounds!.height * 0.45 } })
+    const tooltip = await expectNativeTooltip(page)
+    await expect(tooltip.getByText('Steal（真实值，区间均值）', { exact: true })).toBeVisible()
+    await expect(tooltip.getByText(expected, { exact: true })).toBeVisible()
+  }
 })
 
 test('Ping charts request and display the selected six-hour and one-day ranges', async ({ page, baseURL }) => {

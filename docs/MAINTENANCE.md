@@ -39,7 +39,7 @@ bun run verify
 | 请求取消 | 切换节点或时间范围时，HTTP 与 WebSocket 请求都应响应 `AbortSignal`。取消一个请求会清理该请求的等待状态，连接仍可为其他调用服务。见 [RPC 说明](../src/utils/rpc.md) 和 `tests/utils/rpc-cancellation.test.ts`。 |
 | 首屏与图表加载 | 节点数据读取以健康检查为准，登录信息在后台更新入口可见性。正文就绪前显示加载提示。首页汇总和节点采用最终布局淡入，地球与地图在布局预留区内异步绘制。打开 Ping 和流量趋势时并行加载图表引擎和数据。7 天查询不等待能力探测，30 天校验保留期。浏览器回归通过挂起部分响应验证请求顺序。 |
 | 主题设置升级 | 清单管理后台表单。旧版公告、备案、自定义背景、减弱过渡动画的键可能仍出现在宿主响应中，当前主题忽略这些值。页面与弹窗遵循系统的 `prefers-reduced-motion`。 |
-| CPU Steal 接入 | 独立插件的采样区间映射到原生图表时间轴。历史桶按重叠时间加权，覆盖率不足则保留缺口。曲线可调整倍率，提示框显示原始值。见 [Steal 集成指南](CPU-STEAL.md) 和 `tests/cpu-steal/`。 |
+| CPU Steal 接入 | 直接读取定制本体实时字段与历史 `cpu.steal`。历史桶以起点和后端返回的间隔映射到原生图表，按重叠时间加权，覆盖率不足保留缺口。曲线可调整倍率，提示框显示真实百分比。见 [Steal 集成指南](CPU-STEAL.md) 和 `tests/cpu-steal/`。 |
 | 插件和私有站点 | 主题通过 IPQA Alert Report 与 Availability History 的接口获取扩展数据。接口缺失时按模块降级，保持私有站点鉴权。反代配置见 [Cloudflare 指南](CLOUDFLARE-ZERO-TRUST.md)。 |
 
 改动公共接口、清单、构建或时间序列语义时，一并更新对应回归、README 和本页。

@@ -1,50 +1,35 @@
-# CPU Steal Monitor 与 Emerald Insights 联动
+# CPU Steal 与 AL-XJH 定制本体联动
 
-## 架构：插件和主题可分别使用
+## 数据来源
 
-- 插件仓库：[komari-plugin-cpu-steal-monitor](https://github.com/Chen017/komari-plugin-cpu-steal-monitor)。
-- **插件独立模式**：安装插件后，服务端每两分钟从受监控的 Linux VPS 的 /proc/stat 采集 Steal，独立保存历史并提供 REST API。无需安装 Emerald Insights。
-- **主题联动模式**：再安装 Emerald Insights 时，组件 `src/components/LoadChart.vue` 调用插件 `/api/plugin/cpu-steal-monitor/v1/history`，将 Steal（2 分钟均值）叠加原有 CPU/负载图表。主题不运行命令或维护额外样本账本。
+本分支直接使用 AL-XJH 定制的 Komari 本体与 Agent。Agent 从 Linux `/proc/stat` 的累计计数器计算 Steal 差分百分比，本体保存实时 `cpu_steal` 和历史指标 `cpu.steal`。主题沿用原有 CPU 和负载图表，不执行节点命令。
 
-## 前置条件
-
-1. Komari Plugin Manager 中安装 CPU Steal Monitor 的有效插件 ZIP（而非 GitHub Actions 外层 Artifact ZIP）。
-2. Agent 运行 Linux，且 Komari 远程命令执行能力已启用；设置 `disable_web_ssh` 会阻止远程命令采集。
-3. 插件应具有 node、allowSystemRPC、allowRoutes 权限；无需修改 Komari 核心。
-4. 在主题管理中安装主题 ZIP。插件与主题可以分别升级，且升级期间原生 CPU 和负载曲线必须保持可用。
+安装定制本体、Agent 和本主题即可使用。当前接入无需 CPU Steal Monitor 插件，也无需为采集 Steal 开启远程命令权限。缺少 Steal 字段的旧 Agent 保持 CPU 和负载显示，Steal 显示无数据。
 
 ## 数据与时间轴
 
-Steal 区间：`{from: Unix毫秒, time: Unix毫秒, value: 0..100}`，表示两次累计 CPU 计数器之间 Steal 的**平均百分比**。
-
-| 图表 | Steal 对齐方式 |
+| 图表 | 数据与对齐方式 |
 | --- | --- |
-| 实时 | 在采样区间覆盖的原有时间点显示区间均值，不生成独立 X 轴 |
-| 1 小时 / 6 小时 / 1 天 | 以主题原生时间网格为准，按样本与时间桶重叠时长求平均 |
-| 7/30/60/90 天 | 继续以主题原生历史网格为准，按时间权重聚合；没有足够观测的时间桶保持断点 |
+| 实时 | 从 `common:getNodeRecentStatus` 读取 `cpu_steal`，在原有观测时间点显示 |
+| 历史 | 调用 `public:queryMetrics`，使用 `metric_keys=["cpu.steal"]`、节点 `entity_id`、明确的 `start` 和 `end`、`aggregation=avg`、`fill_empty=false` |
+| 历史时间桶 | 后端 `time` 是桶起点，`interval_seconds` 是桶长度。按与原生负载时间桶的重叠时长加权，覆盖率低于 50% 保持缺口 |
 
-UI 沿用 ECharts 的 CPU 百分比左轴与负载右轴（Load Average 不是百分比）。**Steal 的绘制倍率可选 ×1、×5、×10（默认）、×20、×50**：`display = min(actual Steal% × multiplier, 100)`。图例动态显示 `Steal ×N`，Tooltip 始终从原始样本读取真实数值。**Steal 默认隐藏，但功能仍启用、图例仍可点击**；用户点击图例可显示或隐藏曲线，手动状态在实时刷新与切换历史视图时保留。关闭功能开关才会隐藏图例并停止插件 API 请求。插件采集、API 数据、时间轴聚合、CPU 和负载曲线均不变。不将 Steal 加到 CPU 或 Load 上。
+历史视图最短为 1 小时，使用本体的聚合数据。主题不会用前后两次返回时间推测桶长度，也不会跨越离线间隔填值。缺失、非有限值和范围外值保持无数据，有效的 `0%` 正常显示。缺少有效聚合间隔的响应无法确定观测范围，历史曲线保持无数据。
 
-**缺失 ≠ 0%**：新节点、离线、超时、重启、插件缺失、HTTP 403/404/503、超过采样覆盖区间均显示无数据；有效 0% 才是 0%。
+CPU 与 Steal 共用百分比左轴，负载使用独立右轴。Steal 的绘制倍率可选 ×1、×5、×10、×20、×50，默认 ×10，绘图值在 100% 封顶。提示框始终显示真实百分比。实时提示为“Steal（真实值）”，历史提示为“Steal（真实值，区间均值）”，实际采集和聚合周期由 Agent 与本体决定。
 
-## API 约定和故障排查
+Steal 默认隐藏，图例仍可切换。手动选择在轮询和历史视图切换时保留。关闭功能开关会隐藏图例并停止 Steal 历史请求，CPU 与负载继续显示。
 
-| 接口 | 使用方 |
-| --- | --- |
-| `GET /api/plugin/cpu-steal-monitor/v1/history?uuid=...&from=<ms>&to=<ms>` | 主题 CPU 叠加曲线、第三方历史查询 |
-| `GET /api/plugin/cpu-steal-monitor/v1/summary?uuids=...&from=<ms>&to=<ms>` | 与主题无关的独立最新、均值、最大值和覆盖率查询 |
-| `GET /api/plugin/cpu-steal-monitor/v1/health` | 管理员诊断 Agent 命令被禁、超时、刚开始建立计数器基线等情况 |
+## 故障排查
 
-如果前台 20 分钟仍是 `Steal -%`，**不要继续盲等**：
-
-1. 先查插件状态和 `/v1/health` 的节点 status。`warming_up` 表示第一轮成功且没有可以相减的前一次计数器，`remote_command_failed` 通常是 Agent 无权限，`timeout` 表示采集任务未及时结束。
-2. 查看 `/v1/history?uuid=真实节点UUID` 的 samples 是否非空（从浏览器发起、同源且登录状态一致）。
-3. 插件已有样本但主题不显示时，检查浏览器 Network 是否是 403/404、节点 UUID 是否匹配、采样时间戳是否属于当前图表范围。
-4. 管理员可以直接使用 `/v1/summary` 获取与主题无关的 Steal 数据；主题 PR 缺失不影响插件 API。
+1. 核对本体和节点是否使用支持 Steal 的定制版本。检查最近状态中的 `cpu_steal` 是否为 `0..100` 的数字。
+2. 历史无数据时检查 `public:queryMetrics` 返回的 `cpu.steal`、节点 ID、时间范围和 `interval_seconds`。新节点需要先积累上报数据。
+3. 对于接口错误、无权限或节点离线，保留原生 CPU 和负载图。Steal 无数据时不应出现 `NaN%`。
+4. 展示倍率只影响曲线高度，验证数值应读取提示框中的真实百分比。
 
 ## 回归检查
 
-- API 断网、缺插件、无权限时保留原有 CPU/负载图，不在 tooltip 产生 NaN%。
-- 同一个样本在实时和历史模式的显示点不应跨越实际测量区间；主题视图切换不能混入前一个节点的样本。
-- 图表 CPU 和按用户选定倍率（×1、×5、×10、×20、×50）放大、100% 封顶后的 Steal 共用 0–100% 左轴，负载保留独立右轴；Tooltip 必须使用原始 Steal 值，默认隐藏曲线但图例可以手动切换。
-- PR 运行 Node 测试、Vue 类型检查、构建及 ESLint，上传可安装主题 ZIP Artifact；**不发 Release**。
+- `tests/cpu-steal/api.test.ts` 覆盖明确查询范围、零值、无效值、桶长度、边界裁剪及离线缺口。
+- `tests/cpu-steal/alignment.test.ts` 覆盖起点对齐、时间加权和覆盖率。
+- 浏览器回归覆盖原生 CPU 与负载、图例切换、真实百分比及历史缺口。
+- 修改行为后运行 `bun run verify` 和 `bun run test:browser`，核验可安装主题 ZIP。

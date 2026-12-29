@@ -2,9 +2,8 @@ import type { StealSample } from './api'
 
 /**
  * Align observed Steal intervals to the existing LoadChart time axis.
- * Realtime: each observation is a completed two-minute average, not
- * an instantaneous estimate; never extend values beyond the sampled span.
- * History: time-weighted overlap with the chart's native time buckets.
+ * Realtime: never extend values beyond the supplied observation span.
+ * History: time-weighted overlap with native buckets labelled by start time.
  *
  * Both inputs are chronological in the live chart. Cursor advancement keeps
  * 90-day plots O(samples + chart points), not O(samples * chart points).
@@ -24,7 +23,8 @@ export function alignStealToTimeline(times: string[], samples: StealSample[], bu
       continue
     }
 
-    const start = bucketMs <= 0 ? t : t - bucketMs
+    const start = t
+    const end = bucketMs <= 0 ? t : t + bucketMs
     while (cursor < ordered.length && ordered[cursor]!.time < start)
       cursor++
 
@@ -38,9 +38,9 @@ export function alignStealToTimeline(times: string[], samples: StealSample[], bu
     let coverage = 0
     for (let i = cursor; i < ordered.length; i++) {
       const item = ordered[i]!
-      if (item.from >= t)
+      if (item.from >= end)
         break
-      const span = Math.max(0, Math.min(item.time, t) - Math.max(item.from, start))
+      const span = Math.max(0, Math.min(item.time, end) - Math.max(item.from, start))
       weighted += span * item.value
       coverage += span
     }

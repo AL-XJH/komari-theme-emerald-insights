@@ -13,6 +13,8 @@ interface StealMetricPoint {
 
 interface StealMetricSeries {
   metric_key?: string
+  entity_id?: string
+  interval_seconds?: number
   points?: StealMetricPoint[]
 }
 
@@ -32,39 +34,46 @@ export async function fetchCpuStealHistory(
   from: number,
   to: number,
 ): Promise<StealSample[]> {
+  if (!Number.isFinite(from) || !Number.isFinite(to) || to <= from)
+    return []
   try {
-    const hours = Math.min(2160, Math.max(1 / 60, (to - from) / 3600000))
+    const start = Math.max(from, to - 2160 * 3600000)
+    const hours = Math.max(1 / 60, (to - start) / 3600000)
     const response = await getSharedRpc().getClient().call<StealMetricResponse>('public:queryMetrics', {
       metric_keys: ['cpu.steal'],
       entity_id: uuid,
+      start: new Date(start).toISOString(),
+      end: new Date(to).toISOString(),
       hours,
       max_points: hours <= 1 ? 1200 : 720,
       aggregation: 'avg',
       fill_empty: false,
     })
-    const points: { time: number, value: number }[] = []
+    const samples: StealSample[] = []
     for (const series of response?.series ?? []) {
       if (series.metric_key && series.metric_key !== 'cpu.steal')
         continue
+      if (series.entity_id && series.entity_id !== uuid)
+        continue
+      // History queries use rollups. A point timestamp alone cannot describe
+      // its observed duration, so raw or malformed series remain unavailable.
+      const intervalMs = Number(series.interval_seconds) * 1000
+      if (!Number.isFinite(intervalMs) || intervalMs <= 0)
+        continue
       for (const point of series.points ?? []) {
         const time = toMillis(point.time)
-        if (time === null || point.value === null || point.value === undefined)
+        const value = point.value
+        if (time === null || typeof value !== 'number' || !Number.isFinite(value) || value < 0 || value > 100)
           continue
-        const value = Number(point.value)
-        if (Number.isFinite(value) && value >= 0 && value <= 100)
-          points.push({ time, value })
+        // Metricstore labels rollups with the bucket start. Never bridge
+        // missing buckets or extend the returned data outside the query.
+        const sampleFrom = Math.max(start, time)
+        const sampleTo = Math.min(to, time + intervalMs)
+        if (sampleTo > sampleFrom)
+          samples.push({ from: sampleFrom, time: sampleTo, value })
       }
     }
-    points.sort((a, b) => a.time - b.time)
-    const samples: StealSample[] = []
-    let previousTime = points[0] ? Math.max(from, points[0].time - 60000) : from
-    for (const point of points) {
-      if (point.time <= previousTime)
-        continue
-      samples.push({ from: previousTime, time: point.time, value: point.value })
-      previousTime = point.time
-    }
-    return samples
+    return samples.sort((a, b) => a.from - b.from)
   }
   catch {
     return []

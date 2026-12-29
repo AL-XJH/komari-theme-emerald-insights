@@ -14,7 +14,15 @@ const iso = (offset: number) => new Date(start + offset).toISOString()
     { from: start, time: start + 450000, value: 2 },
     { from: start + 450000, time: start + 900000, value: 6 },
   ]
-  assert.deepEqual(alignStealToTimeline([iso(900000), iso(1800000)], samples, 900000), [4, null])
+  assert.deepEqual(alignStealToTimeline([iso(0), iso(900000)], samples, 900000), [4, null])
+}
+
+{ // Metricstore timestamps mark bucket starts, including the first bucket
+  const samples = [
+    { from: start, time: start + 60000, value: 2 },
+    { from: start + 60000, time: start + 120000, value: 8 },
+  ]
+  assert.deepEqual(alignStealToTimeline([iso(0), iso(60000), iso(120000)], samples, 60000), [2, 8, null])
 }
 
 { // Offline intervals do not fabricate readings

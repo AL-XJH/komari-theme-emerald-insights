@@ -484,7 +484,8 @@ const cpuChartOption = computed(() => ({
         else if (item.seriesName === 'Steal') {
           // item.value is the amplified plot value, not the raw measurement.
           const realValue = stealChartValues.value[item.dataIndex]
-          html += `<div style="display:flex;align-items:center">${colorDot}<span>Steal（真实值，2 分钟均值）</span><span style="margin-left:auto;font-weight:600;margin-left:16px">${formatRealSteal(realValue)}</span></div>`
+          const label = isRealtime.value ? 'Steal（真实值）' : 'Steal（真实值，区间均值）'
+          html += `<div style="display:flex;align-items:center">${colorDot}<span>${label}</span><span style="margin-left:auto;font-weight:600;margin-left:16px">${formatRealSteal(realValue)}</span></div>`
         }
         else if (item.seriesName === '负载') {
           html += `<div style="display:flex;align-items:center">${colorDot}<span>系统负载</span><span style="margin-left:auto;font-weight:600;margin-left:16px">${item.value?.toFixed(2) ?? '-'}</span></div>`
