@@ -2,14 +2,14 @@ name: Theme CI and Release
 
 on:
   push:
-    branches: [master]
+    branches: [custom]
     paths-ignore:
       - README.md
       - AGENTS.md
       - src/AGENTS.md
       - 'docs/**/*.md'
   pull_request:
-    branches: [master]
+    branches: [custom]
   workflow_dispatch:
 
 permissions:
@@ -47,6 +47,8 @@ jobs:
           key: bun-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('bun.lock') }}
       - run: bun install --frozen-lockfile
       - run: bun run verify
+      - name: Checksum installable package
+        run: sha256sum komari-theme-emerald-insights.zip > SHA256SUMS
       - name: Install Chromium for browser tests
         run: bun run playwright install --with-deps --only-shell chromium
       - name: Run browser tests
@@ -62,7 +64,7 @@ jobs:
           retention-days: 7
       - name: Check whether this version needs its release ZIP
         id: release
-        if: github.repository == 'AL-XJH/komari-theme-emerald-insights' && github.ref == 'refs/heads/master' && github.event_name == 'push'
+        if: github.repository == 'AL-XJH/komari-theme-emerald-insights' && github.ref == 'refs/heads/custom' && github.event_name == 'push'
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_ZIP: komari-theme-emerald-insights.zip
@@ -91,7 +93,9 @@ jobs:
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: komari-theme-emerald-insights
-          path: komari-theme-emerald-insights.zip
+          path: |
+            komari-theme-emerald-insights.zip
+            SHA256SUMS
           compression-level: 0
           if-no-files-found: error
           retention-days: 14
@@ -140,4 +144,6 @@ jobs:
           generate_release_notes: true
           overwrite_files: true
           fail_on_unmatched_files: true
-          files: release/komari-theme-emerald-insights.zip
+          files: |
+            release/komari-theme-emerald-insights.zip
+            release/SHA256SUMS

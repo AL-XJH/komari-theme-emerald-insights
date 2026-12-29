@@ -14,6 +14,7 @@ import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { alignStealToTimeline } from '@/features/cpu-steal/alignment'
 import { fetchCpuStealHistory } from '@/features/cpu-steal/api'
 import { formatRealSteal, scaleStealForChart } from '@/features/cpu-steal/display'
+import { buildRealtimeStealSamples } from '@/features/cpu-steal/realtime'
 import { useAppStore } from '@/stores/app'
 import { useNodesStore } from '@/stores/nodes'
 import { formatBytes, formatBytesSplit } from '@/utils/helper'
@@ -329,20 +330,7 @@ const chartData = computed(() => {
 const realtimeStealSamples = computed<StealSample[]>(() => {
   if (!isRealtime.value)
     return []
-  const samples: StealSample[] = []
-  let previousTime: number | null = null
-  for (const record of remoteData.value) {
-    const value = record.cpu_steal
-    if (typeof value !== 'number' || !Number.isFinite(value) || value < 0 || value > 100)
-      continue
-    const time = dayjs(record.time).valueOf()
-    if (!Number.isFinite(time))
-      continue
-    const from = previousTime !== null && time > previousTime ? previousTime : time - 3000
-    samples.push({ from, time, value })
-    previousTime = time
-  }
-  return samples
+  return buildRealtimeStealSamples(remoteData.value)
 })
 
 const stealChartValues = computed(() => {

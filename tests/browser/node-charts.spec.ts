@@ -249,6 +249,53 @@ test('CPU and load keep rendering when agent reports no steal metric', async ({ 
   await expect(tooltip.getByText('2.50%', { exact: true })).toBeHidden()
 })
 
+test('CPU Steal realtime keeps missing observations empty and preserves real zero', async ({ page, baseURL }) => {
+  await mockKomari(page, baseURL!, 200)
+  const records = [2, null, 8, undefined, 0].map((value, index) => ({
+    client: uuid,
+    time: new Date(now - (5 - index) * 3000).toISOString(),
+    cpu: 28.5,
+    load: 0.75,
+    ...(value !== undefined ? { cpu_steal: value } : {}),
+  }))
+  await page.route('**/api/rpc2', async (route) => {
+    const call = route.request().postDataJSON() as RpcRequest
+    if (call.method !== 'common:getNodeRecentStatus')
+      return route.fallback()
+    return route.fulfill({ json: { jsonrpc: '2.0', id: call.id, result: { count: records.length, records } } })
+  })
+  await page.goto(`/instance/${uuid}`)
+  const canvas = page.locator('canvas[data-steal-legend]')
+  await expect(canvas).toBeVisible()
+  await toggleSteal(canvas)
+  for (const [index, expected] of [[0, '2.00%'], [1, '-%'], [2, '8.00%'], [3, '-%'], [4, '0.00%']] as const) {
+    const targetTime = await page.evaluate(time => new Date(time).toLocaleTimeString('en-GB', { hour12: false }), records[index]!.time)
+    const bounds = await canvas.boundingBox()
+    expect(bounds).not.toBeNull()
+    let left = 56
+    let right = bounds!.width - 24
+    let found = false
+    for (let attempt = 0; attempt < 10; attempt++) {
+      const x = (left + right) / 2
+      await canvas.hover({ position: { x, y: bounds!.height * 0.45 } })
+      await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))))
+      const tooltip = await expectNativeTooltip(page)
+      const actualTime = (await tooltip.locator('..').textContent() ?? '').match(/\d{2}:\d{2}:\d{2}/)?.[0]
+      expect(actualTime).toBeDefined()
+      if (actualTime === targetTime) {
+        await expect(tooltip.getByText(expected, { exact: true })).toBeVisible()
+        found = true
+        break
+      }
+      if (actualTime! < targetTime)
+        left = x
+      else
+        right = x
+    }
+    expect(found, 'The requested realtime observation must be reachable').toBe(true)
+  }
+})
+
 test('CPU Steal history keeps missing metric buckets empty and uses native bucket starts', async ({ page, baseURL }) => {
   await mockKomari(page, baseURL!, 200)
   const start = now - 3600000

@@ -4,7 +4,7 @@ Repo guide for `komari-theme-emerald`.
 
 ## Snapshot
 
-- Branch: `master`
+- Branch: `custom`. `main` mirrors the upstream `master` without modifications.
 - App: Vue 3 + Vite + reka-ui + Tailwind CSS v4 theme for Komari Monitor
 - Package manager: Bun 1.4.4 from `package.json`, with Node 24 for CI and local verification
 - Theme manifest: `komari-theme.json`
@@ -74,7 +74,7 @@ Do not change zip naming, manifest filename, or preview filename without updatin
 
 Source of truth: `.github/workflows/release-on-version-bump.yml`
 
-CI runs the frozen install, `bun run verify`, and `bun run test:browser` against the Vite preview. A push to the fork's `master` publishes the verified ZIP if the version does not already have a release asset. See [Maintenance](docs/MAINTENANCE.md) for operational details.
+CI runs the frozen install, `bun run verify`, and `bun run test:browser` against the Vite preview. A push to the fork's `custom` publishes the verified ZIP if the version does not already have a release asset. See [Maintenance](docs/MAINTENANCE.md) for operational details.
 
 ## Where to look
 

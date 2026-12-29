@@ -1,3 +1,5 @@
+AL-XJH 定制版的分支、发行版与安装说明见 [CUSTOM.md](CUSTOM.md)。
+
 <h3 align="center"> Komari Emerald Insights </h3>
 <p align="center">
 现代化 Komari 主题，集成流量趋势、精确在线率、CPU Steal 监控、IPQA 可视化、成本与续费分析。
