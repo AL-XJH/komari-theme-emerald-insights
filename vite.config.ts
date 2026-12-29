@@ -65,6 +65,7 @@ function komariThemeZip(beta: boolean, version: string, hash: string): Plugin {
           { name: 'komari-theme.json' },
         )
         archive.append(preview, { name: 'preview.png' })
+        archive.file(resolve(__dirname, 'LICENSE'), { name: 'LICENSE' })
         archive.directory(distDir, 'dist')
         await Promise.all([pipeline(archive, createWriteStream(candidate)), archive.finalize()])
         await rename(candidate, outputPath)

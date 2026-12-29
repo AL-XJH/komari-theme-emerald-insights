@@ -10,8 +10,19 @@ import { describe, it } from 'node:test'
 import { evaluateProviderScore, getRiskColor, getRiskLabel, getTypeColorClass } from '../../src/features/ipqa/formatters'
 import { resolveMediaRegion, resolveMediaStatus } from '../../src/features/ipqa/mediaStatus'
 import { findProtocolOverviewService } from '../../src/features/ipqa/overviewSelectors'
+import { aiServices, mediaServices, webServices } from '../../src/features/ipqa/serviceCatalog'
 
 describe('iPQA adapters & domain model tests', () => {
+  it('maps the nine legacy and fourteen current archive names exactly once', () => {
+    const catalog = [...mediaServices, ...aiServices, ...webServices]
+    const legacy = ['TikTok', 'DisneyPlus', 'Netflix', 'Youtube', 'AmazonPrimeVideo', 'Reddit', 'ChatGPT', 'Claude', 'Gemini']
+    const current = [...legacy, 'HBOMax', 'iQiyi', 'MetaAI', 'Grok', 'Wikipedia']
+    assert.equal(catalog.length, current.length)
+    for (const key of current)
+      assert.equal(catalog.filter(item => item.keys.includes(key)).length, 1, key)
+    assert.equal(aiServices.find(item => item.keys.includes('Bard'))?.label, 'Gemini')
+  })
+
   // 1. Unknown score provider
   it('preserves unknown score providers without dropping fields', () => {
     const report: IpqaNormalizedReport = {
@@ -525,5 +536,45 @@ describe('iPQA protocol-specific overview selectors', () => {
     assert.equal(resolveMediaRegion({ region: 'HK' }, 'DisneyPlus'), 'HK')
     assert.equal(resolveMediaRegion({ region: '[HK]' }, 'DisneyPlus'), 'HK')
   })
-})
 
+  it('handles CAPTCHA, RdOnly, and No IPv6 media statuses and exact-match selector precedence', () => {
+    for (const status of ['CAPTCHA', '需验证']) {
+      const res = resolveMediaStatus({ status })
+      assert.equal(res.state, 'limited')
+      assert.equal(res.unlocked, true)
+      assert.equal(res.label, '需验证')
+    }
+    for (const status of ['RdOnly', '只读']) {
+      const res = resolveMediaStatus({ status })
+      assert.equal(res.state, 'limited')
+      assert.equal(res.unlocked, true)
+      assert.equal(res.label, '只读')
+    }
+    for (const status of ['No IPv6', '无IPv6', '无 IPv6']) {
+      const res = resolveMediaStatus({ status })
+      assert.equal(res.state, 'unsupported')
+      assert.equal(res.unlocked, false)
+      assert.equal(res.label, '无 IPv6')
+    }
+
+    const node = {
+      has_ipv4: true,
+      v4: {
+        media: {
+          HBOMax: { status: 'Yes', region: 'US' },
+          Max: { status: 'Block', region: '' },
+        },
+        ai: {
+          Claude: { status: 'Yes', region: 'US' },
+          Gemini: { status: 'CAPTCHA', region: 'US' },
+          Grok: { status: 'Limited', region: 'US' },
+        },
+      },
+    } as any
+
+    assert.equal(findProtocolOverviewService(node, 'v4', ['HBOMax', 'Max'], 'media').state, 'unlocked')
+    assert.equal(findProtocolOverviewService(node, 'v4', ['Claude'], 'ai').state, 'unlocked')
+    assert.equal(findProtocolOverviewService(node, 'v4', ['Gemini'], 'ai').state, 'limited')
+    assert.equal(findProtocolOverviewService(node, 'v4', ['Grok'], 'ai').state, 'limited')
+  })
+})

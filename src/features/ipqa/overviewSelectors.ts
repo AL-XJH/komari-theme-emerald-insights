@@ -25,11 +25,25 @@ export function findProtocolOverviewService(
   if (!pool)
     return { ...resolveMediaStatus(), available: false }
 
-  for (const serviceKey of serviceKeys) {
-    const lower = serviceKey.toLowerCase()
-    for (const [key, value] of Object.entries(pool)) {
-      const normalizedKey = key.toLowerCase()
-      if (normalizedKey === lower || normalizedKey.includes(lower)) {
+  const entries = Object.entries(pool)
+  const normalizeKey = (key: string) => key.toLowerCase().replace(/[\s_-]+/g, '')
+  const targets = serviceKeys.map(normalizeKey).filter(Boolean)
+
+  for (const target of targets) {
+    for (const [key, value] of entries) {
+      if (normalizeKey(key) === target) {
+        return {
+          ...resolveMediaStatus(value),
+          region: resolveMediaRegion(value, key),
+          available: true,
+        }
+      }
+    }
+  }
+
+  for (const target of targets) {
+    for (const [key, value] of entries) {
+      if (normalizeKey(key).includes(target)) {
         return {
           ...resolveMediaStatus(value),
           region: resolveMediaRegion(value, key),

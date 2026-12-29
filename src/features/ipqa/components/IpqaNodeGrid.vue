@@ -5,6 +5,7 @@ import { ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import { getRiskColor, getRiskLabel } from '../formatters'
 import { findProtocolOverviewService } from '../overviewSelectors'
+import { aiServices, mediaServices, webServices } from '../serviceCatalog'
 
 defineProps<{
   nodes: IpqaNodeOverview[]
@@ -42,6 +43,8 @@ function getStatusBadge(status: string): { label: string, color: string } {
       return { label: '暂无归档', color: 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300' }
     case 'stale':
       return { label: '归档过期', color: 'bg-orange-50 text-orange-700 dark:bg-orange-950/40 dark:text-orange-300' }
+    case 'future_date':
+      return { label: '日期超前', color: 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300' }
     case 'sync_error':
     case 'collection_error':
       return { label: '采集异常', color: 'bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300' }
@@ -183,23 +186,18 @@ function findAi(node: IpqaNodeOverview, ...names: string[]) {
         <!-- Media & AI Highlights -->
         <div class="space-y-1.5 mb-3 text-xs">
           <div class="flex items-center justify-between">
-            <span class="text-muted-foreground">流媒体</span>
+            <span class="text-muted-foreground shrink-0">流媒体 / Web</span>
             <div class="flex items-center gap-1.5 flex-wrap justify-end">
               <template
-                v-for="m in [
-                  { name: 'YouTube', keys: ['YouTube', 'Youtube'] },
-                  { name: 'TikTok', keys: ['TikTok', 'tiktok'] },
-                  { name: 'Netflix', keys: ['Netflix', 'netflix'] },
-                  { name: 'Reddit', keys: ['Reddit', 'reddit'] },
-                ]" :key="m.name"
+                v-for="m in [...mediaServices, ...webServices]" :key="m.label"
               >
                 <span
                   v-if="findMedia(node, ...m.keys)"
                   class="text-xs px-1.5 py-0.5 rounded-md font-medium inline-flex items-center gap-1 bg-neutral-500/[0.06] text-neutral-700 dark:text-neutral-200"
-                  :title="`${m.name}：${findMedia(node, ...m.keys)?.label}${findMedia(node, ...m.keys)?.region ? ` (${findMedia(node, ...m.keys)?.region})` : ''}`"
+                  :title="`${m.label}：${findMedia(node, ...m.keys)?.label}${findMedia(node, ...m.keys)?.region ? ` (${findMedia(node, ...m.keys)?.region})` : ''}`"
                 >
                   <Icon :icon="findMedia(node, ...m.keys)!.icon" class="size-3 shrink-0" :class="stateIconColor(findMedia(node, ...m.keys)!.state)" />
-                  {{ m.name }}
+                  {{ m.label }}
                 </span>
               </template>
             </div>
@@ -208,11 +206,7 @@ function findAi(node: IpqaNodeOverview, ...names: string[]) {
             <span class="text-muted-foreground shrink-0">AI 解锁</span>
             <div class="flex items-center gap-1.5 flex-wrap justify-end">
               <template
-                v-for="ai in [
-                  { label: 'GPT', keys: ['ChatGPT', 'chatgpt', 'OpenAI'] },
-                  { label: 'Claude', keys: ['Claude', 'claude'] },
-                  { label: 'Gemini', keys: ['Gemini', 'gemini'] },
-                ]" :key="ai.label"
+                v-for="ai in aiServices" :key="ai.label"
               >
                 <span
                   v-if="findAi(node, ...ai.keys)"

@@ -7,6 +7,7 @@ import { RouterLink } from 'vue-router'
 import { CardX } from '@/components/ui/card-x'
 import { getRiskColor, getRiskLabel } from '../formatters'
 import { resolveMediaRegion, resolveMediaStatus } from '../mediaStatus'
+import { aiServices, mediaServices, webServices } from '../serviceCatalog'
 import { fetchNodeLatest } from '../services/api'
 
 const props = defineProps<{
@@ -52,14 +53,6 @@ watch(() => props.uuid, () => {
   void loadSnapshot()
 })
 
-const mediaServices = [
-  { name: 'YouTube', keys: ['YouTube', 'Youtube', 'youtube'] },
-  { name: 'Netflix', keys: ['Netflix', 'netflix'] },
-  { name: 'Disney+', keys: ['DisneyPlus', 'disney+', 'Disney+'] },
-  { name: 'TikTok', keys: ['TikTok', 'tiktok'] },
-  { name: 'Reddit', keys: ['Reddit', 'reddit'] },
-]
-
 interface MediaChip {
   name: string
   region?: string
@@ -68,13 +61,28 @@ interface MediaChip {
   label: string
 }
 
+const serviceSeparator = /[\s_-]+/g
+
 function getMediaItem(media: IpqaNormalizedReport['media'] | undefined, ...names: string[]): IpqaMediaPresentation & { region?: string } | null {
   if (!media)
     return null
-  for (const n of names) {
-    const lower = n.toLowerCase()
-    for (const [k, v] of Object.entries(media)) {
-      if (k.toLowerCase() === lower || k.toLowerCase().includes(lower)) {
+  const entries = Object.entries(media)
+  const normalizeKey = (key: string) => key.toLowerCase().replace(serviceSeparator, '')
+  const targets = names.map(normalizeKey).filter(Boolean)
+
+  for (const target of targets) {
+    for (const [k, v] of entries) {
+      if (normalizeKey(k) === target) {
+        return {
+          ...resolveMediaStatus(v),
+          region: resolveMediaRegion(v, k),
+        }
+      }
+    }
+  }
+  for (const target of targets) {
+    for (const [k, v] of entries) {
+      if (normalizeKey(k).includes(target)) {
         return {
           ...resolveMediaStatus(v),
           region: resolveMediaRegion(v, k),
@@ -87,11 +95,11 @@ function getMediaItem(media: IpqaNormalizedReport['media'] | undefined, ...names
 
 function buildMediaChips(media: IpqaNormalizedReport['media'] | undefined): MediaChip[] {
   const chips: MediaChip[] = []
-  for (const s of mediaServices) {
+  for (const s of [...mediaServices, ...webServices]) {
     const item = getMediaItem(media, ...s.keys)
     if (item) {
       chips.push({
-        name: s.name,
+        name: s.label,
         region: item.region,
         state: item.state,
         icon: item.icon,
@@ -113,33 +121,24 @@ interface AiChip {
   v6: MediaChip | null
 }
 
-const AI_SERVICES = [
-  { name: 'ChatGPT', keys: ['ChatGPT', 'chatgpt', 'OpenAI'], summaryKeys: ['ChatGPT'] },
-  { name: 'Claude', keys: ['Claude', 'claude', 'Anthropic'], summaryKeys: ['Claude'] },
-  { name: 'Gemini', keys: ['Gemini', 'gemini', 'Bard', 'bard'], summaryKeys: ['Gemini', 'Bard'] },
-]
-
 const aiChips = computed<AiChip[]>(() => {
   const report = latestReport.value
   if (!report)
     return []
-  return AI_SERVICES.map((svc) => {
+  return aiServices.map((svc) => {
     let v4 = buildSingleChip(svc.keys, report.v4?.media)
-    let v6 = buildSingleChip(svc.keys, report.v6?.media)
-    if (!v4) {
-      for (const k of svc.summaryKeys) {
+    const v6 = buildSingleChip(svc.keys, report.v6?.media)
+    if (!v4 && !report.v6) {
+      for (const k of svc.keys) {
         const s = report.summary.aiSummary?.[k] as ({ region?: string } & Parameters<typeof resolveMediaStatus>[0]) | undefined
         if (s) {
           const item = resolveMediaStatus(s)
-          v4 = { name: svc.name, region: s.region, state: item.state, icon: item.icon, label: item.label }
+          v4 = { name: svc.label, region: s.region, state: item.state, icon: item.icon, label: item.label }
           break
         }
       }
     }
-    if (!report.v6) {
-      v6 = null
-    }
-    return { name: svc.name, v4, v6 }
+    return { name: svc.label, v4, v6 }
   })
 })
 
@@ -164,6 +163,7 @@ const stateIconClasses: Record<IpqaMediaState, string> = {
   dns: 'text-success',
   limited: 'text-warning',
   blocked: 'text-destructive',
+  unsupported: 'text-muted-foreground',
   unknown: 'text-muted-foreground',
 }
 
@@ -234,7 +234,7 @@ function stateIconClass(state: IpqaMediaState): string {
         </div>
       </div>
 
-      <!-- AI 解锁：ChatGPT / Claude / Gemini，双栈状态一目了然 -->
+      <!-- AI 解锁，分别展示双栈状态 -->
       <div class="rounded-lg bg-neutral-500/[0.04] p-2.5 space-y-2">
         <div class="flex items-center justify-between text-xs text-muted-foreground">
           <span>AI 解锁</span>
@@ -272,7 +272,7 @@ function stateIconClass(state: IpqaMediaState): string {
       <!-- 流媒体：左侧固定 v4/v6 标签列 + 右侧平台胶囊，换行不错位 -->
       <div class="rounded-lg bg-neutral-500/[0.04] p-2.5 space-y-2">
         <div class="flex items-center justify-between text-xs text-muted-foreground">
-          <span>流媒体解锁</span>
+          <span>流媒体 / Web 解锁</span>
           <span class="text-[11px] opacity-75">悬停查看状态详情</span>
         </div>
 

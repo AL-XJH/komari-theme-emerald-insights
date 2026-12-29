@@ -14,7 +14,7 @@ function readEntry(entry, maxBuffer = 1024 * 1024) {
 }
 
 assert.equal(new Set(files).size, files.length, 'ZIP has duplicate entries')
-assert.ok(files.every(file => file === 'komari-theme.json' || file === 'preview.png' || file.startsWith('dist/')))
+assert.ok(files.every(file => file === 'komari-theme.json' || file === 'preview.png' || file === 'LICENSE' || file.startsWith('dist/')))
 for (const entry of ['komari-theme.json', 'preview.png', 'dist/index.html'])
   assert.ok(files.includes(entry), `${entry} is missing from ZIP`)
 
@@ -26,6 +26,7 @@ const expected = beta
   ? { ...manifest, name: `${manifest.name} (Beta)`, version: `${version}-beta.node-detail.g${beta[1]}` }
   : manifest
 assert.deepEqual(JSON.parse(readEntry('komari-theme.json')), expected)
+assert.deepEqual(readEntry('LICENSE'), readFileSync('LICENSE'))
 const preview = readFileSync('docs/preview.png')
 assert.deepEqual(readEntry('preview.png', preview.length + 1), preview)
 

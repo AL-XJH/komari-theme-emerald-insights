@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import type { IpqaNodeOverview } from '../types'
 import { Icon } from '@iconify/vue'
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { evaluateProviderScore } from '../formatters'
 
-defineProps<{
+const props = defineProps<{
   nodes: IpqaNodeOverview[]
 }>()
 
@@ -19,6 +19,40 @@ const providers = [
   { key: 'DBIP', label: 'DB-IP' },
 ]
 
+function findScoreEntry(scores: Record<string, unknown>, providerKey: string): { key: string, value: unknown } | undefined {
+  const target = providerKey.toLowerCase()
+  const entries = Object.entries(scores)
+  for (const [k, v] of entries) {
+    if (k.toLowerCase() === target) {
+      return { key: k, value: v }
+    }
+  }
+  for (const [k, v] of entries) {
+    if (k.toLowerCase().includes(target)) {
+      return { key: k, value: v }
+    }
+  }
+  return undefined
+}
+
+function hasAnyNonNullScore(nodes: IpqaNodeOverview[], providerKey: string): boolean {
+  return nodes.some((node) => {
+    for (const proto of [node.v4, node.v6]) {
+      if (!proto?.scores)
+        continue
+      const entry = findScoreEntry(proto.scores, providerKey)
+      if (entry && entry.value !== null && entry.value !== undefined && entry.value !== '' && entry.value !== 'null' && entry.value !== '--' && entry.value !== 'N/A' && entry.value !== '-') {
+        return true
+      }
+    }
+    return false
+  })
+}
+
+const visibleProviders = computed(() =>
+  providers.filter(p => p.key !== 'IPQS' || hasAnyNonNullScore(props.nodes, p.key)),
+)
+
 function getProviderScore(node: IpqaNodeOverview, providerKey: string, ipVer: 'v4' | 'v6'): { text: string, cls: string, title?: string } {
   const hasVer = ipVer === 'v4' ? node.has_ipv4 : node.has_ipv6
   if (!hasVer) {
@@ -26,20 +60,13 @@ function getProviderScore(node: IpqaNodeOverview, providerKey: string, ipVer: 'v
   }
 
   const proto = ipVer === 'v4' ? node.v4 : node.v6
-  const scores = proto?.scores || {}
-  let val: unknown
-  for (const [k, v] of Object.entries(scores)) {
-    if (k.toLowerCase() === providerKey.toLowerCase() || k.toLowerCase().includes(providerKey.toLowerCase())) {
-      val = v
-      break
-    }
-  }
+  const entry = findScoreEntry(proto?.scores || {}, providerKey)
 
-  if (val === undefined) {
+  if (!entry) {
     return { text: '—', cls: 'text-neutral-500 dark:text-neutral-400', title: '该数据库无检测数据' }
   }
 
-  const res = evaluateProviderScore(providerKey, val)
+  const res = evaluateProviderScore(providerKey, entry.value, proto?.classifiedScores?.[entry.key])
   return { text: res.text, cls: res.cls, title: res.tagLabel }
 }
 </script>
@@ -81,7 +108,7 @@ function getProviderScore(node: IpqaNodeOverview, providerKey: string, ipVer: 'v
             <th class="py-2 pr-3 font-medium">
               节点
             </th>
-            <th v-for="p in providers" :key="p.key" class="py-2 px-2 font-medium whitespace-nowrap">
+            <th v-for="p in visibleProviders" :key="p.key" class="py-2 px-2 font-medium whitespace-nowrap">
               {{ p.label }}
             </th>
           </tr>
@@ -91,7 +118,7 @@ function getProviderScore(node: IpqaNodeOverview, providerKey: string, ipVer: 'v
             <td class="py-2.5 pr-3 font-medium text-neutral-800 dark:text-neutral-200 max-w-[120px] truncate">
               {{ node.name }}
             </td>
-            <td v-for="p in providers" :key="p.key" class="py-2.5 px-2 whitespace-nowrap">
+            <td v-for="p in visibleProviders" :key="p.key" class="py-2.5 px-2 whitespace-nowrap">
               <span
                 class="inline-block px-1.5 py-0.5 rounded text-xs"
                 :class="getProviderScore(node, p.key, selectedIpVersion).cls"

@@ -13,6 +13,7 @@ const stateColorClass: Record<IpqaMediaState, string> = {
   dns: 'text-success',
   limited: 'text-warning',
   blocked: 'text-destructive',
+  unsupported: 'text-muted-foreground',
   unknown: 'text-muted-foreground',
 }
 

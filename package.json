@@ -1,13 +1,13 @@
 {
   "name": "komari-theme-emerald-insights",
   "type": "module",
-  "version": "2.2.41",
+  "version": "2.3.0",
   "packageManager": "bun@1.4.4",
   "author": {
     "name": "Chen017",
     "url": "https://github.com/Chen017"
   },
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "repository": {
     "type": "git",
     "url": "https://github.com/Chen017/komari-theme-emerald-insights.git"
