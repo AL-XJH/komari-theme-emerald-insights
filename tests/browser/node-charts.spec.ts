@@ -281,15 +281,33 @@ test('CPU Steal history keeps missing metric buckets empty and uses native bucke
   expect(calls[0]!.params?.end).toBe(new Date(now).toISOString())
   await expect(canvas).toBeVisible()
   for (const [index, expected] of [[10, '2.00%'], [30, '-%'], [45, '8.00%']] as const) {
-    await expect(async () => {
-      // History loading changes the card layout. Use its current plot width.
-      const bounds = await canvas.boundingBox()
-      expect(bounds).not.toBeNull()
-      await canvas.hover({ position: { x: 56 + (bounds!.width - 80) * index / 59, y: bounds!.height * 0.45 } })
+    const targetTime = await page.evaluate(time => new Date(time).toLocaleTimeString('en-GB', { hour12: false }), start + index * 60000)
+    const bounds = await canvas.boundingBox()
+    expect(bounds).not.toBeNull()
+    let left = 56
+    let right = bounds!.width - 24
+    let found = false
+    // ECharts may shrink the grid to fit axis labels. Locate the displayed
+    // timestamp using real pointer movement before checking its value.
+    for (let attempt = 0; attempt < 10; attempt++) {
+      const x = (left + right) / 2
+      await canvas.hover({ position: { x, y: bounds!.height * 0.45 } })
+      await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))))
       const tooltip = await expectNativeTooltip(page)
-      await expect(tooltip.getByText('Steal（真实值，区间均值）', { exact: true })).toBeVisible()
-      await expect(tooltip.getByText(expected, { exact: true })).toBeVisible({ timeout: 1000 })
-    }).toPass({ timeout: 10000 })
+      const actualTime = (await tooltip.locator('..').textContent() ?? '').match(/\d{2}:\d{2}:\d{2}/)?.[0]
+      expect(actualTime).toBeDefined()
+      if (actualTime === targetTime) {
+        await expect(tooltip.getByText('Steal（真实值，区间均值）', { exact: true })).toBeVisible()
+        await expect(tooltip.getByText(expected, { exact: true })).toBeVisible()
+        found = true
+        break
+      }
+      if (actualTime! < targetTime)
+        left = x
+      else
+        right = x
+    }
+    expect(found, 'The requested history timestamp must be reachable').toBe(true)
   }
 })
 
