@@ -280,13 +280,16 @@ test('CPU Steal history keeps missing metric buckets empty and uses native bucke
   expect(calls[0]!.params?.start).toBeDefined()
   expect(calls[0]!.params?.end).toBe(new Date(now).toISOString())
   await expect(canvas).toBeVisible()
-  const bounds = await canvas.boundingBox()
-  expect(bounds).not.toBeNull()
   for (const [index, expected] of [[10, '2.00%'], [30, '-%'], [45, '8.00%']] as const) {
-    await canvas.hover({ position: { x: 56 + (bounds!.width - 80) * index / 59, y: bounds!.height * 0.45 } })
-    const tooltip = await expectNativeTooltip(page)
-    await expect(tooltip.getByText('Steal（真实值，区间均值）', { exact: true })).toBeVisible()
-    await expect(tooltip.getByText(expected, { exact: true })).toBeVisible()
+    await expect(async () => {
+      // History loading changes the card layout. Use its current plot width.
+      const bounds = await canvas.boundingBox()
+      expect(bounds).not.toBeNull()
+      await canvas.hover({ position: { x: 56 + (bounds!.width - 80) * index / 59, y: bounds!.height * 0.45 } })
+      const tooltip = await expectNativeTooltip(page)
+      await expect(tooltip.getByText('Steal（真实值，区间均值）', { exact: true })).toBeVisible()
+      await expect(tooltip.getByText(expected, { exact: true })).toBeVisible({ timeout: 1000 })
+    }).toPass({ timeout: 10000 })
   }
 })
 
